@@ -297,10 +297,30 @@
     border: 1px solid var(--border-strong); border-radius: 10px;
     background: var(--surface); padding: 8px 9px 6px;
   }
-  .composer-box textarea {
-    width: 100%; border: none; outline: none; resize: none;
-    font-size: 12px; line-height: 1.45; min-height: 54px; max-height: 130px; background: transparent;
+  .composer-ed {
+    width: 100%; border: none; outline: none; background: transparent;
+    font-size: 12px; line-height: 1.55; min-height: 56px; max-height: 130px;
+    overflow-y: auto; white-space: pre-wrap; word-break: break-word;
   }
+  .composer-ed[data-placeholder]:empty::before { content: attr(data-placeholder); color: var(--ink-muted); }
+  .chat-inline-quote {
+    display: inline; color: var(--blue); font-weight: 700;
+    background: var(--blue-bg); border-radius: 4px; padding: 1px 5px;
+    border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent);
+    margin-right: 3px;
+  }
+  .msg.user .chat-inline-quote {
+    color: #dbeafe; background: rgba(255,255,255,.16);
+    border-color: rgba(255,255,255,.3);
+  }
+  .ico { width: 13px; height: 13px; flex-shrink: 0; vertical-align: -2px; }
+  .ico-btn {
+    width: 24px; height: 24px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--ink-muted); border: 1px solid var(--border); background: var(--surface);
+    transition: all .12s;
+  }
+  .ico-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
   .composer-scope-row {
     display: flex; align-items: center; gap: 4px;
     margin: 5px 0 6px; padding-top: 5px; border-top: 1px dashed var(--border);
@@ -420,7 +440,7 @@
 
   /* A4 SHEET */
   .a4-sheet {
-    width: 100%; max-width: 760px; min-height: 820px;
+    width: 100%; max-width: 760px; min-height: 820px; height: auto; flex-shrink: 0;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 4px; box-shadow: var(--paper-shadow);
     padding: 26px 32px 34px; display: flex; flex-direction: column; gap: 13px;
@@ -474,6 +494,24 @@
   }
   .tbl-del-btn { font-size: 11px; color: var(--ink-muted); padding: 0 3px; }
   .tbl-del-btn:hover { color: var(--red); }
+  .date-pair { display: inline-flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+  .date-row { display: inline-flex; align-items: center; gap: 3px; }
+  .date-lbl { font-size: 9.5px; font-weight: 700; color: var(--ink-muted); width: 14px; }
+  .date-mask-inp {
+    font-variant-numeric: tabular-nums;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px; font-weight: 600; width: 84px; padding: 1px 4px;
+    border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
+    color: var(--ink); text-align: center; outline: none;
+  }
+  .date-mask-inp:focus { border-color: var(--accent); background: var(--accent-soft); }
+  .date-mask-inp::placeholder { color: var(--ink-muted); letter-spacing: .04em; }
+  .drug-kpic-link {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 10px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); padding: 0 5px; border-radius: 4px; margin-top: 2px;
+  }
+  .drug-kpic-link:hover { background: var(--accent); color: #fff; text-decoration: none; }
 
   /* TIGHT FLEXIBLE METADATA TAG STRIP */
   .patient-bar {
@@ -536,15 +574,24 @@
     content: attr(data-placeholder); color: var(--ink-muted);
   }
 
-  /* SPELLCHECK & ABOVE-TEXT RUBY SPANS (DIRECT EDITABLE BASE + CLICKABLE RT PILL) */
+  /* SPELLCHECK & ABOVE-TEXT RUBY SPANS (SMOOTH MORPH + EDITABLE BASE + ICON UNDO) */
+  @keyframes applySmooth {
+    0% { opacity: .45; transform: translateY(-2px); background: rgba(43, 122, 75, .28); }
+    100% { opacity: 1; transform: translateY(0); background: rgba(43, 122, 75, .11); }
+  }
   .hl-issue {
-    display: inline; border-radius: 4px; padding: 1px 3px; transition: background .12s;
+    display: inline-block; vertical-align: baseline; max-width: 100%;
+    border-radius: 4px; padding: 0 3px;
+    transition: background .25s ease, border-color .25s ease, color .25s ease;
   }
   .hl-issue .hl-base { cursor: text; }
   .hl-issue.spell .hl-base, .hl-issue.clinical .hl-base { cursor: pointer; }
   .hl-issue.spell { background: rgba(46, 102, 178, .12); border-bottom: 1.5px solid var(--blue); }
   .hl-issue.clinical { background: rgba(183, 121, 31, .14); border-bottom: 1.5px solid var(--amber); }
-  .hl-issue.applied { background: rgba(43, 122, 75, .12); border-bottom: 1.5px dashed var(--green); }
+  .hl-issue.applied {
+    background: rgba(43, 122, 75, .11); border-bottom: 1.5px solid var(--green);
+    animation: applySmooth .28s ease-out;
+  }
   .hl-issue.focused { box-shadow: 0 0 0 2px var(--accent); }
   ruby { ruby-position: over; ruby-align: center; }
   rt {
@@ -560,9 +607,14 @@
     border: 1px solid color-mix(in srgb, var(--amber) 32%, transparent);
   }
   .hl-issue.applied rt {
-    color: var(--green); background: var(--green-bg);
-    border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+    padding: 0; width: 17px; height: 17px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--green); background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--green) 42%, transparent);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+    transition: all .14s ease;
   }
+  .hl-issue.applied rt:hover { background: var(--green); color: #fff; }
 
   /* EVALUATION CHECKLIST BADGES (CLICKABLE GREEN ✓ / RED ✕ + EDITABLE NOTES) */
   .chk-badge {
@@ -973,7 +1025,10 @@
   <!-- LEFT: AI CHAT ASSISTANT -->
   <aside class="chat-pane">
     <div class="chat-head">
-      <div class="chat-head-title">💬 AI 도우미</div>
+      <div class="chat-head-title">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI 도우미
+      </div>
       <div class="chat-head-btns">
         <button class="icon-xs" title="새 대화" onclick="resetChat()">+</button>
         <button class="icon-xs" title="AI 도우미 접기" onclick="toggleChatPane()">✕</button>
@@ -985,9 +1040,9 @@
         <h4>초안 작성 · 첨삭 · 리뷰를 대화로 지시하세요</h4>
         <p>EMR 경과기록, PDF/이미지(Ctrl+V)를 넣고 아래 실행 범위(<b>쓰기만</b> / <b>첨삭까지</b> / <b>리뷰까지 한 번에</b>)를 고르세요.</p>
         <div class="quick-prompts">
-          <button class="quick-pill" onclick="runQuickPrompt('원문 EMR 정리해서 A4에 작성해줘 (환자정보 포함)')">📝 원문 EMR 정리해서 A4에 작성 (환자정보 포함)</button>
-          <button class="quick-pill" onclick="runQuickPrompt('맞춤법·의학용어 첨삭까지만 바로 반영해줘')">✏️ 맞춤법·의학용어 첨삭까지만 실행</button>
-          <button class="quick-pill" onclick="runQuickPrompt('쓰기부터 인과성·문헌 리뷰까지 한 번에 완료해줘')">⚡ 쓰기→첨삭→리뷰 한 번에 실행</button>
+          <button class="quick-pill" onclick="runQuickPrompt('원문 EMR 정리해서 A4에 작성해줘 (환자정보 포함)')">원문 EMR 정리해서 A4에 작성 (환자정보 포함)</button>
+          <button class="quick-pill" onclick="runQuickPrompt('맞춤법·의학용어 첨삭까지만 바로 반영해줘')">맞춤법·의학용어 첨삭까지만 실행</button>
+          <button class="quick-pill" onclick="runQuickPrompt('쓰기부터 인과성·문헌 리뷰까지 한 번에 완료해줘')">쓰기 → 첨삭 → 리뷰 한 번에 실행</button>
         </div>
       </div>
     </div>
@@ -1006,7 +1061,7 @@
       <div class="mini-pop" id="popFolder">
         <h5>작업 폴더 · LLM Wiki 연결</h5>
         <div style="font-size:11px; color:var(--ink-soft); margin-bottom:6px;">
-          📂 <code>~/Documents/ADR_2026_사례</code><br/>
+          경로: <code>~/Documents/ADR_2026_사례</code><br/>
           컴파일된 지식 요약(<code>.adr-note/wiki/index.md</code>)만 읽어 AI 토큰 소모를 줄입니다.
         </div>
         <button class="btn-xs primary" onclick="togglePop('popFolder'); openRefModal('wiki')">지식 요약 · 참고자료 관리</button>
@@ -1015,7 +1070,9 @@
       <div class="chat-attachments" id="chatAttachments"></div>
 
       <div class="composer-box">
-        <textarea id="chatInput" placeholder="EMR 원문, 환자 정보, 이미지(Ctrl+V)를 붙여넣거나 요청을 입력하세요…" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendChat();}"></textarea>
+        <div class="composer-ed" id="chatInput" contenteditable="true" spellcheck="false"
+             data-placeholder="EMR 원문, 환자 정보, 이미지(Ctrl+V)를 붙여넣거나 요청을 입력하세요…"
+             onkeydown="onChatKeydown(event)"></div>
 
         <div class="composer-scope-row">
           <span class="scope-label">실행:</span>
@@ -1026,10 +1083,22 @@
 
         <div class="composer-bar">
           <div class="composer-tools">
-            <button class="cmp-btn" onclick="togglePop('popModel')" id="btnModelLabel">⚙ 자동 ▾</button>
-            <button class="cmp-btn" onclick="attachMock('file')" title="PDF·텍스트 파일 첨부">📎 파일</button>
-            <button class="cmp-btn" onclick="attachMock('image')" title="화면 캡처·이미지 첨부 (Vision OCR)">🖼 이미지</button>
-            <button class="cmp-btn" onclick="togglePop('popFolder')" title="로컬 폴더 및 지식 요약 연결">📁 폴더</button>
+            <button class="cmp-btn" onclick="togglePop('popModel')" id="btnModelLabel">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              자동 ▾
+            </button>
+            <button class="cmp-btn" onclick="attachMock('file')" title="PDF·텍스트 파일 첨부">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              파일
+            </button>
+            <button class="cmp-btn" onclick="attachMock('image')" title="화면 캡처·이미지 첨부 (Vision OCR)">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              이미지
+            </button>
+            <button class="cmp-btn" onclick="togglePop('popFolder')" title="로컬 폴더 및 지식 요약 연결">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              폴더
+            </button>
           </div>
           <button class="send-btn" onclick="sendChat()" title="보내기">↑</button>
         </div>
@@ -1048,7 +1117,10 @@
         <button class="step-pill active" data-step="3" onclick="setStep(3)">③ 리뷰</button>
       </div>
       <div class="step-cta-group">
-        <button class="btn-ghost-sm" onclick="openReportConfigModal()" title="A4 표시 항목·평가 도구·검토의견 구성 설정">⚙ 양식 · 의견 설정</button>
+        <button class="btn-ghost-sm" onclick="openReportConfigModal()" title="A4 표시 항목·평가 도구·검토의견 구성 설정">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          양식 · 의견 설정
+        </button>
         <button class="ruby-switch on" id="btnToggleRuby" onclick="toggleRubyView()">
           <span class="sw-track"><span class="sw-knob"></span></span>
           <span>글 위 제안</span>
@@ -1065,48 +1137,41 @@
 
       <div class="a4-doc-head">
         <div style="flex:1; min-width:0;">
-          <div class="a4-doc-title" id="a4Title" contenteditable="true" data-placeholder="제목 없음 (바로 본문만 자유롭게 작성해도 됩니다)" oninput="getCase().title = this.innerText">이상사례 보고서 — 다잘렉스주(Daratumumab) 급성 주입관련반응</div>
+          <div class="a4-doc-title" id="a4Title" contenteditable="true" spellcheck="false" data-placeholder="제목 없음 (바로 본문만 자유롭게 작성해도 됩니다)" oninput="getCase().title = this.innerText">이상사례 보고서 — 다잘렉스주(Daratumumab) 급성 주입관련반응</div>
           <div class="a4-doc-sub" id="a4Subtitle">의약품안전나라(KAERS) 보고 연계 · 핵심 요약 표 &amp; 직접 편집 워크시트</div>
         </div>
         <div class="a4-doc-date" id="a4Date">작성일 2026-05-22</div>
       </div>
 
-      <!-- 1. 환자 정보 -->
+      <!-- 1. 환자 정보 (TIGHT EDITABLE TABLE) -->
       <div class="a4-sec" data-asec="patient">
         <div class="a4-sec-head">
           <div class="a4-sec-title">1. 환자 정보</div>
           <div class="a4-sec-tools">
-            <button class="btn-xs" onclick="openReportConfigModal()">항목 선택 ⚙</button>
-          </div>
-        </div>
-        <div class="patient-bar" id="patientMetaBar">
-          <div class="patient-bar-head">
-            <span class="patient-bar-label">필요한 식별·과거력 정보만 추가·수정</span>
-            <div style="display:flex; gap:5px; align-items:center;">
-              <div class="meta-add-wrap">
-                <button class="btn-xs" id="btnMetaAdd" onclick="toggleMetaAddPop()">+ 항목 추가</button>
-                <div class="meta-add-pop" id="popMetaAdd">
-                  <div style="font-size:10.5px; font-weight:700; color:var(--ink-muted); margin-bottom:5px;">자주 쓰는 항목</div>
-                  <div class="meta-preset-grid">
-                    <button class="btn-xs" onclick="addMetaField('최초보고일','2026-05-22')">최초보고일</button>
-                    <button class="btn-xs" onclick="addMetaField('증상발현일','2026-05-21')">증상발현일</button>
-                    <button class="btn-xs" onclick="addMetaField('과거력','특이사항 입력')">과거력</button>
-                    <button class="btn-xs" onclick="addMetaField('알레르기력','없음')">알레르기력</button>
-                    <button class="btn-xs" onclick="addMetaField('체중/신장','입력')">체중/신장</button>
-                    <button class="btn-xs" onclick="addMetaField('등록번호','2405-8831')">등록번호</button>
-                  </div>
-                  <div style="display:flex; gap:4px;">
-                    <input class="field-inp" id="customMetaKey" placeholder="항목명" style="padding:4px 6px; font-size:11px; width:82px;" />
-                    <input class="field-inp" id="customMetaVal" placeholder="내용" style="padding:4px 6px; font-size:11px; flex:1;" />
-                    <button class="btn-xs primary" onclick="addCustomMetaField()">추가</button>
-                  </div>
+            <div class="meta-add-wrap">
+              <button class="btn-xs" id="btnMetaAdd" onclick="toggleMetaAddPop()">+ 항목 추가</button>
+              <div class="meta-add-pop" id="popMetaAdd">
+                <div style="font-size:10.5px; font-weight:700; color:var(--ink-muted); margin-bottom:5px;">자주 쓰는 항목</div>
+                <div class="meta-preset-grid">
+                  <button class="btn-xs" onclick="addMetaField('최초보고일','2026-05-22')">최초보고일</button>
+                  <button class="btn-xs" onclick="addMetaField('증상발현일','2026-05-21')">증상발현일</button>
+                  <button class="btn-xs" onclick="addMetaField('과거력','특이사항 입력')">과거력</button>
+                  <button class="btn-xs" onclick="addMetaField('알레르기력','없음')">알레르기력</button>
+                  <button class="btn-xs" onclick="addMetaField('체중/신장','입력')">체중/신장</button>
+                  <button class="btn-xs" onclick="addMetaField('등록번호','2405-8831')">등록번호</button>
+                </div>
+                <div style="display:flex; gap:4px;">
+                  <input class="field-inp" id="customMetaKey" placeholder="항목명" style="padding:4px 6px; font-size:11px; width:82px;" />
+                  <input class="field-inp" id="customMetaVal" placeholder="내용" style="padding:4px 6px; font-size:11px; flex:1;" />
+                  <button class="btn-xs primary" onclick="addCustomMetaField()">추가</button>
                 </div>
               </div>
-              <button class="btn-xs" onclick="parsePatientInfoFromText()">✨ 본문 정리</button>
             </div>
+            <button class="btn-xs" onclick="parsePatientInfoFromText()">본문 정리</button>
+            <button class="btn-xs" onclick="openReportConfigModal()">항목 선택</button>
           </div>
-          <div class="meta-strip" id="metaStrip"></div>
         </div>
+        <div id="secPatientTbl"></div>
       </div>
 
       <!-- 2. 이상반응 (KAERS 필수 표) -->
@@ -1125,10 +1190,13 @@
         <div class="a4-sec-head">
           <div class="a4-sec-title">3. 상세내용</div>
           <div class="a4-sec-tools">
-            <span style="font-size:11px; color:var(--ink-muted);" id="detailStyleHint">시간대별 정리형 · 글 위 파란/주황 제안 클릭 시 치환/원복</span>
+            <span style="font-size:11px; color:var(--ink-muted);" id="detailStyleHint">시간대별 정리형 · 등록번호 제외</span>
+            <button class="ico-btn" onclick="copySection('detail')" title="상세내용 복사">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
           </div>
         </div>
-        <div class="a4-editor" id="a4DetailEditor" contenteditable="true"
+        <div class="a4-editor" id="a4DetailEditor" contenteditable="true" spellcheck="false"
              data-placeholder="빈 A4 용지입니다. 환자 경과·투약 시각·증상 등을 자유롭게 바로 쓰거나 왼쪽 AI 도우미에게 작성을 맡기세요."
              oninput="onA4Input()"></div>
       </div>
@@ -1138,10 +1206,13 @@
         <div class="a4-sec-head">
           <div class="a4-sec-title">4. 검토의견</div>
           <div class="a4-sec-tools">
-            <button class="btn-xs" onclick="openReportConfigModal()">평가도구 · 의견 구성 선택 ⚙</button>
+            <button class="btn-xs" onclick="openReportConfigModal()">평가도구 · 의견 구성 선택</button>
+            <button class="ico-btn" onclick="copySection('opinion')" title="검토의견 복사">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
           </div>
         </div>
-        <div class="a4-editor opinion-box" id="a4OpinionEditor" contenteditable="true"
+        <div class="a4-editor opinion-box" id="a4OpinionEditor" contenteditable="true" spellcheck="false"
              data-placeholder="리뷰 실행 후 선택한 평가 도구 및 항목에 맞춰 검토의견이 생성됩니다."
              oninput="onA4Input()"></div>
       </div>
@@ -1171,7 +1242,7 @@
       <!-- 7. 참고 문헌 -->
       <div class="a4-sec a4-sec-kaers" data-asec="refs">
         <div class="a4-sec-head">
-          <div class="a4-sec-title">7. 참고 문헌</div>
+          <div class="a4-sec-title">7. 참고 문헌 <span style="font-size:10.5px; font-weight:600; color:var(--ink-muted);">(1순위: 약학정보원 → 2순위: FDA · LiverTox)</span></div>
           <div class="a4-sec-tools">
             <button class="btn-xs" onclick="openEvidenceModal()">상세 근거표</button>
           </div>
@@ -1180,27 +1251,20 @@
       </div>
     </article>
 
-    <div class="a4-footer">
-      <div style="display:flex; gap:6px;">
-        <button class="btn-ghost-sm" onclick="undoDoc()">↶ 실행 취소</button>
-        <button class="btn-ghost-sm" onclick="restoreDoc()">↺ 원본 복원</button>
-      </div>
-      <div style="display:flex; gap:6px;">
-        <button class="btn-ghost-sm" onclick="copySection('detail')">상세내용 복사</button>
-        <button class="btn-ghost-sm" onclick="copySection('opinion')">검토의견 복사</button>
-        <button class="btn-primary-sm" onclick="openModal('modalKaers')">KAERS 8탭 도우미</button>
-      </div>
+    <div class="a4-footer" style="justify-content:flex-end;">
+      <button class="btn-primary-sm" onclick="openModal('modalKaers')">KAERS 8탭 도우미</button>
     </div>
   </section>
 
-  <!-- RIGHT: STEP-AWARE EDITING & REVIEW PANEL (NO REFERENCES CLUTTER CARD!) -->
+  <!-- RIGHT: STEP-AWARE EDITING & REVIEW PANEL -->
   <aside class="right-pane" id="rightPane"></aside>
 
 </main>
 
 <!-- FLOATING DRAG-TO-CHAT QUOTE BUTTON -->
 <button class="float-quote-btn" id="floatQuoteBtn" onmousedown="event.preventDefault(); addSelectionToChat()">
-  💬 채팅에 추가
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  채팅에 추가
 </button>
 
 <!-- FLOATING TOOLTIP FOR CLINICAL TERMS -->
@@ -1368,6 +1432,14 @@
 <div class="toast" id="toast"></div>
 
 <script>
+/* ==================== SVG ICONS & KPIC URL HELPER ==================== */
+const SVG_COPY = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+const SVG_UNDO = `<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`;
+
+function kpicUrl(q) {
+  return 'https://www.health.kr/searchDrug/search_total_result.asp?FindWord=' + encodeURIComponent(q || '');
+}
+
 /* ==================== CASE DATASET ==================== */
 const CASES = [
   {
@@ -1397,23 +1469,23 @@ const CASES = [
     title: '이상사례 보고서 — 다잘렉스주(Daratumumab) 급성 주입관련반응',
     rawEmr: `[혈액내과 경과기록 5/21~5/22] 환자: 박OO (2405-8831), 59세 여성, 다발성골수종 1차 항암, 기저 고혈압 5년\n15:30 Velcade 1.94mg SC / 15:45 Dexa 20mg IV\n16:20 Darzalex 881.6mg IV start (50cc/hr→증속)\n18:25 T 37.9, chill(+) → Tramadol 50mg IV → 호전\n23:30 주입 종료 / 5/22 00:15 BP 80/35 저혈압, 어지럼 → N/S loading, 기저약 감량 후 호전\n이후 5/28, 6/4, 6/11 2~4차 투여 모두 무증상`,
     adrRows: [
-      { term:'주입관련반응 (발열 37.9℃ · 오한)', meddra:'10051792', onset:'2026-05-21 18:25', end:'2026-05-21 19:10', outcome:'회복됨', sae:'비중대', action:'Tramadol 50mg IV 처치' },
-      { term:'지연성 저혈압 (BP 80/35 · 어지럼)', meddra:'10021097', onset:'2026-05-22 00:15', end:'2026-05-22 01:30', outcome:'회복됨', sae:'중대성 검토', action:'생리식염수 수액 부하' }
+      { term:'주입관련반응 (발열 37.9℃ · 오한)', meddra:'10051792', startDate:'2026-05-21', endDate:'2026-05-21', timeNote:'18:25~19:10', outcome:'회복됨', sae:'비중대', action:'Tramadol 50mg IV 처치' },
+      { term:'지연성 저혈압 (BP 80/35 · 어지럼)', meddra:'10021097', startDate:'2026-05-22', endDate:'2026-05-22', timeNote:'00:15~01:30', outcome:'회복됨', sae:'중대성 검토', action:'생리식염수 수액 부하' }
     ],
     suspectRows: [
-      { drug:'다잘렉스주 (Daratumumab)', dose:'881.6 mg IV (50cc/hr→증속)', period:'2026-05-21 16:20 ~ 23:30', purpose:'다발성골수종 1차 항암', action:'주입 완료 (종료 45분 후 저혈압)', lot:'확인 필요' }
+      { drug:'다잘렉스주 (Daratumumab · IV)', kpicQuery:'다잘렉스주', dose:'881.6 mg', freq:'1', interval:'7 일', startDate:'2026-05-21', endDate:'2026-05-21', indication:'다발성골수종', meddraCode:'10028228', action:'주입 완료 (종료 45분 후 저혈압)', lot:'확인 필요' }
     ],
     concomRows: [
-      { drug:'벨케이드주 (Bortezomib)', dose:'1.94 mg SC', period:'2026-05-21 15:30 (단회)', purpose:'다발성골수종 병용항암', note:'저혈압 8~12% 잠재 감별' },
-      { drug:'덱사메타손주 (Dexamethasone)', dose:'20 mg IV', period:'2026-05-21 15:45 (단회)', purpose:'주입관련반응 예방 전처치', note:'전처치 약물' },
-      { drug:'암로디핀정 (Amlodipine)', dose:'5 mg PO QD', period:'기저 복용 (5년)', purpose:'본태성 고혈압 치료', note:'저혈압 발현 시 일시 보류' }
+      { drug:'벨케이드주 (Bortezomib · SC)', kpicQuery:'벨케이드주', dose:'1.94 mg', freq:'1', interval:'7 일', startDate:'2026-05-21', endDate:'2026-05-21', indication:'다발성골수종', meddraCode:'10028228', note:'저혈압 8~12% 잠재 감별' },
+      { drug:'덱사메타손주 (Dexamethasone · IV)', kpicQuery:'덱사메타손', dose:'20 mg', freq:'1', interval:'7 일', startDate:'2026-05-21', endDate:'2026-05-21', indication:'주입관련반응 예방', meddraCode:'10051792', note:'전처치 약물' },
+      { drug:'암로디핀정 (Amlodipine · PO)', kpicQuery:'암로디핀', dose:'5 mg', freq:'1', interval:'1 일', startDate:'2021-05-01', endDate:'', indication:'본태성 고혈압', meddraCode:'10015488', note:'저혈압 발현 시 일시 보류' }
     ],
-    detailTimeline: (withReg) => `59세 여성(${withReg ? '박OO, 2405-8831, ' : ''}다발성골수종, 고혈압 5년 기저) 환자의 다발성골수종 1차 항암 중 발생한 이상사례임.\n• 2026-05-21 15:30 Velcade 1.94mg SC, 15:45 Dexamethasone 20mg IV 전처치 투여\n• 2026-05-21 16:20 Darzalex(Daratumumab 881.6mg) 정맥 주입 시작(50cc/hr→증속)\n• 2026-05-21 18:25 발열(37.9℃) 및 오한 발생 → Tramadol 50mg IV 투여 후 호전\n• 2026-05-21 23:30 주입 종료 → 05-22 00:15 혈압 80/35 mmHg 저혈압·어지럼 발생 → 생리식염수 수액 부하 및 혈압약 조절로 회복됨\n• 이후 추적보고상 2~4차 투여(5/28·6/4·6/11)에서 표준 전처치 하 이상반응 재발 없음`,
-    detailProse: (withReg) => `59세 여성(${withReg ? '박OO, 2405-8831, ' : ''}다발성골수종, 고혈압 5년 기저) 환자가 2026년 5월 21일 Darzalex(Daratumumab 881.6 mg) 1차 정맥 주입 중(16:20 시작) 약 2시간 5분 후인 18:25에 발열(37.9℃) 및 오한이 발생하였다. 트라마돌 50mg 투여 후 호전되었으나, 23:30 주입 종료 45분 후인 5월 22일 00:15에 혈압 80/35 mmHg의 저혈압과 어지럼이 발생하여 생리식염수 수액 부하 및 혈압약 조절로 회복되었다. 이후 추적보고상 2~4차 투여(5/28·6/4·6/11)에서는 표준 전처치 하에 이상반응이 재발하지 않았다.`,
+    detailTimeline: (withReg) => `59세 여성(${withReg ? '박OO, 2405-8831, ' : ''}다발성골수종, 고혈압 5년 기저) 1차 항암 중 발생한 이상사례임.\n• 2026-05-21 15:30 Velcade 1.94mg SC, 15:45 Dexamethasone 20mg IV 전처치 투여\n• 16:20 Darzalex(Daratumumab 881.6mg) 정맥 주입 시작(50cc/hr→증속)\n• 18:25 발열(37.9℃) 및 오한 발생 → Tramadol 50mg IV 투여 후 호전\n• 23:30 주입 종료 → 5/22 00:15 혈압 80/35 mmHg 저혈압·어지럼 발생 → 생리식염수 수액 부하 및 혈압약 조절로 회복됨\n• 이후 추적보고상 2~4차 투여(5/28·6/4·6/11)에서 표준 전처치 하 이상반응 재발 없음`,
+    detailProse: (withReg) => `59세 여성(${withReg ? '박OO, 2405-8831, ' : ''}다발성골수종, 고혈압 5년 기저)이 2026-05-21 Darzalex(Daratumumab 881.6mg) 1차 정맥 주입 중(16:20 시작) 18:25에 발열(37.9℃) 및 오한이 발생하였다. 트라마돌 50mg 투여 후 호전되었으나, 23:30 종료 후 다음 날 00:15 혈압 80/35 mmHg 저혈압과 어지럼이 발생하여 생리식염수 수액 부하 및 혈압약 조절로 회복되었다. 이후 추적보고상 2~4차 투여(5/28·6/4·6/11)에서는 이상반응이 재발하지 않았다.`,
     opinionPartsText: {
       clinical: 'Daratumumab 1차 정맥 주입 개시 2시간 5분 후 발생한 발열·오한(급성 주입관련반응) 및 종료 직후 나타난 지연성 저혈압 사례로 시간적 선후관계가 타당함',
       concomDiff: '동시 투여된 Bortezomib 역시 8~12% 빈도로 저혈압을 유발할 수 있으나, 1차 주입 특이적 오한·발열과 후속 회차 무증상 경과를 고려할 때 주 의심약물은 Daratumumab으로 판단함',
-      literature: 'FDA DailyMed(DARZALEX) 기준 1차 주입 시 IRR 37% 발생(발현 중앙값 1.5시간)이 확립되어 있음',
+      literature: '약학정보원(KPIC)·식약처 허가사항 및 FDA DailyMed 기준 1차 주입 시 IRR 37% 발생(발현 중앙값 1.5시간)이 확립되어 있음',
       severity: '수액 부하 및 혈압약 보류가 필요해 CTCAE Grade 3 및 중대성(SAE) 검토 대상으로 분류함',
       rechallenge: '2~4차 표준 전처치 하 재투여에서 무증상으로 완료되어 EMR 알레르기 영구 금기 등록은 불필요함'
     },
@@ -1421,7 +1493,7 @@ const CASES = [
     opinion: ``,
     fixes: [
       { id:'f1', type:'spell', typeLabel:'맞춤법 · 원내 전문용어 예외', orig:'추적보고', sugg:'추적 보고', desc:'표준 띄어쓰기는 "추적 보고"이나, 원내 관용어라면 사전에 등록할 수 있습니다.', applied:false, dictAdded:false, appliedTo:null },
-      { id:'f2', type:'clinical', typeLabel:'임상 맥락 · 구체화 제안', orig:'혈압약 조절', sugg:'기존 고혈압약(amlodipine) 일시 보류', desc:'지연성 저혈압 원인과 대처를 명확히 적으면 중증도·인과성 근거가 선명해집니다.', applied:false, dictAdded:false, appliedTo:null },
+      { id:'f2', type:'clinical', typeLabel:'임상 맥락 · 구체화 제안', orig:'혈압약 조절', sugg:'암로디핀 일시 보류', desc:'지연성 저혈압 원인과 대처를 명확히 적으면 중증도·인과성 근거가 선명해집니다.', applied:false, dictAdded:false, appliedTo:null },
       { id:'f3', type:'clinical', typeLabel:'임상 표현 정제 · MedDRA 매핑', orig:'급성 주입관련반응(IRR: 발열·오한)', sugg:'주입관련반응(Infusion related reaction)', desc:'KAERS 보고 시 국제의약용어(MedDRA) 표준 대표 용어로 일치시키는 것을 권장합니다.', applied:false, dictAdded:false, appliedTo:null }
     ],
     evalSummary: {
@@ -1473,7 +1545,7 @@ const CASES = [
       ]
     },
     timeline: [
-      { time:'5/21 15:30', label:'Bortezomib 1.94mg SC', tag:'단회', pct:10, single:true, adr:false, detail:'단회 피하주사 (저혈압 8~12% 잠재 요인)' },
+      { time:'5/21 15:30', label:'Bortezomib 1.94mg SC', tag:'병용', pct:10, single:true, adr:false, detail:'1차 병용 피하주사 (저혈압 8~12% 잠재 요인)' },
       { time:'5/21 15:45', label:'Dexamethasone 20mg IV', tag:'전처치', pct:15, single:true, adr:false, detail:'IRR 예방 전처치 스테로이드' },
       { time:'5/21 16:20', label:'Daratumumab 881.6mg IV', tag:'의심약', pct:22, endPct:72, single:false, adr:false, detail:'16:20 시작 ~ 23:30 주입 종료' },
       { time:'5/21 18:25', label:'발열(37.9℃) · 오한', tag:'이상반응', pct:36, single:false, adr:true, detail:'주입 2h 05m 후 발현 → Tramadol 투여 후 호전' },
@@ -1482,19 +1554,30 @@ const CASES = [
     evidence: [
       {
         drug: 'Daratumumab (다잘렉스주)',
-        role: '주 의심약물',
-        status: 'FDA · 식약처 라벨 기재 ✓',
-        quote: '“Across clinical trials (monotherapy and combination), infusion-related reactions occurred in 37% of patients with the Week 1 (16 mg/kg) infusion... Median time to onset was 1.5 hours (range: 0 to 73 hours). Common symptoms included nasal congestion, chills, cough, dyspnea, bronchospasm, hypoxia.”',
+        kpicQuery: '다잘렉스주',
+        role: '1순위 · 약학정보원(KPIC)',
+        status: '국내 허가사항 기재 ✓',
+        quote: '약학정보원(식약처 허가사항): 첫 번째 주입 시 발열·오한·저혈압·기관지연축 등 주입관련반응이 빈번하며 전처치 투여 및 주입속도 단계적 증속이 권고됨.',
+        sourceLabel: '약학정보원 (다잘렉스주) ↗',
+        url: kpicUrl('다잘렉스주')
+      },
+      {
+        drug: 'Daratumumab (DARZALEX)',
+        kpicQuery: '다잘렉스주',
+        role: '2순위 · FDA DailyMed',
+        status: '외부 공신력 문헌 ✓',
+        quote: '“Across clinical trials (monotherapy and combination), infusion-related reactions occurred in 37% of patients with the Week 1 (16 mg/kg) infusion... Median time to onset was 1.5 hours (range: 0 to 73 hours).”',
         sourceLabel: 'FDA DailyMed (DARZALEX) ↗',
         url: 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=DARZALEX'
       },
       {
         drug: 'Bortezomib (벨케이드주)',
-        role: '병용 약물',
-        status: '라벨 기재 ✓ (비전형 시간대)',
-        quote: '“Hypotension (including postural and orthostatic hypotension) was reported in 8% to 12% of patients treated with VELCADE across integrated clinical studies, primarily Grade 1 or 2.”',
-        sourceLabel: 'FDA DailyMed (VELCADE) ↗',
-        url: 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=VELCADE'
+        kpicQuery: '벨케이드주',
+        role: '1순위 · 약학정보원(KPIC)',
+        status: '병용 감별 (기재 ✓)',
+        quote: '약학정보원(식약처 허가사항) 및 FDA DailyMed: 투여 환자 약 8~12%에서 기립성·체위성 저혈압이 보고되며 대부분 Grade 1~2 경증~중등증 양상임.',
+        sourceLabel: '약학정보원 (벨케이드주) ↗',
+        url: kpicUrl('벨케이드주')
       }
     ],
     meddra: [
@@ -1529,16 +1612,16 @@ const CASES = [
     title: '이상사례 보고서 — 항결핵제(HREZ) 투여 중 약인성 간손상',
     rawEmr: `[호흡기내과 외래 5/18] 김OO (2404-1190), 64세 남성, 폐결핵 HREZ(Isoniazid 300mg, Rifampin 600mg, Ethambutol 800mg, Pyrazinamide 1500mg) 복용 3주차.\n5/18 AST 412 / ALT 538 / T.Bil 2.4 상승, 오심·식욕부진 호소 → HREZ 전 약물 일시 중단 후 5/25 AST 68 / ALT 84 회복. Pyrazinamide 제외 후 재도입 예정.`,
     adrRows: [
-      { term:'약인성 간손상 (AST 412 / ALT 538 U/L)', meddra:'10072268', onset:'2026-05-18', end:'2026-05-25', outcome:'회복중', sae:'중대성 검토', action:'HREZ 전 약물 일시 중단' }
+      { term:'약인성 간손상 (AST 412 / ALT 538 U/L)', meddra:'10072268', startDate:'2026-05-18', endDate:'', timeNote:'회복 진행중', outcome:'회복중', sae:'중대성 검토', action:'HREZ 전 약물 일시 중단' }
     ],
     suspectRows: [
-      { drug:'피라진아미드정 (Pyrazinamide)', dose:'1500 mg PO QD', period:'2026-04-27 ~ 2026-05-18', purpose:'활동성 폐결핵 치료', action:'투여 중지 (제외 후 재도입 예정)', lot:'—' },
-      { drug:'이소니아지드 · 리팜핀 (INH/RIF)', dose:'300 mg / 600 mg PO QD', period:'2026-04-27 ~ 2026-05-18', purpose:'활동성 폐결핵 병합치료', action:'일시 중지 후 순차 재도입 예정', lot:'—' }
+      { drug:'피라진아미드정 (Pyrazinamide · PO)', kpicQuery:'피라진아미드', dose:'1500 mg', freq:'1', interval:'1 일', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', action:'투여 중지 (제외 후 재도입 예정)', lot:'—' },
+      { drug:'이소니아지드 · 리팜핀 (PO)', kpicQuery:'리팜핀', dose:'300/600 mg', freq:'1', interval:'1 일', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', action:'일시 중지 후 순차 재도입', lot:'—' }
     ],
     concomRows: [
-      { drug:'에탐부톨정 (Ethambutol)', dose:'800 mg PO QD', period:'2026-04-27 ~ 2026-05-18', purpose:'폐결핵 4제 요법', note:'간독성 기여도 낮음' }
+      { drug:'에탐부톨정 (Ethambutol · PO)', kpicQuery:'에탐부톨', dose:'800 mg', freq:'1', interval:'1 일', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', note:'간독성 기여도 낮음' }
     ],
-    detailTimeline: (withReg) => `64세 남성(${withReg ? '김OO, 2404-1190, ' : ''}폐결핵, HBV(-)) 환자의 항결핵 1차 요법 중 발생한 간손상 사례임.\n• 2026-04-27 HREZ 4제(Isoniazid 300mg, Rifampin 600mg, Ethambutol 800mg, Pyrazinamide 1500mg) 시작\n• 2026-05-18(복용 3주) 오심·식욕부진과 함께 AST 412 U/L, ALT 538 U/L, T.Bil 2.4 mg/dL 확인 → 전 약물 중단\n• 2026-05-25(중단 7일) 추적 검사 AST 68 / ALT 84로 현저히 호전`,
+    detailTimeline: (withReg) => `64세 남성(${withReg ? '김OO, 2404-1190, ' : ''}폐결핵, HBV(-)) 항결핵 1차 요법 중 발생한 간손상 사례임.\n• 2026-04-27 HREZ 4제(Isoniazid 300mg, Rifampin 600mg, Ethambutol 800mg, Pyrazinamide 1500mg) 시작\n• 5/18(복용 3주) 오심·식욕부진 및 AST 412 U/L, ALT 538 U/L, T.Bil 2.4 mg/dL 확인 → 전 약물 중단\n• 5/25(중단 7일) 추적 검사 AST 68 / ALT 84로 현저히 호전`,
     detailProse: (withReg) => `64세 남성(${withReg ? '김OO, 2404-1190, ' : ''}폐결핵) 환자가 2026년 4월 27일 HREZ 4제 요법을 시작한 뒤 복용 3주차인 5월 18일 오심 및 식욕부진과 함께 AST 412 U/L, ALT 538 U/L, Total Bilirubin 2.4 mg/dL 상승이 확인되었다. 전 약물 중단(5/18) 1주일 후인 5월 25일 추적 검사에서 AST 68 / ALT 84로 회복 중이다.`,
     opinionPartsText: {
       clinical: 'HREZ 복용 3주차에 ALT > 10×ULN 간세포형 손상이 발현하고 전 약물 중단 7일 만에 뚜렷하게 호전됨',
@@ -1580,9 +1663,19 @@ const CASES = [
     ],
     evidence: [
       {
+        drug: 'Pyrazinamide (피라진아미드정)',
+        kpicQuery: '피라진아미드',
+        role: '1순위 · 약학정보원(KPIC)',
+        status: '국내 허가사항 기재 ✓',
+        quote: '약학정보원(식약처 허가사항): 투여 중 간장애·황달이 나타날 수 있으므로 정기적인 간기능 검사 실시 및 이상 시 즉시 투여 중지 권고.',
+        sourceLabel: '약학정보원 (피라진아미드) ↗',
+        url: kpicUrl('피라진아미드')
+      },
+      {
         drug: 'Pyrazinamide (+ Isoniazid/Rifampin)',
-        role: '주 의심약물',
-        status: 'NIH LiverTox 확립 ✓',
+        kpicQuery: '피라진아미드',
+        role: '2순위 · NIH LiverTox',
+        status: '외부 공신력 문헌 ✓',
         quote: '“Pyrazinamide is a well-established cause of clinically apparent acute liver injury, typically arising during the initial 2-month intensive phase of antituberculosis therapy; risk increases when combined with isoniazid and rifampin.”',
         sourceLabel: 'NIH NIDDK LiverTox (Pyrazinamide) ↗',
         url: 'https://www.ncbi.nlm.nih.gov/books/NBK548/'
@@ -1617,16 +1710,16 @@ const CASES = [
     suspectedDrug: 'Pethidine · Ropivacaine',
     severityRank: 2,
     title: '이상사례 보고서 — 분만 후 경막외 Ropivacaine · Pethidine 어지럼/저혈압',
-    rawEmr: `[산부인과 병동 5/11] 이OO (2405-0412), 33세 여성. 09:00 경막외 Ropivacaine PCA 유지 중, 10:20 떨림으로 Pethidine 25mg IV 단회 투여. 10:40 BP 88/52, 어지럼·오심 발생 → 앙와위 휴식 및 수액 300mL 투여 후 11:30 회복.`,
+    rawEmr: `[산부인과 병동 5/11] 이OO (2405-0412), 33세 여성. 09:00 경막외 Ropivacaine PCA 유지 중, 10:20 떨림으로 Pethidine 25mg IV 1회 투여. 10:40 BP 88/52, 어지럼·오심 발생 → 앙와위 휴식 및 수액 300mL 투여 후 11:30 회복.`,
     adrRows: [
-      { term:'일시적 저혈압 · 어지럼 (BP 88/52)', meddra:'10013573', onset:'2026-05-11 10:40', end:'2026-05-11 11:30', outcome:'회복됨', sae:'비중대', action:'앙와위 안정 · 수액 300mL' }
+      { term:'일시적 저혈압 · 어지럼 (BP 88/52)', meddra:'10013573', startDate:'2026-05-11', endDate:'2026-05-11', timeNote:'10:40~11:30', outcome:'회복됨', sae:'비중대', action:'앙와위 안정 · 수액 300mL' }
     ],
     suspectRows: [
-      { drug:'페치딘주 (Pethidine)', dose:'25 mg IV 단회', period:'2026-05-11 10:20', purpose:'분만 후 떨림 완화', action:'단회 투여 완료', lot:'—' },
-      { drug:'로피바카인주 (Ropivacaine PCA)', dose:'경막외 지속주입', period:'2026-05-11 09:00 ~ 유지', purpose:'제왕절개 후 무통관리', action:'수액 후 유지', lot:'—' }
+      { drug:'페치딘주 (Pethidine · IV)', kpicQuery:'페치딘주', dose:'25 mg', freq:'1', interval:'필요시', startDate:'2026-05-11', endDate:'2026-05-11', indication:'전율 / 떨림', meddraCode:'10008531', action:'투여 완료', lot:'—' },
+      { drug:'로피바카인주 (Ropivacaine · 경막외)', kpicQuery:'로피바카인', dose:'지속주입', freq:'1', interval:'0.5 일', startDate:'2026-05-11', endDate:'', indication:'제왕절개', meddraCode:'10006832', action:'수액 후 유지', lot:'—' }
     ],
     concomRows: [],
-    detailTimeline: (withReg) => `33세 여성(${withReg ? '이OO, 2405-0412, ' : ''}제왕절개 분만 후) 환자의 무통치료 중 발생한 어지럼·저혈압 사례임.\n• 2026-05-11 09:00 경막외 Ropivacaine PCA 유지 시작\n• 2026-05-11 10:20 떨림으로 Pethidine 25mg IV 단회 투여\n• 2026-05-11 10:40 혈압 88/52 mmHg 저혈압 및 어지럼·오심 발생 → 하트만 수액 300mL·침상 안정 후 11:30 회복됨`,
+    detailTimeline: (withReg) => `33세 여성(${withReg ? '이OO, 2405-0412, ' : ''}제왕절개 분만 후) 무통치료 중 발생한 어지럼·저혈압 사례임.\n• 2026-05-11 09:00 경막외 Ropivacaine PCA 유지 시작\n• 10:20 떨림으로 Pethidine 25mg IV 추가 투여\n• 10:40 혈압 88/52 mmHg 저혈압 및 어지럼·오심 발생 → 하트만 수액 300mL·침상 안정 후 11:30 회복됨`,
     detailProse: (withReg) => `33세 여성(${withReg ? '이OO, 2405-0412, ' : ''}제왕절개 분만 후)이 경막외 Ropivacaine PCA 유지 중 2026년 5월 11일 10:20 Pethidine 25mg 정주 20분 뒤(10:40) 일시적 저혈압(BP 88/52)과 어지럼이 나타났으나 수액 300mL 투여 후 11:30 회복되었다.`,
     opinionPartsText: {
       clinical: '경막외 국소마취제 유지 중 마약성 진통제 정주 20분 뒤 발현하고 수액 처치로 신속 회복됨',
@@ -1642,9 +1735,9 @@ const CASES = [
       who: 'Probable (상당히 확실함)',
       kor: '8점 (Probable)',
       naranjo: '6점 (Probable)',
-      ctcae: 'CTCAE G2 · 비충대(수액 후 신속 회복)',
+      ctcae: 'CTCAE G2 · 비중대(수액 후 신속 회복)',
       conditions: [
-        { term:'단회 투여(Pethidine)', tip:'단회 투여 후 자연 소실과 수액 처치가 겹쳐 엄격한 중단 효과 평가 시 1점 감산 여지가 있습니다.', result:'단일약 기준 Possible 가능' }
+        { term:'1회 추가 투여(Pethidine)', tip:'1회 추가 투여 후 자연 소실과 수액 처치가 겹쳐 엄격한 중단 효과 평가 시 1점 감산 여지가 있습니다.', result:'단일약 기준 Possible 가능' }
       ],
       kaersBox: '의심약: Pethidine · Ropivacaine (정기보고 대상)',
       emrBox: '절대 금기 아님 → 산후 병용 시 혈압 모니터링 권고',
@@ -1660,22 +1753,33 @@ const CASES = [
     },
     timeline: [
       { time:'5/11 09:00', label:'경막외 Ropivacaine PCA', tag:'유지', pct:12, endPct:80, single:false, adr:false, detail:'교감신경 차단 작용' },
-      { time:'5/11 10:20', label:'Pethidine 25mg IV', tag:'단회', pct:35, single:true, adr:false, detail:'투여 20분 뒤 증상 발현' },
+      { time:'5/11 10:20', label:'Pethidine 25mg IV', tag:'추가 투여', pct:35, single:true, adr:false, detail:'투여 20분 뒤 증상 발현' },
       { time:'5/11 10:40', label:'BP 88/52 · 어지럼·오심', tag:'이상반응', pct:45, endPct:68, single:false, adr:true, detail:'수액 300mL 투여 후 11:30 회복' }
     ],
     evidence: [
       {
-        drug: 'Pethidine / Meperidine (페치딘주)',
-        role: '촉발 약물',
-        status: 'FDA 라벨 기재 ✓',
+        drug: 'Pethidine / Ropivacaine (페치딘·로피바카인)',
+        kpicQuery: '페치딘주',
+        role: '1순위 · 약학정보원(KPIC)',
+        status: '국내 허가사항 기재 ✓',
+        quote: '약학정보원(식약처 허가사항): 마약성 진통제(페치딘) 및 국소마취제(로피바카인) 모두 저혈압·어지럼·오심을 유발할 수 있어 산후 병용 시 활력징후 모니터링 권고.',
+        sourceLabel: '약학정보원 (페치딘주) ↗',
+        url: kpicUrl('페치딘주')
+      },
+      {
+        drug: 'Pethidine / Meperidine',
+        kpicQuery: '페치딘주',
+        role: '2순위 · FDA DailyMed',
+        status: '외부 공신력 문헌 ✓',
         quote: '“The most frequently observed adverse reactions include lightheadedness, dizziness, sedation, nausea, vomiting, and sweating... more prominent in ambulatory patients.”',
         sourceLabel: 'FDA DailyMed (Meperidine) ↗',
         url: 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=meperidine'
       },
       {
-        drug: 'Ropivacaine (로피바카인주)',
-        role: '배경 병용약',
-        status: 'FDA 라벨 기재 ✓',
+        drug: 'Ropivacaine',
+        kpicQuery: '로피바카인',
+        role: '2순위 · FDA DailyMed',
+        status: '외부 공신력 문헌 ✓',
         quote: '“Maternal hypotension has resulted from regional anesthesia with ropivacaine hydrochloride for obstetrical pain relief; local anesthetics produce vasodilation by blocking sympathetic nerves.”',
         sourceLabel: 'FDA DailyMed (Ropivacaine) ↗',
         url: 'https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ropivacaine'
@@ -1999,19 +2103,55 @@ function toggleBlankBlock(which) {
   if (which === 'meta' && c.showMeta) renderMetaBar();
 }
 
+function formatDateInput(inp, kind, idx, field) {
+  const digits = (inp.value || '').replace(/\D/g, '').slice(0, 8);
+  let out = digits;
+  if (digits.length > 6) out = `${digits.slice(0,4)}-${digits.slice(4,6)}-${digits.slice(6)}`;
+  else if (digits.length > 4) out = `${digits.slice(0,4)}-${digits.slice(4)}`;
+  if (inp.value !== out) inp.value = out;
+  updateStructuredCell(kind, idx, field, out);
+}
+
 function renderMetaBar() {
   const c = getCase();
-  const strip = document.getElementById('metaStrip');
-  if (!strip) return;
+  const box = document.getElementById('secPatientTbl');
+  if (!box) return;
   const list = (c.meta || []).map((m, idx) => ({ ...m, idx }))
     .filter(m => reportConfig.showRegNo || m.k !== '등록번호');
-  strip.innerHTML = list.length ? list.map(m => `
-    <span class="meta-pill">
-      <span class="meta-k">${escapeHtml(m.k)}</span>
-      <span class="meta-v" contenteditable="true" onblur="updateMetaVal(${m.idx}, this.innerText)">${escapeHtml(m.v)}</span>
-      <button class="meta-del" onclick="removeMetaItem(${m.idx})" title="항목 삭제">×</button>
-    </span>
-  `).join('') : `<span style="font-size:11px; color:var(--ink-muted);">등록된 항목 없음 — [+ 항목 추가] 또는 [✨ 본문 정리]를 누르세요.</span>`;
+  if (!list.length) {
+    box.innerHTML = `<table class="a4-tight-tbl"><tbody><tr><td style="color:var(--ink-muted); text-align:center;">등록된 항목 없음 — 상단 [+ 항목 추가] 또는 [본문 정리]를 누르세요.</td></tr></tbody></table>`;
+    return;
+  }
+  const rows = [];
+  for (let i = 0; i < list.length; i += 2) {
+    rows.push([list[i], list[i + 1] || null]);
+  }
+  box.innerHTML = `
+    <table class="a4-tight-tbl">
+      <tbody>
+        ${rows.map(([a, b]) => `
+          <tr>
+            <th style="width:15%;">${escapeHtml(a.k)}</th>
+            <td style="width:35%;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                <span contenteditable="true" spellcheck="false" style="flex:1; outline:none; font-weight:700;" onblur="updateMetaVal(${a.idx}, this.innerText)">${escapeHtml(a.v)}</span>
+                <button class="tbl-del-btn" onclick="removeMetaItem(${a.idx})" title="삭제">×</button>
+              </div>
+            </td>
+            ${b ? `
+              <th style="width:15%;">${escapeHtml(b.k)}</th>
+              <td style="width:35%;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                  <span contenteditable="true" spellcheck="false" style="flex:1; outline:none; font-weight:700;" onblur="updateMetaVal(${b.idx}, this.innerText)">${escapeHtml(b.v)}</span>
+                  <button class="tbl-del-btn" onclick="removeMetaItem(${b.idx})" title="삭제">×</button>
+                </div>
+              </td>
+            ` : `<th style="width:15%;"></th><td style="width:35%;"></td>`}
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
 }
 
 function renderA4StructuredTables() {
@@ -2026,30 +2166,34 @@ function renderA4StructuredTables() {
         <thead>
           <tr>
             <th style="width:24%;">이상반응명 (MedDRA)</th>
-            <th style="width:15%;">발현시각</th>
-            <th style="width:15%;">종료시각</th>
+            <th style="width:21%;">발현일 · 종료일</th>
             <th style="width:15%;">회복여부(결과)</th>
-            <th style="width:11%;">중대성</th>
+            <th style="width:12%;">중대성</th>
             <th>조치 · 처치</th>
-            <th style="width:26px;"></th>
+            <th style="width:24px;"></th>
           </tr>
         </thead>
         <tbody>
           ${rows.length ? rows.map((r, i) => `
             <tr>
-              <td contenteditable="true" onblur="updateStructuredCell('adr',${i},'term',this.innerText)"><b>${escapeHtml(r.term)}</b>${r.meddra ? `<br/><span style="font-size:10px; color:var(--ink-muted);">${escapeHtml(r.meddra)}</span>` : ''}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('adr',${i},'onset',this.innerText)">${escapeHtml(r.onset)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('adr',${i},'end',this.innerText)">${escapeHtml(r.end)}</td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'term',this.innerText)"><b>${escapeHtml(r.term)}</b>${r.meddra ? `<br/><span style="font-size:10px; color:var(--ink-muted);">MedDRA ${escapeHtml(r.meddra)}</span>` : ''}</td>
+              <td>
+                <div class="date-pair">
+                  <div class="date-row"><span class="date-lbl">시</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'adr',${i},'startDate')" /></div>
+                  <div class="date-row"><span class="date-lbl">종</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'adr',${i},'endDate')" /></div>
+                </div>
+                ${r.timeNote ? `<div style="font-size:10px; color:var(--ink-muted); margin-top:2px;">${escapeHtml(r.timeNote)}</div>` : ''}
+              </td>
               <td>
                 <select class="cell-sel" onchange="updateStructuredCell('adr',${i},'outcome',this.value)">
                   ${outcomes.map(o => `<option ${r.outcome === o ? 'selected' : ''}>${o}</option>`).join('')}
                 </select>
               </td>
-              <td contenteditable="true" onblur="updateStructuredCell('adr',${i},'sae',this.innerText)">${escapeHtml(r.sae)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('adr',${i},'action',this.innerText)">${escapeHtml(r.action)}</td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'sae',this.innerText)">${escapeHtml(r.sae)}</td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'action',this.innerText)">${escapeHtml(r.action)}</td>
               <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('adr',${i})">×</button></td>
             </tr>
-          `).join('') : `<tr><td colspan="7" style="color:var(--ink-muted); text-align:center;">등록된 이상반응 없음 (+ 이상반응 행 추가)</td></tr>`}
+          `).join('') : `<tr><td colspan="6" style="color:var(--ink-muted); text-align:center;">등록된 이상반응 없음 (+ 이상반응 행 추가)</td></tr>`}
         </tbody>
       </table>
     `;
@@ -2062,27 +2206,37 @@ function renderA4StructuredTables() {
       <table class="a4-tight-tbl">
         <thead>
           <tr>
-            <th style="width:22%;">의심의약품</th>
-            <th style="width:16%;">용량 · 경로</th>
+            <th style="width:20%;">의심의약품 (경로)</th>
+            <th style="width:10%;">용량</th>
+            <th style="width:6%; text-align:center;">횟수</th>
+            <th style="width:9%;">투여간격</th>
             <th style="width:18%;">투여기간</th>
-            <th style="width:16%;">투여 목적</th>
-            <th>투여 조치</th>
-            <th style="width:11%;">제조번호</th>
-            <th style="width:26px;"></th>
+            <th style="width:16%;">투여 목적 (MedDRA)</th>
+            <th>투여 조치 · Lot</th>
+            <th style="width:24px;"></th>
           </tr>
         </thead>
         <tbody>
           ${rows.length ? rows.map((r, i) => `
             <tr>
-              <td contenteditable="true" onblur="updateStructuredCell('suspect',${i},'drug',this.innerText)"><b>${escapeHtml(r.drug)}</b></td>
-              <td contenteditable="true" onblur="updateStructuredCell('suspect',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('suspect',${i},'period',this.innerText)">${escapeHtml(r.period)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('suspect',${i},'purpose',this.innerText)">${escapeHtml(r.purpose)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('suspect',${i},'action',this.innerText)">${escapeHtml(r.action)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('suspect',${i},'lot',this.innerText)">${escapeHtml(r.lot)}</td>
+              <td>
+                <div contenteditable="true" spellcheck="false" style="font-weight:700; outline:none;" onblur="updateStructuredCell('suspect',${i},'drug',this.innerText)">${escapeHtml(r.drug)}</div>
+                <a class="drug-kpic-link" href="${kpicUrl(r.kpicQuery || r.drug)}" target="_blank" rel="noopener">약학정보원 ↗</a>
+              </td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</td>
+              <td contenteditable="true" spellcheck="false" style="text-align:center;" onblur="updateStructuredCell('suspect',${i},'freq',this.innerText)">${escapeHtml(r.freq||'1')}</td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'interval',this.innerText)">${escapeHtml(r.interval||'')}</td>
+              <td>
+                <div class="date-pair">
+                  <div class="date-row"><span class="date-lbl">시</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'suspect',${i},'startDate')" /></div>
+                  <div class="date-row"><span class="date-lbl">종</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'suspect',${i},'endDate')" /></div>
+                </div>
+              </td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'indication',this.innerText)"><b>${escapeHtml(r.indication||'')}</b>${r.meddraCode ? `<br/><span style="font-size:10px; color:var(--ink-muted);">MedDRA ${escapeHtml(r.meddraCode)}</span>` : ''}</td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'action',this.innerText)">${escapeHtml(r.action)}${r.lot ? `<br/><span style="font-size:10px; color:var(--ink-muted);">Lot: ${escapeHtml(r.lot)}</span>` : ''}</td>
               <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('suspect',${i})">×</button></td>
             </tr>
-          `).join('') : `<tr><td colspan="7" style="color:var(--ink-muted); text-align:center;">등록된 의심의약품 없음 (+ 의심약 추가)</td></tr>`}
+          `).join('') : `<tr><td colspan="8" style="color:var(--ink-muted); text-align:center;">등록된 의심의약품 없음 (+ 의심약 추가)</td></tr>`}
         </tbody>
       </table>
     `;
@@ -2095,25 +2249,37 @@ function renderA4StructuredTables() {
       <table class="a4-tight-tbl">
         <thead>
           <tr>
-            <th style="width:24%;">병용의약품</th>
-            <th style="width:17%;">용량 · 용법</th>
+            <th style="width:20%;">병용의약품 (경로)</th>
+            <th style="width:10%;">용량</th>
+            <th style="width:6%; text-align:center;">횟수</th>
+            <th style="width:9%;">투여간격</th>
             <th style="width:18%;">투여기간</th>
-            <th style="width:19%;">투여 목적</th>
+            <th style="width:17%;">투여 목적 (MedDRA)</th>
             <th>비고 (감별 사유)</th>
-            <th style="width:26px;"></th>
+            <th style="width:24px;"></th>
           </tr>
         </thead>
         <tbody>
           ${rows.length ? rows.map((r, i) => `
             <tr>
-              <td contenteditable="true" onblur="updateStructuredCell('concom',${i},'drug',this.innerText)"><b>${escapeHtml(r.drug)}</b></td>
-              <td contenteditable="true" onblur="updateStructuredCell('concom',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('concom',${i},'period',this.innerText)">${escapeHtml(r.period)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('concom',${i},'purpose',this.innerText)">${escapeHtml(r.purpose)}</td>
-              <td contenteditable="true" onblur="updateStructuredCell('concom',${i},'note',this.innerText)">${escapeHtml(r.note)}</td>
+              <td>
+                <div contenteditable="true" spellcheck="false" style="font-weight:700; outline:none;" onblur="updateStructuredCell('concom',${i},'drug',this.innerText)">${escapeHtml(r.drug)}</div>
+                <a class="drug-kpic-link" href="${kpicUrl(r.kpicQuery || r.drug)}" target="_blank" rel="noopener">약학정보원 ↗</a>
+              </td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</td>
+              <td contenteditable="true" spellcheck="false" style="text-align:center;" onblur="updateStructuredCell('concom',${i},'freq',this.innerText)">${escapeHtml(r.freq||'1')}</td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'interval',this.innerText)">${escapeHtml(r.interval||'')}</td>
+              <td>
+                <div class="date-pair">
+                  <div class="date-row"><span class="date-lbl">시</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'concom',${i},'startDate')" /></div>
+                  <div class="date-row"><span class="date-lbl">종</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'concom',${i},'endDate')" /></div>
+                </div>
+              </td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'indication',this.innerText)"><b>${escapeHtml(r.indication||'')}</b>${r.meddraCode ? `<br/><span style="font-size:10px; color:var(--ink-muted);">MedDRA ${escapeHtml(r.meddraCode)}</span>` : ''}</td>
+              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'note',this.innerText)">${escapeHtml(r.note)}</td>
               <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('concom',${i})">×</button></td>
             </tr>
-          `).join('') : `<tr><td colspan="6" style="color:var(--ink-muted); text-align:center;">병용의약품 없음 (+ 병용약 추가)</td></tr>`}
+          `).join('') : `<tr><td colspan="8" style="color:var(--ink-muted); text-align:center;">병용의약품 없음 (+ 병용약 추가)</td></tr>`}
         </tbody>
       </table>
     `;
@@ -2126,8 +2292,8 @@ function renderA4StructuredTables() {
       <table class="a4-tight-tbl">
         <thead>
           <tr>
-            <th style="width:24%;">성분 · 분류</th>
-            <th style="width:18%;">허가사항 · 문헌</th>
+            <th style="width:23%;">성분 · 출처 우선순위</th>
+            <th style="width:19%;">공식 문헌 링크</th>
             <th>근거 요약 및 인용문</th>
           </tr>
         </thead>
@@ -2154,9 +2320,9 @@ function updateStructuredCell(kind, idx, field, val) {
 
 function addStructuredRow(kind) {
   const c = getCase();
-  if (kind === 'adr') { c.adrRows = c.adrRows || []; c.adrRows.push({ term:'이상반응 입력', meddra:'', onset:'', end:'', outcome:'회복되지않음', sae:'비중대', action:'' }); }
-  if (kind === 'suspect') { c.suspectRows = c.suspectRows || []; c.suspectRows.push({ drug:'의심약명', dose:'', period:'', purpose:'', action:'투여 중지', lot:'' }); }
-  if (kind === 'concom') { c.concomRows = c.concomRows || []; c.concomRows.push({ drug:'병용약명', dose:'', period:'', purpose:'', note:'' }); }
+  if (kind === 'adr') { c.adrRows = c.adrRows || []; c.adrRows.push({ term:'이상반응 입력', meddra:'', startDate:'', endDate:'', timeNote:'', outcome:'회복되지않음', sae:'비중대', action:'' }); }
+  if (kind === 'suspect') { c.suspectRows = c.suspectRows || []; c.suspectRows.push({ drug:'의심약명', kpicQuery:'', dose:'', freq:'1', interval:'1 일', startDate:'', endDate:'', indication:'투여 목적 입력', meddraCode:'', action:'투여 중지', lot:'' }); }
+  if (kind === 'concom') { c.concomRows = c.concomRows || []; c.concomRows.push({ drug:'병용약명', kpicQuery:'', dose:'', freq:'1', interval:'1 일', startDate:'', endDate:'', indication:'투여 목적 입력', meddraCode:'', note:'' }); }
   renderA4StructuredTables();
 }
 
@@ -2384,7 +2550,7 @@ function renderA4Content() {
       const escSugg = escapeHtml(fx.sugg);
       if (fx.applied && fx.appliedTo) {
         const escNew = escapeHtml(fx.appliedTo);
-        const rep = `<span class="hl-issue applied"><ruby><span class="hl-base" title="커서를 두고 직접 수정할 수 있습니다">${escNew}</span><rt contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="클릭하면 원문 '${escOrig}'(으)로 되돌립니다">↶ 원복 (${escOrig})</rt></ruby></span>`;
+        const rep = `<span class="hl-issue applied"><ruby><span class="hl-base" title="커서를 두고 직접 수정할 수 있습니다">${escNew}</span><rt contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="되돌리기">${SVG_UNDO}</rt></ruby></span>`;
         html = html.replace(escNew, rep);
       } else if (html.includes(escOrig)) {
         const cls = fx.type === 'spell' ? 'spell' : 'clinical';
@@ -2466,7 +2632,8 @@ function restoreDoc() {
 
 /* ==================== PATIENT INFO AUTO-EXTRACTOR ==================== */
 function parsePatientInfoFromText() {
-  const txt = getCleanEditorText(document.getElementById('a4DetailEditor')) + ' ' + document.getElementById('chatInput').value;
+  const chatEl = document.getElementById('chatInput');
+  const txt = getCleanEditorText(document.getElementById('a4DetailEditor')) + ' ' + (chatEl ? chatEl.innerText : '');
   if (!txt.trim()) { toast('본문 또는 채팅 입력창에 환자 내용을 먼저 써 주세요.'); return; }
   const c = getCase();
   c.meta = c.meta || [];
@@ -2609,7 +2776,7 @@ function renderRightPanel() {
     <div class="doubt-item ${d.resolved ? 'resolved' : ''}">
       <div>${d.text}</div>
       <div class="doubt-item-btns">
-        <button class="btn-xs primary" onclick="askDoubtInChat('${escapeHtml(d.text)}')">💬 챗봇에 질문</button>
+        <button class="btn-xs primary" onclick="askDoubtInChat('${escapeHtml(d.text)}')">챗봇에 질문</button>
         <button class="btn-xs" onclick="toggleDoubt('${d.id}')">${d.resolved ? '다시 열기' : '✓ 확인 완료'}</button>
       </div>
     </div>
@@ -2630,21 +2797,21 @@ function renderRightPanel() {
     <div class="lit-card">
       <div class="lit-card-top">
         <span class="lit-drug">${escapeHtml(item.drug)}</span>
-        <span class="lit-role-tag ${item.role.includes('의심') ? '' : 'concom'}">${escapeHtml(item.role)}</span>
+        <span class="lit-role-tag ${item.role.includes('1순위') ? '' : 'concom'}">${escapeHtml(item.role)}</span>
       </div>
       <div class="lit-status">${escapeHtml(item.status)}</div>
       <div class="lit-quote">${escapeHtml(item.quote)}</div>
       <div class="lit-foot">
         <a href="${item.url}" target="_blank" rel="noopener">${escapeHtml(item.sourceLabel)}</a>
-        <button class="btn-xs" onclick="copyText('${escapeHtml(item.quote)}', '문헌 인용문을 복사했습니다.')">인용 복사</button>
+        <button class="ico-btn" onclick="copyText('${escapeHtml(item.quote)}', '문헌 인용문을 복사했습니다.')" title="문헌 인용 복사">${SVG_COPY}</button>
       </div>
     </div>
-  `).join('') : `<div style="font-size:11.5px; color:var(--ink-muted);">약물명이 식별되면 허가사항과 문헌 근거를 표시합니다.</div>`;
+  `).join('') : `<div style="font-size:11.5px; color:var(--ink-muted);">약물명이 식별되면 약학정보원·허가사항 근거를 우선 표시합니다.</div>`;
 
   const medHtml = c.meddra.length ? c.meddra.map(m => `
     <div class="meddra-item">
       <span><b>${escapeHtml(m.ko)}</b> (${escapeHtml(m.en)} · ${m.code})</span>
-      <button class="btn-xs" onclick="copyText('${m.ko}(${m.code})', 'MedDRA 용어를 복사했습니다.')">복사</button>
+      <button class="ico-btn" onclick="copyText('${m.ko}(${m.code})', 'MedDRA 용어를 복사했습니다.')" title="MedDRA 용어 복사">${SVG_COPY}</button>
     </div>
   `).join('') : `<div style="font-size:11.5px; color:var(--ink-muted);">이상반응 입력 후 MedDRA LLT 코드가 매핑됩니다.</div>`;
 
@@ -2793,10 +2960,27 @@ function addSelectionToChat() {
   document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
   const ws = document.getElementById('workspaceGrid');
   if (ws.classList.contains('chat-hidden')) toggleChatPane();
-  chatAttachments.push({ id: 'q_' + Date.now(), type:'quote', label: `❝ "${selectedTextQuote}"` });
-  renderChatAttachments();
-  document.getElementById('chatInput').focus();
-  toast('선택한 문장을 채팅 입력칸에 추가했습니다.');
+  const ed = document.getElementById('chatInput');
+  const qSpan = document.createElement('span');
+  qSpan.className = 'chat-inline-quote';
+  qSpan.setAttribute('contenteditable', 'false');
+  qSpan.textContent = `"${selectedTextQuote}"`;
+  if (ed.innerText.trim().length > 0 && !ed.innerText.endsWith(' ')) {
+    ed.appendChild(document.createTextNode(' '));
+  }
+  ed.appendChild(qSpan);
+  const sp = document.createTextNode(' ');
+  ed.appendChild(sp);
+  ed.focus();
+  try {
+    const rng = document.createRange();
+    rng.setStartAfter(sp);
+    rng.collapse(true);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(rng);
+  } catch (_) {}
+  toast('선택한 문장을 채팅 입력칸에 추가했습니다. 이어서 코멘트를 입력하세요.');
 }
 
 /* ==================== HOVER TOOLTIPS (EDGE-CLAMPED, CLEAN) ==================== */
@@ -2869,7 +3053,7 @@ function toggleChatPane() {
 }
 
 function attachMock(kind) {
-  const label = kind === 'image' ? '🖼 경과기록_캡처.png (Vision)' : '📎 처방내역_0521.pdf';
+  const label = kind === 'image' ? '이미지: 경과기록_캡처.png (Vision)' : '파일: 처방내역_0521.pdf';
   chatAttachments.push({ id:'a_' + Date.now(), type: kind, label });
   renderChatAttachments();
 }
@@ -2891,28 +3075,36 @@ function removeAttachment(id) {
 function askDoubtInChat(q) {
   const ws = document.getElementById('workspaceGrid');
   if (ws.classList.contains('chat-hidden')) toggleChatPane();
-  document.getElementById('chatInput').value = `확인 필요 의문점 관련: ${q}`;
-  document.getElementById('chatInput').focus();
+  const ed = document.getElementById('chatInput');
+  ed.innerHTML = `<span class="chat-inline-quote" contenteditable="false">"${escapeHtml(q)}"</span> 이 항목 확인해줘`;
+  ed.focus();
 }
 
 function runQuickPrompt(text) {
-  document.getElementById('chatInput').value = text;
+  document.getElementById('chatInput').innerText = text;
   if (text.includes('첨삭까지')) setChatScope('edit');
   else if (text.includes('한 번에')) setChatScope('review');
   else setChatScope('write');
   sendChat();
 }
 
+function onChatKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendChat();
+  }
+}
+
 function sendChat() {
   const inp = document.getElementById('chatInput');
-  const text = inp.value.trim();
+  const text = (inp.innerText || '').trim();
+  const htmlSnapshot = inp.innerHTML.trim();
   if (!text && !chatAttachments.length) return;
   const msgBox = document.getElementById('chatMessages');
-  const attText = chatAttachments.map(a => a.label).join(' · ');
-  const userFull = (attText ? `[첨부: ${attText}]\n` : '') + text;
+  const attText = chatAttachments.map(a => `<span class="att-chip" style="margin-bottom:4px;">${escapeHtml(a.label)}</span>`).join(' ');
 
-  msgBox.innerHTML += `<div class="msg user"><div class="msg-bubble">${escapeHtml(userFull).replace(/\n/g,'<br/>')}</div><div class="msg-meta">나 · 방금</div></div>`;
-  inp.value = '';
+  msgBox.innerHTML += `<div class="msg user"><div class="msg-bubble">${attText ? attText + '<br/>' : ''}${htmlSnapshot || escapeHtml(text)}</div><div class="msg-meta">나 · 방금</div></div>`;
+  inp.innerHTML = '';
   chatAttachments = [];
   renderChatAttachments();
 
@@ -3238,7 +3430,7 @@ function renderEvalModal(tab) {
   const body = document.getElementById('evalModalBody');
   const editHint = `
     <div style="font-size:11.5px; color:var(--ink-soft); background:var(--surface-sub); border:1px solid var(--border); border-radius:8px; padding:7px 10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-      <span>각 <b style="color:var(--green);">✓</b>/<b style="color:var(--red);">✕</b> 배지를 눌러 직접 수정하고, 근거 문장도 바로 고칠 수 있습니다. 문장을 드래그하면 <b>[💬 채팅에 추가]</b>가 뜹니다.</span>
+      <span>각 <b style="color:var(--green);">✓</b>/<b style="color:var(--red);">✕</b> 배지를 눌러 직접 수정하고, 근거 문장도 바로 고칠 수 있습니다. 문장을 드래그하면 <b>[채팅에 추가]</b>가 뜹니다.</span>
       <button class="btn-xs" onclick="resetEvalDetail('${tab}')">↺ 초기 판정 복원</button>
     </div>
   `;
@@ -3356,7 +3548,7 @@ function renderRefModal(tab) {
   if (tab === 'wiki') {
     body.innerHTML = `
       <div class="card" style="background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 22%, transparent);">
-        <div class="card-head"><strong>⚡ 토큰 절감형 LLM Wiki 지식 베이스</strong><span style="font-size:11px; color:var(--accent); font-weight:700;">.adr-note/wiki/index.md 활성</span></div>
+        <div class="card-head"><strong>토큰 절감형 LLM Wiki 지식 베이스</strong><span style="font-size:11px; color:var(--accent); font-weight:700;">.adr-note/wiki/index.md 활성</span></div>
         <p style="font-size:12px; color:var(--ink-soft);">사용자가 등록한 참고자료를 한 번만 Markdown 요약 카드로 컴파일해 두고, 챗봇 질문 시 목차(index)와 필요한 요약 페이지만 읽어 AI 토큰 소모를 대폭 줄입니다.</p>
       </div>
       <div style="display:flex; gap:6px;">
@@ -3372,7 +3564,7 @@ function renderRefModal(tab) {
         ${userRefs.map(r => `
           <div class="card">
             <div class="card-head">
-              <strong>📚 ${escapeHtml(r.name)}</strong>
+              <strong>${escapeHtml(r.name)}</strong>
               <div style="display:flex; gap:6px; align-items:center;">
                 <span class="lit-role-tag ${r.role.includes('기준 아님') ? 'concom' : ''}">${escapeHtml(r.role)}</span>
                 <button class="btn-xs" onclick="delUserRef('${r.id}')">삭제</button>
@@ -3535,7 +3727,7 @@ function switchQuizTab(tab) {
       <p style="font-size:12px; color:var(--ink-soft);">복잡한 <b>① EMR 원문 → ② 시간대별로 정리한 내 상세내용 → ③ 내 평가·검토의견</b> 3단 세트를 여러 건 등록하면 AI가 선생님의 요약 방식과 평가 기준을 정확히 학습합니다.</p>
       <div class="card" style="background:var(--surface-sub);">
         <div class="card-head" style="margin-bottom:6px;">
-          <strong style="font-size:12px;">${editingItem ? '✎ 선택한 사례 수정 중' : '+ 새 학습 사례 추가 (3카드 입력)'}</strong>
+          <strong style="font-size:12px;">${editingItem ? '선택한 사례 수정 중' : '+ 새 학습 사례 추가 (3카드 입력)'}</strong>
           ${editingItem ? `<button class="btn-xs" onclick="editingPathBId=null; switchQuizTab('pathB');">수정 취소</button>` : ''}
         </div>
         <input class="field-inp" id="pbTitle" value="${escapeHtml(editingItem ? editingItem.title : '')}" placeholder="사례 제목 (예: Vancomycin Red Man 증후군)" style="margin-bottom:8px;" />
@@ -3573,7 +3765,7 @@ function switchQuizTab(tab) {
           </div>
         `).join('')}
       </div>
-      <button class="btn-primary-sm" style="justify-content:center;" onclick="toast('${pathBCases.length}개 사례의 EMR 요약 방식·시간대 정리·평가 기준을 학습해 반영했습니다.'); closeModal('modalQuiz');">✨ ${pathBCases.length}개 3단 사례 통합 학습하기</button>
+      <button class="btn-primary-sm" style="justify-content:center;" onclick="toast('${pathBCases.length}개 사례의 EMR 요약 방식·시간대 정리·평가 기준을 학습해 반영했습니다.'); closeModal('modalQuiz');">${pathBCases.length}개 3단 사례 통합 학습하기</button>
     `;
   }
 }
@@ -3628,7 +3820,7 @@ function openTimelineModal() {
         </div>
       `).join('')}
     </div>
-    <p style="font-size:11.5px; color:var(--ink-muted);">● 원형 점: 이상반응 시점 · ◆ 마름모 점: 단회/전처치 약물 투여 시점 (점 클릭 시 상세 설명 표시)</p>
+    <p style="font-size:11.5px; color:var(--ink-muted);">● 원형 점: 이상반응 시점 · ◆ 마름모 점: 전처치/병용 투여 시점 (점 클릭 시 상세 설명 표시)</p>
   `;
 }
 
