@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR Note — 예상 모식도 (인터랙티브 UI 프로토타입)</title>
+<style>
+  :root {
+    --desk: #efede8;
+    --panel: #fbfaf7;
+    --surface: #ffffff;
+    --surface-sub: #f4f2ec;
+    --border: #e4dfd6;
+    --border-strong: #d3ccc0;
+    --ink: #1c1917;
+    --ink-soft: #57534e;
+    --ink-muted: #78716c;
+    --accent: #1e3a5f;
+    --accent-hover: #152b47;
+    --accent-soft: #edf2f7;
+    --red: #c84b4b;
+    --red-bg: #fdf2f2;
+    --amber: #b7791f;
+    --amber-bg: #fef9ec;
+    --green: #2b7a4b;
+    --green-bg: #eef7f1;
+    --blue: #2e66b2;
+    --blue-bg: #eff5fc;
+    --radius: 12px;
+    --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 12px rgba(28, 25, 23, 0.03);
+    --shadow-a4: 0 2px 6px rgba(28, 25, 23, 0.06), 0 14px 36px rgba(28, 25, 23, 0.06);
+  }
+  body[data-theme="cool"] {
+    --desk: #eaeff5;
+    --panel: #fafbfd;
+    --surface: #ffffff;
+    --surface-sub: #f1f5f9;
+    --border: #dfe6ef;
+    --border-strong: #cbd5e1;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --ink-muted: #64748b;
+    --accent: #1d3f73;
+    --accent-hover: #132c52;
+    --accent-soft: #ecf2fa;
+  }
+  body[data-theme="sage"] {
+    --desk: #e8f0eb;
+    --panel: #fafcfa;
+    --surface: #ffffff;
+    --surface-sub: #eef4f0;
+    --border: #d7e4dc;
+    --border-strong: #c0d4c8;
+    --ink: #182520;
+    --ink-soft: #445850;
+    --ink-muted: #647870;
+    --accent: #1f4e46;
+    --accent-hover: #153832;
+    --accent-soft: #eaf3ef;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--desk);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Subtle Prototype Ribbon */
+  .proto-banner {
+    background: #1c2430;
+    color: #cbd5e1;
+    font-size: 11.8px;
+    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+  .proto-banner a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+  .proto-banner a:hover { text-decoration: underline; }
+  .proto-banner .left { display: flex; align-items: center; gap: 10px; }
+  .proto-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    color: #f8fafc;
+  }
+
+  /* Desktop App Topbar */
+  .app-bar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 750;
+    font-size: 14px;
+    color: var(--ink);
+    margin-right: 4px;
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+
+  select.ctl, button.ctl {
+    font: inherit;
+    font-size: 12.4px;
+    font-weight: 550;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
+  }
+  select.ctl:hover, button.ctl:hover { background: var(--surface-sub); border-color: var(--border-strong); }
+  button.ctl.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 650;
+    padding: 6px 14px;
+  }
+  button.ctl.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  button.ctl.soft { background: var(--surface-sub); }
+  .bar-right { margin-left: auto; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+  .theme-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 7px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .theme-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.18);
+    cursor: pointer;
+    padding: 0;
+  }
+  .theme-dot.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
+
+  /* 3-Pane Workspace */
+  .workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 288px minmax(0, 1fr) 376px;
+    transition: grid-template-columns 0.18s ease;
+  }
+  .workspace.right-closed { grid-template-columns: 288px minmax(0, 1fr) 0px; }
+
+  /* Left Pane: Assistant / Chat */
+  .pane-left {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pane-head {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  .pane-title { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .pane-sub { font-size: 11px; color: var(--ink-muted); }
+
+  .chat-feed {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .msg {
+    padding: 9px 11px;
+    border-radius: 11px;
+    font-size: 12.6px;
+    line-height: 1.54;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+  .msg.user {
+    background: var(--accent-soft);
+    border-color: transparent;
+    align-self: flex-end;
+    max-width: 92%;
+  }
+  .msg.bot { align-self: flex-start; max-width: 96%; }
+  .msg-role { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
+
+  .cfg-patch {
+    margin-top: 7px;
+    padding: 8px 9px;
+    border-radius: 8px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    font-size: 11.8px;
+  }
+  .cfg-patch-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 3px 0; }
+  .cfg-patch-actions { display: flex; gap: 5px; margin-top: 7px; }
+  .mini-btn {
+    font: inherit;
+    font-size: 11.2px;
+    font-weight: 650;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .mini-btn:hover { background: var(--surface-sub); }
+  .mini-btn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mini-btn.solid:hover { background: var(--accent-hover); }
+
+  .quick-prompts {
+    padding: 8px 12px 4px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .qp {
+    font: inherit;
+    font-size: 11.2px;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .qp:hover { background: var(--surface-sub); color: var(--ink); }
+
+  .chat-form {
+    padding: 8px 12px 12px;
+    display: flex;
+    gap: 6px;
+  }
+  .chat-form input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 12.5px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .chat-form input:focus { outline: none; border-color: var(--accent); }
+
+  /* Center Pane: A4 Desk Canvas */
+  .pane-center {
+    background: var(--desk);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+  }
+  .a4-subbar {
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex: 0 0 auto;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .seg button {
+    font: inherit;
+    font-size: 11.8px;
+    font-weight: 600;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .save-state { font-size: 11.5px; color: var(--ink-muted); }
+
+  .a4-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 6px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .a4-sheet {
+    width: 100%;
+    max-width: 740px;
+    min-height: 760px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: var(--shadow-a4);
+    padding: 36px 44px 44px;
+  }
+  .a4-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .a4-meta h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
+  .a4-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+  .tag.grade-probable { background: var(--amber-bg); border-color: #ebd399; color: #8c5a0d; }
+  .tag.grade-possible { background: var(--blue-bg); border-color: #c3daf5; color: var(--blue); }
+  .tag.grade-unlikely { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+  .tag.sev-serious { background: var(--red-bg); border-color: #f2c2c2; color: var(--red); }
+
+  .a4-sec-label {
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin: 20px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .a4-sec-label:first-of-type { margin-top: 4px; }
+  .a4-prose {
+    font-size: 14.5px;
+    line-height: 2.05;
+    color: var(--ink);
+    outline: none;
+  }
+  .a4-prose.editing {
+    line-height: 1.78;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fcfcfb;
+    border: 1px dashed var(--border-strong);
+  }
+  .a4-prose p { margin: 0 0 8px; }
+
+  /* Nara-speller inspired soft inline ruby (Review mode, user-select: none on ruby!) */
+  .ann {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: bottom;
+    line-height: 1.22;
+    margin: 0 1px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.14s;
+  }
+  .ann .rt {
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 1px;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    opacity: 0.92;
+  }
+  .ann .rb {
+    padding: 0 2px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .ann.c-red .rt { color: var(--red); }
+  .ann.c-red .rb { color: var(--red); border-bottom: 1.8px solid var(--red); background: rgba(200,75,75,0.06); }
+  .ann.c-amber .rt { color: var(--amber); }
+  .ann.c-amber .rb { color: #8c5a0d; border-bottom: 1.8px solid #d69e2e; background: rgba(214,158,46,0.12); }
+  .ann.c-green .rt { color: var(--green); }
+  .ann.c-green .rb { color: var(--green); border-bottom: 1.8px solid var(--green); background: rgba(43,122,75,0.07); }
+  .ann.c-blue .rt { color: var(--blue); }
+  .ann.c-blue .rb { color: var(--blue); border-bottom: 1.8px solid var(--blue); background: rgba(46,102,178,0.07); }
+  .ann.active-focus .rb { box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.16); }
+  .ann.resolved .rt { display: none; }
+  .ann.resolved .rb { color: inherit; border-bottom: none; background: rgba(43,122,75,0.11); font-weight: 500; }
+
+  .a4-footer {
+    padding: 9px 20px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+  }
+  .a4-footer .group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  /* Right Pane: Full Analysis & Soft Cards */
+  .pane-right {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .right-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 12px 13px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .soft-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+  .soft-card.pulse {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .card-title { font-size: 12.2px; font-weight: 750; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+  .card-meta { font-size: 11px; color: var(--ink-muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 8px; }
+  .dot-red { background: var(--red); }
+  .dot-amber { background: #d69e2e; }
+  .dot-green { background: var(--green); }
+  .dot-blue { background: var(--blue); }
+
+  /* M×N Matrix & Dual Report/Labeling */
+  .kv-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.2px; padding: 3px 0; border-bottom: 1px solid var(--surface-sub); }
+  .kv-row:last-child { border-bottom: none; }
+  .dual-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .dual-box {
+    padding: 8px 9px;
+    border-radius: 8px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    font-size: 11.6px;
+    line-height: 1.45;
+  }
+  .dual-box strong { display: block; font-size: 11px; color: var(--ink-muted); margin-bottom: 2px; }
+  .alert-strip {
+    margin-top: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--amber-bg);
+    border: 1px solid #ecd7a3;
+    font-size: 11.6px;
+    color: #7c4f0a;
+    line-height: 1.45;
+  }
+
+  /* Mini Timeline Bar */
+  .tl-row { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 8px; margin: 5px 0; font-size: 11px; }
+  .tl-label { color: var(--ink-soft); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl-track { height: 14px; background: var(--surface-sub); border-radius: 999px; position: relative; overflow: hidden; }
+  .tl-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: var(--accent); opacity: 0.85; }
+  .tl-bar.con { background: #94a3b8; opacity: 0.7; }
+  .tl-bar.ev { background: var(--red); opacity: 0.88; }
+
+  /* Issue / Correction Item */
+  .issue-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.14s, background 0.14s;
+  }
+  .issue-item:last-child { margin-bottom: 0; }
+  .issue-item:hover { border-color: var(--border-strong); }
+  .issue-item.active-card { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30,58,95,0.1); }
+  .issue-item.done { opacity: 0.56; background: var(--surface-sub); }
+  .issue-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; }
+  .cand-box {
+    margin: 6px 0 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .cand-chip {
+    font: inherit;
+    font-size: 11.6px;
+    font-weight: 650;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-sub);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .cand-chip:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .direct-edit {
+    width: 100%;
+    margin-top: 4px;
+    font: inherit;
+    font-size: 11.6px;
+    padding: 4px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .issue-help { font-size: 11.3px; color: var(--ink-muted); margin-top: 4px; line-height: 1.42; }
+
+  /* Drug Evidence Compact Table */
+  .mini-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .mini-tbl th, .mini-tbl td { border-bottom: 1px solid var(--border); padding: 5px 4px; text-align: left; vertical-align: top; }
+  .mini-tbl th { color: var(--ink-muted); font-weight: 650; font-size: 11px; }
+  .mini-tbl tr:last-child td { border-bottom: none; }
+
+  .meddra-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--surface-sub);
+    font-size: 12px;
+  }
+  .meddra-row:last-child { border-bottom: none; }
+  .meddra-cat { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); min-width: 54px; }
+
+  .right-legend {
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10.8px;
+    color: var(--ink-soft);
+    flex: 0 0 auto;
+  }
+  .right-legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.36);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 86vh;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+  }
+  .modal-head h3 { margin: 0; font-size: 15px; color: var(--ink); }
+  .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 13px; }
+  .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .path-card {
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 13px;
+    background: var(--panel);
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+  }
+  .path-card.active { border-color: var(--accent); background: var(--accent-soft); }
+  .path-card h4 { margin: 0 0 4px; font-size: 13.5px; color: var(--ink); }
+  .path-card p { margin: 0; font-size: 12px; color: var(--ink-soft); }
+
+  .kaers-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 7px;
+    background: var(--surface);
+  }
+  .kaers-row.copied { background: var(--surface-sub); opacity: 0.65; }
+  .kaers-val { font-size: 12.4px; color: var(--ink); }
+  .kaers-tab { font-size: 10.8px; font-weight: 700; color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #1c2430;
+    color: #fff;
+    font-size: 12.4px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s, transform 0.16s;
+    z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1120px) {
+    body { overflow: auto; }
+    .workspace { grid-template-columns: 1fr; height: auto; }
+    .pane-left, .pane-right { max-height: 460px; }
+    .a4-sheet { padding: 22px 20px; min-height: auto; }
+  }
+</style>
+</head>
+<body data-theme="warm">
+
+<div class="proto-banner">
+  <div class="left">
+    <span class="proto-pill">UI 예상 모식도</span>
+    <span>ADR Note (Windows · macOS 공용 Tauri v2 + MCP) 인터랙티브 화면 미리보기 — 버튼·밑줄·대치어·모달이 실제로 동작합니다.</span>
+  </div>
+  <div class="left">
+    <a href="research.html">← 연구 설계 노트</a>
+    <span>·</span>
+    <a href="summary.html">핵심 요약</a>
+    <span>·</span>
+    <a href="index.html">원본 강의</a>
+  </div>
+</div>
+
+<!-- Desktop Topbar -->
+<header class="app-bar">
+  <div class="brand">
+    <span class="brand-mark">ADR</span>
+    <span>ADR Note</span>
+  </div>
+
+  <select class="ctl" id="caseSelect" aria-label="샘플 증례 선택">
+    <option value="c1">사례 1 · Daratumumab (IRR)</option>
+    <option value="c2">사례 2 · Pyrazinamide (간독성)</option>
+    <option value="c4">사례 4 · Pethidine (어지러움)</option>
+  </select>
+
+  <div class="sep"></div>
+
+  <select class="ctl" id="llmSelect" aria-label="LLM 모델 선택">
+    <option>LLM: GPT-4o (OpenAI)</option>
+    <option>LLM: 병원 사내 엔터프라이즈</option>
+    <option>LLM: Claude 3.7 Sonnet</option>
+    <option>LLM: Ollama (로컬)</option>
+  </select>
+
+  <select class="ctl" id="policySelect" aria-label="평가 정책 선택">
+    <option value="clinical">정책: 임상 실무형</option>
+    <option value="strict">정책: 엄격 규제형</option>
+    <option value="lecture">정책: 2강 강의 기준</option>
+  </select>
+
+  <button type="button" class="ctl soft" id="btnMeddra" title="MedDRA .zip 또는 llt.asc 업로드 상태">MedDRA v27.1 · 한/영</button>
+
+  <div class="bar-right">
+    <div class="theme-dots" title="색상 테마 전환">
+      <button type="button" class="theme-dot active" data-theme-pick="warm" style="background:#efede8;" aria-label="웜 페이퍼"></button>
+      <button type="button" class="theme-dot" data-theme-pick="cool" style="background:#dfe7f2;" aria-label="쿨 슬레이트"></button>
+      <button type="button" class="theme-dot" data-theme-pick="sage" style="background:#d9e8df;" aria-label="소프트 세이지"></button>
+    </div>
+    <button type="button" class="ctl" id="btnQuizModal">초기 세팅</button>
+    <button type="button" class="ctl" id="btnMcpModal">MCP · 플러그인</button>
+    <button type="button" class="ctl primary" id="btnAnalyze">분석 및 평가</button>
+  </div>
+</header>
+
+<!-- 3-Pane IeumOffice-Style Workspace -->
+<div class="workspace" id="workspace">
+
+  <!-- LEFT PANE: Conversational Assistant -->
+  <aside class="pane-left">
+    <div class="pane-head">
+      <div>
+        <div class="pane-title">어시스턴트</div>
+        <div class="pane-sub">문체 조정 · 세팅 변경 · 질문</div>
+      </div>
+      <span class="pane-sub mono">2-Pass</span>
+    </div>
+
+    <div class="chat-feed" id="chatFeed">
+      <div class="msg bot">
+        <div class="msg-role">ADR Note</div>
+        EMR을 그대로 붙여넣으시면 초안을 작성하고, 이미 쓰신 보고서를 넣으시면 원문을 유지한 채 첨삭·교차검증합니다.<br>
+        말투나 기준을 바꾸고 싶으시면 <em>"앞으로는 ~해줘"</em>라고 말씀해 주세요.
+      </div>
+    </div>
+
+    <div class="quick-prompts">
+      <button type="button" class="qp" data-prompt="tone">"앞으로는 '판단합니다'로 고정"</button>
+      <button type="button" class="qp" data-prompt="short">"검토의견 2줄로 압축"</button>
+      <button type="button" class="qp" data-prompt="bort">"Bortezomib 배제 근거 설명"</button>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input type="text" id="chatInput" placeholder="지시 또는 세팅 변경 입력..." autocomplete="off">
+      <button type="submit" class="ctl">전송</button>
+    </form>
+  </aside>
+
+  <!-- CENTER PANE: A4 Document Canvas -->
+  <main class="pane-center">
+    <div class="a4-subbar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="seg" role="tablist">
+          <button type="button" id="modeReview" class="active">리뷰 모드 (루비 표시)</button>
+          <button type="button" id="modeEdit">편집 모드 (자유 입력)</button>
+        </div>
+        <span class="tag" id="wfAutoTag">자동 감지: 첨삭 · 교차검증</span>
+      </div>
+      <span class="save-state" id="saveState">로컬 자동 저장됨 · 방금 전</span>
+    </div>
+
+    <div class="a4-scroll">
+      <article class="a4-sheet" id="a4Sheet">
+        <div class="a4-meta">
+          <h1 id="a4Title">ADR 평가 보고서</h1>
+          <div class="a4-tags" id="a4Tags"></div>
+        </div>
+
+        <div class="a4-sec-label">
+          <span>1. 상세내용 (시간대별 경과)</span>
+          <span class="pane-sub">원문 클릭 시 우측 근거 연동</span>
+        </div>
+        <div class="a4-prose" id="a4Narrative"></div>
+
+        <div class="a4-sec-label">
+          <span>2. 검토의견 (평가의견)</span>
+          <span class="pane-sub" id="voiceHint">적용 문체: 내 스타일 (음슴체 핵심)</span>
+        </div>
+        <div class="a4-prose" id="a4Review"></div>
+      </article>
+    </div>
+
+    <div class="a4-footer">
+      <div class="group">
+        <button type="button" class="ctl" id="btnUndo">방금 취소</button>
+        <button type="button" class="ctl" id="btnReset">원본 복원</button>
+      </div>
+      <div class="group">
+        <button type="button" class="ctl" id="btnCopyNar">상세내용 복사</button>
+        <button type="button" class="ctl" id="btnCopyRev">검토의견 복사</button>
+        <button type="button" class="ctl primary" id="btnKaersModal">KAERS 8탭 도우미</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT PANE: Full Analysis & Evaluation Cards -->
+  <aside class="pane-right" id="paneRight">
+    <div class="pane-head">
+      <div>
+        <div class="pane-title">분석 및 평가 결과</div>
+        <div class="pane-sub" id="rightSummarySub">전체 판정 · 교정 · 근거 · MedDRA</div>
+      </div>
+      <label style="font-size:11.2px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+        <input type="checkbox" id="autoScrollChk" checked style="accent-color:var(--accent);"> 자동스크롤
+      </label>
+    </div>
+
+    <div class="right-scroll" id="rightScroll"></div>
+
+    <div class="right-legend">
+      <span><i class="dot dot-red"></i>수치·번역투</span>
+      <span><i class="dot dot-amber"></i>민감도·쟁점</span>
+      <span><i class="dot dot-green"></i>근거·MedDRA</span>
+      <span><i class="dot dot-blue"></i>맞춤법·사전</span>
+    </div>
+  </aside>
+</div>
+
+<!-- MODAL 1: Onboarding Quiz (Path A vs Path B) -->
+<div class="modal-backdrop" id="modalQuiz">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>평가 기준 · 내 말투 초기 세팅</h3>
+      <button type="button" class="mini-btn" data-close>닫기</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0;color:var(--ink-soft);">원하는 방식으로 세팅할 수 있습니다. 세팅 후에도 챗봇에 <em>"앞으로는 ~해줘"</em>라고 말하면 언제든 바뀝니다.</p>
+      <div class="path-grid">
+        <button type="button" class="path-card active" id="pickPathA">
+          <h4>경로 A · 카드 퀴즈형 (1분)</h4>
+          <p>미니 사례 4장 클릭 + 선택적 주관식 1건으로 판정 정책과 말투를 빠르게 설정합니다.</p>
+        </button>
+        <button type="button" class="path-card" id="pickPathB">
+          <h4>경로 B · 내 EMR → 내 정답 역분석</h4>
+          <p>평소 보는 우리 병원 EMR과 본인이 쓴 보고서를 짝지어 넣으면 포맷·정책·말투를 한 번에 학습합니다.</p>
+        </button>
+      </div>
+      <div id="quizBodyA">
+        <div class="soft-card" style="margin-bottom:10px;">
+          <div class="card-head"><span class="card-title">카드 1/4 · 병용약 배제 기준</span><span class="card-meta">객관식</span></div>
+          <p style="margin:0 0 8px;font-size:12.4px;">Daratumumab 첫 주입 중 코막힘·오한·저혈압이 발생했습니다. 같은 날 투여한 Bortezomib SC 허가사항에도 저혈압이 적혀 있다면?</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn solid" onclick="showToast('임상 개연성 기준으로 반영됨')">임상적으로 Daratumumab이 명백 → Probable</button>
+            <button type="button" class="mini-btn" onclick="showToast('허가사항 엄격 기준으로 반영됨')">허가사항상 배제 불가 → Possible</button>
+          </div>
+        </div>
+        <div class="soft-card">
+          <div class="card-head"><span class="card-title">카드 2/4 · 단회 주사 Dechallenge</span><span class="card-meta">객관식</span></div>
+          <p style="margin:0 0 8px;font-size:12.4px;">Pethidine 50mg 1회 IV 주사 후 어지러움이 생겼다가 수액 1L 후 호전되었습니다. 중단 후 호전(+3점)으로 인정하시나요?</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="mini-btn solid" onclick="showToast('단회 주사 Dechallenge 0점으로 반영됨')">단회 주사라 중단 불가 → 0점</button>
+            <button type="button" class="mini-btn" onclick="showToast('관대한 Dechallenge +3점으로 반영됨')">호전됐으므로 +3점 인정</button>
+          </div>
+        </div>
+      </div>
+      <div id="quizBodyB" style="display:none;">
+        <div class="soft-card">
+          <div class="card-head"><span class="card-title">내 병원 EMR + 내 정답 보고서 쌍 제출</span><span class="card-meta">Reverse Calibration</span></div>
+          <textarea rows="3" style="width:100%;font:inherit;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;" placeholder="[문제] 평소 우리 병원에서 복사하는 EMR 경과/투약 원문 붙여넣기..."></textarea>
+          <textarea rows="3" style="width:100%;font:inherit;font-size:12px;padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;" placeholder="[내 정답] 내가 작성한 상세내용·검토의견·등급 붙여넣기..."></textarea>
+          <button type="button" class="mini-btn solid" onclick="showToast('4차원 역추출 완료: EMR 파싱 · 정책 · 어미(~판단합니다) 저장됨')">역분석 후 세팅 저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: KAERS 8-Tab Copy Assistant -->
+<div class="modal-backdrop" id="modalKaers">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>의약품안전나라 (KAERS-NeDrug) 8탭 복붙 도우미</h3>
+      <button type="button" class="mini-btn" data-close>닫기</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0;color:var(--ink-soft);">복사 버튼을 누르면 <code>✓ 복사함</code>으로 자동 표시됩니다. 투여 간격(<code>0.33일</code>)과 순수 검사명 LLT가 자동 변환되어 있습니다.</p>
+      <div id="kaersList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: MCP Server & Plugin One-Click Connect -->
+<div class="modal-backdrop" id="modalMcp">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>공용 MCP 서버 (<code>adr-mcp</code>) · 플러그인 연결</h3>
+      <button type="button" class="mini-btn" data-close>닫기</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0;color:var(--ink-soft);">터미널·JSON 편집 없이 클릭 1번으로 기존 AI 앱에 동일한 무환각 ADR 엔진(7개 결정론적 툴)을 연결합니다.</p>
+      <div class="soft-card" style="margin-bottom:10px;">
+        <div class="card-head"><span class="card-title">연결 가능한 클라이언트 (Windows · macOS)</span><span class="card-meta mono">stdio · 로컬 0ms</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <button type="button" class="ctl" onclick="showToast('Claude Desktop에 adr-mcp 등록 완료')">Claude Desktop 자동 등록</button>
+          <button type="button" class="ctl" onclick="showToast('IeumOffice에 adr-mcp 플러그인 등록 완료')">IeumOffice 플러그인 등록</button>
+          <button type="button" class="ctl" onclick="showToast('Antigravity / Cursor MCP 등록 완료')">Antigravity · Cursor 등록</button>
+        </div>
+      </div>
+      <div class="soft-card">
+        <div class="card-head"><span class="card-title">내장 MCP 툴 7종 (환각 0% 결정론적 실행)</span><span class="card-meta">Rust 네이티브</span></div>
+        <div class="kv-row"><span class="mono">lookup_drug_label</span><span>식약처 로컬 DB/API + DUR + OpenFDA INN 조회</span></div>
+        <div class="kv-row"><span class="mono">search_meddra_llt</span><span>업로드 한/영 llt.asc($) FTS5 Top-20</span></div>
+        <div class="kv-row"><span class="mono">score_causality</span><span>M×N 매트릭스 · 한국형 · WHO-UMC · DDI · 민감도</span></div>
+        <div class="kv-row"><span class="mono">grade_ctcae_and_sae</span><span>CTCAE v5.0 배수 + 법정 SAE 5항목 + IME</span></div>
+        <div class="kv-row"><span class="mono">check_clinical_traps</span><span>가성 Cr · 노시보 · 조영제 · PGx · R1 · 지연성</span></div>
+        <div class="kv-row"><span class="mono">lint_korean_adr_text</span><span>GeulLint + im-not-ai + 숫자/날짜 불변 검증</span></div>
+        <div class="kv-row"><span class="mono">format_kaers_8tabs</span><span>KAERS 8탭 환산(0.33일 · 순수 검사명 LLT)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const CASES = {
+    c1: {
+      title: 'ADR 평가 보고서 — 사례 1 (Daratumumab)',
+      suspect: '다잘렉스주(daratumumab)',
+      meddraMain: '주입관련반응(10051792)',
+      grades: {
+        clinical: { who: 'Probable', alg: '9점 (Probable)', ctcae: 'CTCAE G3', sae: 'Serious 검토', sClass: 'sev-serious', gClass: 'grade-probable', sens: 'Dechallenge 엄격 기준 또는 병용약 허가사항 기준 적용 시 Possible로 변동 가능' },
+        strict:   { who: 'Possible', alg: '2점 (Possible)', ctcae: 'CTCAE G3', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-possible', sens: 'Bortezomib SC 동시 첫 투여(-3) 및 중단 미시행(0)으로 엄격 기준 Possible' },
+        lecture:  { who: 'Probable', alg: '10점 (Probable)', ctcae: 'CTCAE G2', sae: 'Non-serious', sClass: '', gClass: 'grade-probable', sens: '2강 강의 원안 재현 (Dechallenge +3, Rechallenge -2)' }
+      },
+      labeling: { report: 'KAERS 보고: 의심약 다잘렉스주 (15일 신속보고 검토)', emr: 'EMR 라벨링: 영구 금기 X → 1차 주입 특이 IRR (이후 3회 무증상, 표준 전처치 유지)' },
+      doubt: '확인 필요 의문점: 00:15 BP 80/35 재발 시 Tryptase 채혈 여부 미기재 · 다잘렉스주 제조번호(Lot) 확인 권장(바이오의약품).',
+      timeline: [
+        { label: 'Daratumumab', cls: '', left: 12, width: 58 },
+        { label: 'Bortezomib SC', cls: 'con', left: 5, width: 6 },
+        { label: '경구 병용 4종', cls: 'con', left: 42, width: 52 },
+        { label: '오한·저혈압·IRR', cls: 'ev', left: 28, width: 46 }
+      ],
+      narrativeParts: [
+        '59/F (기저질환: 고혈압 5년, 다발골수종 첫 항암). 5/21 15:30 Bortezomib 1.94mg SC, 15:45 Dexamethasone 20mg IV 후 16:20 다잘렉스주(daratumumab) 881.6mg IV(50cc/hr→증속) 시작함. 18:25 T 37.9℃, 오한 발현하여 Tramadol 50mg IV 투여 후 호전됨. ',
+        { id: 'i1', cls: 'c-amber', rt: 'CTCAE G3 재발 근거', text: '21:15 BP 92/47, SpO2 91% 발생 후 5/22 00:15 BP 80/35, SpO2 93%, 코막힘 재발' },
+        '하여 NS 1L, Hydrocortisone 100mg IV, O2 1L 적용 후 회복됨. 5/28, 6/4, 6/11 재투여 시 특이 증상 없었음. ',
+        { id: 'i4', cls: 'c-blue', rt: '의학사전 등록 가능', text: '추적보고' },
+        ' 필요 시 Lot 확인 예정.'
+      ],
+      reviewParts: [
+        '첫 주입 증속 중 코막힘을 동반한 전형적 ',
+        { id: 'i3', cls: 'c-green', rt: '주입관련반응(10051792)', text: '급성 주입관련반응(IRR)' },
+        '으로 ',
+        { id: 'i2', cls: 'c-red', rt: '판단됨 / 판단합니다', text: '판단되는 것으로 사료됩니다.' },
+        ' 20:00 이후 복용한 경구 병용약은 선후관계상 배제되며 Bortezomib SC는 급성 IRR 패턴과 거리가 있어 병용약 가능성이 낮음.'
+      ],
+      issues: [
+        { id: 'i1', dot: 'dot-amber', title: '초기 호전 후 재발 (CTCAE G3 검토)', orig: '21:15 BP 92/47 → 00:15 BP 80/35 재발', cands: ['CTCAE G3(초기 호전 후 재발) 근거로 Serious 여부 확인'], help: 'CTCAE v5.0 IRR Grade 3 정의(recurrence after initial improvement)에 부합. 단, 투여 중단 없이 완료되어 순수 Dechallenge는 0점.', kind: 'note' },
+        { id: 'i2', dot: 'dot-red', title: 'AI 번역투 교정 (im-not-ai)', orig: '판단되는 것으로 사료됩니다.', cands: ['판단됨.', '판단합니다.'], help: '영어 수동·상투적 종결구 교정. 클릭하면 A4 본문에 즉시 반영됩니다.', kind: 'replace' },
+        { id: 'i3', dot: 'dot-green', title: '문헌 근거 · MedDRA 매핑', orig: '급성 주입관련반응(IRR)', cands: ['주입관련반응(10051792) 복사'], help: '식약처 nedrug 기재 O · FDA 라벨 11~53% (대부분 1차 주입 시 발생).', kind: 'copy', copyVal: '주입관련반응(10051792)' },
+        { id: 'i4', dot: 'dot-blue', title: '맞춤법 · 원내 전문용어 예외', orig: '추적보고', cands: ['추적 보고'], help: '원내 약학 관용어라면 사전에 등록해 다음부터 검사에서 제외할 수 있습니다.', kind: 'dict' }
+      ],
+      drugs: [
+        { name: 'Daratumumab (의심)', label: '기재 O (11~53%)', note: '1차 주입 특이 IRR · 코막힘 전형' },
+        { name: 'Bortezomib SC (병용)', label: '기재 O (8~23%)', note: '15:30 첫 투여 · 급성 IRR 비전형' },
+        { name: '경구 4종 (병용)', label: '발진/과민 드묾', note: '20:00~21:00 복용(18:25 발현 이후)' }
+      ],
+      meddra: [
+        { cat: '이상사례', val: '주입관련반응(10051792)' },
+        { cat: '적응증', val: '다발성 골수종(10028228)' },
+        { cat: '과거병력', val: '고혈압(10020772) · 지속: 예' },
+        { cat: '검사명', val: '혈압 측정(10005750) · 순수 검사명' }
+      ],
+      kaers: [
+        { tab: '1. 보고서 정보', val: '고유식별번호 C.1.8.1 유지 · 자발보고 · Serious 검토(15일)' },
+        { tab: '2. 환자·과거병력', val: '59/F · 고혈압(10020772) [지속: 예]' },
+        { tab: '3. 이상사례', val: '주입관련반응(10051792) · 회복됨' },
+        { tab: '4. 검사 결과', val: '혈압 측정(10005750): 80/35 mmHg / 산소포화도(10033320): 91%' },
+        { tab: '5. 의약품 (의심)', val: '다잘렉스주 (품목코드 검색) · 881.6mg IV · 적응증: 다발성 골수종(10028228)' }
+      ]
+    },
+    c2: {
+      title: 'ADR 평가 보고서 — 사례 2 (Pyrazinamide)',
+      suspect: '피라진아미드정(pyrazinamide)',
+      meddraMain: '간독성(10019851)',
+      grades: {
+        clinical: { who: 'Probable', alg: '12점 → Probable 보정', ctcae: 'CTCAE G3 (AST 8×)', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-probable', sens: '알고리즘 12점(Certain 구간)이나 PZA 미재투여로 WHO-UMC Probable 보정' },
+        strict:   { who: 'Possible', alg: '7점 (Probable)', ctcae: 'CTCAE G3', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-possible', sens: 'INH·RFP 단계증량 내성(adaptation) 및 병용 간독성 허가사항 기재(-3)' },
+        lecture:  { who: 'Probable', alg: '12점 → Probable', ctcae: 'CTCAE G3', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-probable', sens: '2강 강의 원안 재현 (미재투여 보정)' }
+      },
+      labeling: { report: 'KAERS 보고: Serious (기타 의학적 중요) · 15일 신속보고 대상', emr: 'EMR 라벨링: Pyrazinamide 간독성 주의 (EMB·RFP·INH 단계 재개 시 내약)' },
+      doubt: '확인 필요 의문점: 한약·건강기능식품 복용력(국내 DILI 42%) 확인 여부 및 ALP 수치(R-ratio 계산용) 미기재.',
+      timeline: [
+        { label: 'HREZ 4제', cls: '', left: 8, width: 32 },
+        { label: 'Lansoprazole', cls: 'con', left: 8, width: 52 },
+        { label: 'EMB+LFX+R+H', cls: 'con', left: 54, width: 42 },
+        { label: 'AST 319 / ALT 185', cls: 'ev', left: 26, width: 28 }
+      ],
+      narrativeParts: [
+        '57/F (만성 B형간염으로 2019.11~ Tenofovir 25mg 복용 중). 4/15 폐결핵으로 HREZ 4제 및 Lansoprazole 15mg 시작(기저 AST/ALT 31/18). 4/24 ',
+        { id: 'i1', cls: 'c-red', rt: 'AST 8×(G3) · ALT 4.3×(G2)', text: 'AST/ALT 모두 5배 초과 상승(319/173)' },
+        '하여 UDCA·LOLA 투여 후 4/28 HREZ 중단함. 5/6 Lansoprazole 유지 상태에서 정상화(31/39) 확인 후 PZA 제외하고 EMB+LFX → RFP → INH 단계적 증량 재개 시 정상 유지됨.'
+      ],
+      reviewParts: [
+        'HREZ 투여 9일 후 급성 ',
+        { id: 'i3', cls: 'c-green', rt: '간독성(10019851)', text: '약인성 간독성' },
+        '이 발현하여 중단 후 정상화됨. Lansoprazole 유지 중 회복되어 배제 가능하며, PZA 제외 재투여 시 안정 유지되었으나 PZA 직접 재투여 정보가 없어 ',
+        { id: 'i2', cls: 'c-amber', rt: '12점→Probable 보정', text: 'Probable로 평가함.' }
+      ],
+      issues: [
+        { id: 'i1', dot: 'dot-red', title: '수치 불일치 감지 (Post-Check)', orig: 'AST/ALT 모두 5배 초과 상승(319/173)', cands: ['AST 319(8×ULN, G3) · ALT 173(4.3×ULN, G2) 상승'], help: 'ULN 40 기준 AST는 8배(G3)이나 ALT 173은 4.3배(G2)입니다. 정확한 배수 표기를 권장합니다.', kind: 'replace' },
+        { id: 'i2', dot: 'dot-amber', title: 'WHO-UMC 오버라이드 & 단계증량 주의', orig: 'Probable로 평가함.', cands: ['미재투여 보정 확인'], help: '한국형 12점이나 PZA 미재투여로 Probable 유지. INH/RFP 단계증량 내성 가능성 메모 권장.', kind: 'note' },
+        { id: 'i3', dot: 'dot-green', title: 'DILI 체크 · MedDRA 매핑', orig: '약인성 간독성', cands: ['간독성(10019851) 복사'], help: '결핵진료지침 5판(2024): 무증상 ALT ≥5×ULN 또는 유증상 ≥3×ULN 시 중단.', kind: 'copy', copyVal: '간독성(10019851)' }
+      ],
+      drugs: [
+        { name: 'Pyrazinamide (의심)', label: '기재 O (최고위험)', note: '재투여 제외 · 12점→Probable' },
+        { name: 'INH / RFP (병용)', label: '기재 O', note: '단계 증량 재개 시 정상 유지' },
+        { name: 'Lansoprazole (병용)', label: '기재 O (0.4%)', note: '복용 유지 중 LFT 정상화 → 배제' }
+      ],
+      meddra: [
+        { cat: '이상사례', val: '간독성(10019851)' },
+        { cat: '적응증', val: '폐결핵(10037440)' },
+        { cat: '과거병력', val: '만성 B형 간염(10008991) · 지속: 예' },
+        { cat: '검사명', val: '아스파르테이트 아미노전이효소(10003480)' }
+      ],
+      kaers: [
+        { tab: '1. 보고서 정보', val: '신속보고 대상(Serious · 15일 이내) · 고유식별번호 유지' },
+        { tab: '2. 환자·과거병력', val: '57/F · 만성 B형 간염(10008991) [지속: 예]' },
+        { tab: '3. 이상사례', val: '간독성(10019851) · Serious(기타 의학적 중요) · 회복됨' },
+        { tab: '4. 검사 결과', val: 'AST(10003480): 319 IU/L / ALT(10001545): 173 IU/L (순수 검사명)' },
+        { tab: '5. 의약품 (의심)', val: '피라진아미드정 · 1200mg qd · 적응증: 폐결핵(10037440)' }
+      ]
+    },
+    c4: {
+      title: 'ADR 평가 보고서 — 사례 4 (Pethidine)',
+      suspect: '페티딘주(pethidine)',
+      meddraMain: '어지러움(10013573)',
+      grades: {
+        clinical: { who: 'Unlikely', alg: '2점 → Unlikely', ctcae: 'CTCAE G1', sae: 'Non-serious', sClass: '', gClass: 'grade-unlikely', sens: '단회 IV 주사(Dechallenge 0) + 산후 급성 실혈(Hb 6.3·BP 69/42) + Ropivacaine 우세' },
+        strict:   { who: 'Unlikely', alg: '0점 (Unlikely)', ctcae: 'CTCAE G1', sae: 'Non-serious', sClass: '', gClass: 'grade-unlikely', sens: '투여 후 4.5시간 뒤 BP 69/42 악화(Dechallenge -2) → Unlikely' },
+        lecture:  { who: 'Possible', alg: '5점 (Possible)', ctcae: 'CTCAE G1', sae: 'Non-serious', sClass: '', gClass: 'grade-possible', sens: '2강 강의 원안 재현 (단회 주사에 Dechallenge +3 부여)' }
+      },
+      labeling: { report: 'KAERS 보고: 자발보고 접수 시 Unlikely/Possible 기록', emr: 'EMR 라벨링: Pethidine 알레르기/부작용 라벨 등록 비권고 (산후 출혈이 주원인)' },
+      doubt: '반대 가설(Devil\'s Advocate) 경고: 02:30 재시작한 경막외마취 국소마취제 Ropivacaine(교감신경 차단 저혈압) 언급이 본문에서 누락되었습니다.',
+      timeline: [
+        { label: '경막외(F+R)', cls: 'con', left: 10, width: 42 },
+        { label: 'Pethidine 단회', cls: '', left: 32, width: 5 },
+        { label: '질출혈·Hb 6.3', cls: 'ev', left: 24, width: 68 }
+      ],
+      narrativeParts: [
+        '30/F (임신 37+6주 PROM, 입원 시 Hb 11.5, BP 109/61). 6/21 00:09 분만 후 02:30 중등도 질출혈·외음부 혈종 제거, BP 94/69-HR 94 측정되며 ',
+        { id: 'i1', cls: 'c-amber', rt: 'Ropivacaine 저혈압 누락 주의', text: '무통주사(Fentanyl) 재시작' },
+        '. 03:00 통증으로 Pethidine 50mg 단회 IV 10분 후 어지러움 호소하여 NS 1L 수액 후 호전. 04:00 BP 89/60, 07:30 BP 69/42 및 08:00 Hb 7.9 → 6/22 Hb 6.3으로 2회 수혈 시행.'
+      ],
+      reviewParts: [
+        'Pethidine 투여 직후 ',
+        { id: 'i3', cls: 'c-green', rt: '어지러움(10013573)', text: '어지러움' },
+        '이 발현하였으나, ',
+        { id: 'i2', cls: 'c-red', rt: '단회 주사(중단 불가) + 산후 실혈', text: '중단 후 호전되었고 병용약 배제 어려워 Possible로 판단함.' }
+      ],
+      issues: [
+        { id: 'i1', dot: 'dot-amber', title: '핵심 병용약 누락 (반대 가설)', orig: '무통주사(Fentanyl) 재시작', cands: ['무통주사(Fentanyl+Ropivacaine) 재시작'], help: '경막외마취에서 저혈압·어지러움을 유발하는 핵심 교감신경 차단제 Ropivacaine이 누락되었습니다.', kind: 'replace' },
+        { id: 'i2', dot: 'dot-red', title: '논리 오류: 단회 주사 Dechallenge', orig: '중단 후 호전되었고 … Possible로 판단함.', cands: ['단회 투여로 중단 평가 불가하며 산후 실혈(Hb 6.3)·경막외마취가 주원인으로 판단되어 Unlikely로 평가함.'], help: '단회 IV 주사는 중단이 불가하며 1~4.5시간 뒤 BP 69/42로 악화되었습니다.', kind: 'replace' },
+        { id: 'i3', dot: 'dot-green', title: 'MedDRA 매핑', orig: '어지러움', cands: ['어지러움(10013573) 복사'], help: 'Pethidine · Fentanyl · Ropivacaine 모두 허가사항 기재.', kind: 'copy', copyVal: '어지러움(10013573)' }
+      ],
+      drugs: [
+        { name: 'Pethidine IV (의심)', label: '기재 O (흔함)', note: '단회 주사 · 반감기 3~4h' },
+        { name: 'Ropivacaine (병용)', label: '저혈압 흔함', note: '02:30 경막외 재시작 · 교감신경 차단' },
+        { name: '비약물: 산후 출혈', label: 'Hb 11.5 → 6.3', note: 'BP 69/42 · 2회 수혈(지배적 대체원인)' }
+      ],
+      meddra: [
+        { cat: '이상사례', val: '어지러움(10013573)' },
+        { cat: '적응증', val: '분만 후 통증(10064310)' },
+        { cat: '과거병력', val: '조기 양막 파열(10036593) · 지속: 예' },
+        { cat: '검사명', val: '헤모글로빈(10018884) · 순수 검사명' }
+      ],
+      kaers: [
+        { tab: '1. 보고서 정보', val: '자발보고 · Non-serious' },
+        { tab: '2. 환자·동반상태', val: '30/F · 분만 후 출혈(10036410) [지속: 예]' },
+        { tab: '3. 이상사례', val: '어지러움(10013573) · 회복됨' },
+        { tab: '4. 검사 결과', val: '헤모글로빈(10018884): 6.3 g/dL (감소 X, 순수 검사명만)' },
+        { tab: '5. 의약품 (의심)', val: '페티딘주 50mg IV 단회 · 병용: Fentanyl, Ropivacaine' }
+      ]
+    }
+  };
+
+  let curCaseId = 'c1';
+  let curPolicy = 'clinical';
+  let editMode = false;
+  let resolvedMap = {};
+  let undoStack = [];
+  let customTextMap = {};
+
+  const el = id => document.getElementById(id);
+
+  function showToast(msg) {
+    const t = el('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2100);
+  }
+  window.showToast = showToast;
+
+  function renderParts(parts) {
+    return parts.map(p => {
+      if (typeof p === 'string') return p;
+      const key = `${curCaseId}:${p.id}`;
+      const isDone = !!resolvedMap[key];
+      const txt = customTextMap[key] || p.text;
+      if (editMode) return txt;
+      return `<span class="ann ${p.cls} ${isDone ? 'resolved' : ''}" data-ann="${p.id}"><span class="rt">${p.rt}</span><span class="rb">${txt}</span></span>`;
+    }).join('');
+  }
+
+  function renderAll() {
+    const c = CASES[curCaseId];
+    const g = c.grades[curPolicy];
+
+    el('a4Title').textContent = c.title;
+    el('a4Tags').innerHTML = `
+      <span class="tag">${c.suspect}</span>
+      <span class="tag mono">${c.meddraMain}</span>
+      <span class="tag ${g.gClass}">${g.who}</span>
+      ${g.sClass ? `<span class="tag ${g.sClass}">${g.sae}</span>` : `<span class="tag">${g.sae}</span>`}
+    `;
+
+    const narEl = el('a4Narrative');
+    const revEl = el('a4Review');
+    narEl.innerHTML = `<p>${renderParts(c.narrativeParts)}</p>`;
+    revEl.innerHTML = `<p>${renderParts(c.reviewParts)}</p>`;
+    narEl.contentEditable = editMode ? 'true' : 'false';
+    revEl.contentEditable = editMode ? 'true' : 'false';
+    narEl.classList.toggle('editing', editMode);
+    revEl.classList.toggle('editing', editMode);
+
+    // Bind A4 annotation click -> focus right card
+    document.querySelectorAll('.ann[data-ann]').forEach(span => {
+      span.addEventListener('click', () => focusIssue(span.dataset.ann, 'card'));
+    });
+
+    // Right Pane Full Rendering
+    const right = el('rightScroll');
+    right.innerHTML = `
+      <div class="soft-card">
+        <div class="card-head">
+          <span class="card-title"><i class="dot dot-amber"></i>인과성 · 중증도 판정 (M×N)</span>
+          <span class="card-meta">${curPolicy === 'clinical' ? '임상 실무형' : curPolicy === 'strict' ? '엄격 규제형' : '2강 원안'}</span>
+        </div>
+        <div class="kv-row"><span>WHO-UMC 등급</span><strong>${g.who}</strong></div>
+        <div class="kv-row"><span>한국형 v2.0 체크</span><strong class="num">${g.alg}</strong></div>
+        <div class="kv-row"><span>CTCAE / 법정 SAE</span><strong>${g.ctcae} · ${g.sae}</strong></div>
+        <div class="alert-strip"><strong>민감도:</strong> ${g.sens}</div>
+        <div class="dual-split">
+          <div class="dual-box"><strong>① KAERS 보고</strong>${c.labeling.report}</div>
+          <div class="dual-box"><strong>② EMR 알레르기/디라벨링</strong>${c.labeling.emr}</div>
+        </div>
+        <div class="issue-help" style="margin-top:8px;color:var(--ink-soft);"><strong>의문점:</strong> ${c.doubt}</div>
+      </div>
+
+      <div class="soft-card">
+        <div class="card-head">
+          <span class="card-title">미니 시각 타임라인</span>
+          <span class="card-meta">투약 vs 발현</span>
+        </div>
+        ${c.timeline.map(t => `
+          <div class="tl-row">
+            <span class="tl-label">${t.label}</span>
+            <div class="tl-track"><div class="tl-bar ${t.cls}" style="left:${t.left}%;width:${t.width}%;"></div></div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="soft-card">
+        <div class="card-head">
+          <span class="card-title">교정 · 근거 점검 (${c.issues.length}건)</span>
+          <span class="card-meta">클릭 시 본문 연동</span>
+        </div>
+        ${c.issues.map(it => {
+          const key = `${curCaseId}:${it.id}`;
+          const done = !!resolvedMap[key];
+          return `
+            <div class="issue-item ${done ? 'done' : ''}" data-card="${it.id}">
+              <div class="issue-top">
+                <span><i class="dot ${it.dot}" style="margin-right:5px;"></i>${it.title}</span>
+                <span class="card-meta">${done ? '반영됨' : ''}</span>
+              </div>
+              <div class="issue-help" style="margin-top:3px;">원문: "${it.orig}"</div>
+              <div class="cand-box">
+                ${it.cands.map(cd => `<button type="button" class="cand-chip" data-apply="${it.id}" data-kind="${it.kind}" data-val="${cd.replace(/"/g, '&quot;')}">${cd}</button>`).join('')}
+                ${it.kind === 'dict' ? `<button type="button" class="cand-chip" data-dict="${it.id}">의학사전 추가</button>` : ''}
+              </div>
+              ${it.kind === 'replace' ? `<input class="direct-edit" data-custom="${it.id}" placeholder="대치어 직접 입력 후 Enter...">` : ''}
+              <div class="issue-help">${it.help}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="soft-card">
+        <div class="card-head">
+          <span class="card-title"><i class="dot dot-green"></i>의심약 · 병용약 근거표</span>
+          <span class="card-meta">식약처 · OpenFDA</span>
+        </div>
+        <table class="mini-tbl">
+          <thead><tr><th>약물</th><th>허가사항</th><th>임상 판별</th></tr></thead>
+          <tbody>
+            ${c.drugs.map(d => `<tr><td><strong>${d.name}</strong></td><td>${d.label}</td><td>${d.note}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="soft-card">
+        <div class="card-head">
+          <span class="card-title">추천 MedDRA LLT (Current만)</span>
+          <span class="card-meta">클릭 복사</span>
+        </div>
+        ${c.meddra.map(m => `
+          <div class="meddra-row">
+            <span class="meddra-cat">${m.cat}</span>
+            <span class="mono" style="flex:1;font-size:11.6px;">${m.val}</span>
+            <button type="button" class="mini-btn" data-copy-txt="${m.val}">복사</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    // Bind right card clicks & actions
+    right.querySelectorAll('.issue-item').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('button, input')) return;
+        focusIssue(card.dataset.card, 'a4');
+      });
+    });
+
+    right.querySelectorAll('[data-apply]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.apply;
+        const kind = btn.dataset.kind;
+        const val = btn.dataset.val;
+        const key = `${curCaseId}:${id}`;
+        if (kind === 'copy') {
+          const item = c.issues.find(x => x.id === id);
+          navigator.clipboard?.writeText(item?.copyVal || val).catch(() => {});
+          showToast(`복사됨: ${item?.copyVal || val}`);
+          return;
+        }
+        if (kind === 'note') {
+          resolvedMap[key] = true;
+          renderAll();
+          showToast('확인 완료 표시됨');
+          return;
+        }
+        undoStack.push({ key, prevText: customTextMap[key], prevDone: resolvedMap[key] });
+        customTextMap[key] = val;
+        resolvedMap[key] = true;
+        renderAll();
+        showToast(`본문에 반영됨: "${val}"`);
+      });
+    });
+
+    right.querySelectorAll('[data-dict]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = `${curCaseId}:${btn.dataset.dict}`;
+        resolvedMap[key] = true;
+        renderAll();
+        showToast('원내 의학사전에 추가됨 (다음부터 검사 제외)');
+      });
+    });
+
+    right.querySelectorAll('[data-custom]').forEach(inp => {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && inp.value.trim()) {
+          const id = inp.dataset.custom;
+          const key = `${curCaseId}:${id}`;
+          undoStack.push({ key, prevText: customTextMap[key], prevDone: resolvedMap[key] });
+          customTextMap[key] = inp.value.trim();
+          resolvedMap[key] = true;
+          renderAll();
+          showToast(`직접 수정 반영됨: "${inp.value.trim()}"`);
+        }
+      });
+    });
+
+    right.querySelectorAll('[data-copy-txt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(btn.dataset.copyTxt).catch(() => {});
+        showToast(`복사됨: ${btn.dataset.copyTxt}`);
+      });
+    });
+  }
+
+  function focusIssue(id, targetSide) {
+    document.querySelectorAll('.ann.active-focus').forEach(x => x.classList.remove('active-focus'));
+    document.querySelectorAll('.issue-item.active-card').forEach(x => x.classList.remove('active-card'));
+    const ann = document.querySelector(`.ann[data-ann="${id}"]`);
+    const card = document.querySelector(`.issue-item[data-card="${id}"]`);
+    if (ann) ann.classList.add('active-focus');
+    if (card) card.classList.add('active-card');
+    if (el('autoScrollChk').checked) {
+      if (targetSide === 'card' && card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (targetSide === 'a4' && ann) ann.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  // Case & Policy & Mode controls
+  el('caseSelect').addEventListener('change', e => { curCaseId = e.target.value; renderAll(); });
+  el('policySelect').addEventListener('change', e => { curPolicy = e.target.value; renderAll(); showToast('정책 프리셋 변경 적용됨'); });
+
+  el('modeReview').addEventListener('click', () => {
+    editMode = false;
+    el('modeReview').classList.add('active');
+    el('modeEdit').classList.remove('active');
+    renderAll();
+  });
+  el('modeEdit').addEventListener('click', () => {
+    editMode = true;
+    el('modeEdit').classList.add('active');
+    el('modeReview').classList.remove('active');
+    renderAll();
+    showToast('편집 모드: 한글 IME 안전하게 자유 수정 가능');
+  });
+
+  el('btnAnalyze').addEventListener('click', () => {
+    editMode = false;
+    el('modeReview').classList.add('active');
+    el('modeEdit').classList.remove('active');
+    el('workspace').classList.remove('right-closed');
+    renderAll();
+    showToast('분석 및 평가 완료 (2-Pass + 로컬 정책 엔진)');
+  });
+
+  el('btnUndo').addEventListener('click', () => {
+    const last = undoStack.pop();
+    if (!last) { showToast('취소할 수정 내역이 없습니다'); return; }
+    if (last.prevText === undefined) delete customTextMap[last.key];
+    else customTextMap[last.key] = last.prevText;
+    if (last.prevDone) resolvedMap[last.key] = true;
+    else delete resolvedMap[last.key];
+    renderAll();
+    showToast('방금 수정이 취소되었습니다');
+  });
+
+  el('btnReset').addEventListener('click', () => {
+    Object.keys(resolvedMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete resolvedMap[k]; });
+    Object.keys(customTextMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete customTextMap[k]; });
+    renderAll();
+    showToast('원본 문구로 복원되었습니다');
+  });
+
+  el('btnCopyNar').addEventListener('click', () => {
+    navigator.clipboard?.writeText(el('a4Narrative').innerText).catch(() => {});
+    showToast('상세내용 복사됨 (루비 제외 순수 텍스트)');
+  });
+  el('btnCopyRev').addEventListener('click', () => {
+    navigator.clipboard?.writeText(el('a4Review').innerText).catch(() => {});
+    showToast('검토의견 복사됨');
+  });
+
+  // Theme picker
+  document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.dataset.theme = btn.dataset.themePick;
+      document.querySelectorAll('[data-theme-pick]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  // Left Chat & Chat-to-Config simulation
+  function addChat(role, html) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    div.innerHTML = `<div class="msg-role">${role === 'user' ? '약사' : 'ADR Note'}</div>${html}`;
+    el('chatFeed').appendChild(div);
+    el('chatFeed').scrollTop = el('chatFeed').scrollHeight;
+  }
+
+  function handlePrompt(type, customText) {
+    if (type === 'tone') {
+      addChat('user', '앞으로는 "판단됨" 말고 "판단합니다"로 고정해서 써줘.');
+      addChat('bot', `문체 어미 변경 요청을 감지했습니다.
+        <div class="cfg-patch">
+          <div class="cfg-patch-row"><span>검토의견 어미</span><strong>~판단됨 → ~판단합니다</strong></div>
+          <div class="cfg-patch-actions">
+            <button type="button" class="mini-btn" onclick="applyToneDemo(false)">이번 건만 적용</button>
+            <button type="button" class="mini-btn solid" onclick="applyToneDemo(true)">앞으로 영구 저장</button>
+          </div>
+        </div>`);
+    } else if (type === 'short') {
+      addChat('user', '검토의견을 핵심만 2줄로 압축해 줘.');
+      addChat('bot', '현재 사례의 검토의견은 이미 2문장 핵심형입니다. 필요하시면 병용약 배제 사유를 1줄로 더 줄여 반영할 수 있습니다.');
+    } else if (type === 'bort') {
+      addChat('user', 'Bortezomib 배제 근거를 자세히 알려줘.');
+      addChat('bot', 'Bortezomib SC(15:30)는 허가사항에 저혈압(8~15%)·발열(8~20%)이 있으나, 코막힘을 동반한 증속 중 급성 IRR은 Daratumumab 첫 주입(11~53%)의 전형적 패턴입니다. 엄격 기준 적용 시에는 상단 정책을 <strong>엄격 규제형</strong>으로 전환해 비교하실 수 있습니다.');
+    } else if (customText) {
+      addChat('user', customText);
+      addChat('bot', '요청을 확인했습니다. 실제 앱에서는 연결된 LLM + 로컬 MCP 엔진이 A4 문맥과 정책 설정을 기준으로 즉시 반영합니다.');
+    }
+  }
+
+  window.applyToneDemo = (perm) => {
+    const key = 'c1:i2';
+    customTextMap[key] = '판단합니다.';
+    resolvedMap[key] = true;
+    curCaseId = 'c1';
+    el('caseSelect').value = 'c1';
+    if (perm) el('voiceHint').textContent = '적용 문체: 내 스타일 (~판단합니다 영구 저장됨)';
+    renderAll();
+    showToast(perm ? '영구 문체 설정 저장 및 A4 반영 완료' : '이번 보고서에만 반영됨');
+  };
+
+  document.querySelectorAll('.qp').forEach(b => b.addEventListener('click', () => handlePrompt(b.dataset.prompt)));
+  el('chatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = el('chatInput').value.trim();
+    if (!v) return;
+    el('chatInput').value = '';
+    if (v.includes('앞으로') || v.includes('고정')) handlePrompt('tone');
+    else handlePrompt('custom', v);
+  });
+
+  // Modals
+  function openModal(id) { el(id).classList.add('open'); }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.modal-backdrop').classList.remove('open')));
+  document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); }));
+
+  el('btnQuizModal').addEventListener('click', () => openModal('modalQuiz'));
+  el('btnMcpModal').addEventListener('click', () => openModal('modalMcp'));
+  el('btnMeddra').addEventListener('click', () => showToast('MedDRA v27.1 (.zip) 한/영 83,291개 Current LLT 로드됨'));
+
+  el('pickPathA').addEventListener('click', () => {
+    el('pickPathA').classList.add('active'); el('pickPathB').classList.remove('active');
+    el('quizBodyA').style.display = 'block'; el('quizBodyB').style.display = 'none';
+  });
+  el('pickPathB').addEventListener('click', () => {
+    el('pickPathB').classList.add('active'); el('pickPathA').classList.remove('active');
+    el('quizBodyB').style.display = 'block'; el('quizBodyA').style.display = 'none';
+  });
+
+  el('btnKaersModal').addEventListener('click', () => {
+    const c = CASES[curCaseId];
+    el('kaersList').innerHTML = c.kaers.map((k, idx) => `
+      <div class="kaers-row" id="kr-${idx}">
+        <div><div class="kaers-tab">${k.tab}</div><div class="kaers-val">${k.val}</div></div>
+        <button type="button" class="mini-btn" data-kcopy="${idx}" data-kval="${k.val.replace(/"/g, '&quot;')}">복사</button>
+      </div>
+    `).join('');
+    el('kaersList').querySelectorAll('[data-kcopy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(btn.dataset.kval).catch(() => {});
+        btn.textContent = '✓ 복사함';
+        el('kr-' + btn.dataset.kcopy).classList.add('copied');
+      });
+    });
+    openModal('modalKaers');
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

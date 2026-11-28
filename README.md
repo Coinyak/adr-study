@@ -7,6 +7,7 @@ Static GitHub Pages site for the lecture notes.
 - Home: https://coinyak.github.io/adr-study/
 - Core Summary: https://coinyak.github.io/adr-study/summary.html
 - Research Note (ADR Bot): https://coinyak.github.io/adr-study/research.html
+- UI/UX Mockup Preview: https://coinyak.github.io/adr-study/mockup.html
 
 ## Source
 
