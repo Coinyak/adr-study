@@ -353,33 +353,68 @@
   .step-bar-card {
     width: 100%; max-width: 760px;
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 11px; padding: 9px 14px;
+    border-radius: 10px; padding: 6px 10px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    flex-shrink: 0;
+    flex-shrink: 0; box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
   }
-  .step-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .step-pills {
+    display: inline-flex; align-items: center; gap: 2px; flex-wrap: wrap;
+    background: var(--surface-sub); padding: 3px; border-radius: 8px;
+    border: 1px solid var(--border);
+  }
   .step-pill {
-    padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
-    color: var(--ink-soft); background: var(--surface-sub); border: 1px solid var(--border);
+    height: 26px; padding: 0 11px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; color: var(--ink-muted);
+    background: transparent; border: none; outline: none;
     display: inline-flex; align-items: center; gap: 5px;
+    transition: all .14s ease;
   }
-  .step-pill:hover { border-color: var(--border-strong); color: var(--ink); }
-  .step-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .step-pill.done { background: var(--green-bg); color: var(--green); border-color: color-mix(in srgb, var(--green) 25%, transparent); }
-  .step-arrow { color: var(--ink-muted); font-size: 12px; }
-  .step-cta-group { display: flex; align-items: center; gap: 6px; }
+  .step-pill:hover { color: var(--ink); }
+  .step-pill.done { color: var(--green); font-weight: 700; }
+  .step-pill.active {
+    background: var(--surface); color: var(--accent); font-weight: 800;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .10);
+  }
+  .step-arrow { color: var(--border-strong); font-size: 11px; padding: 0 1px; user-select: none; }
+  .step-cta-group { display: flex; align-items: center; gap: 8px; }
+  .ruby-switch {
+    height: 28px; padding: 0 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 600; color: var(--ink-soft);
+    white-space: nowrap; flex-shrink: 0; outline: none; transition: all .14s ease;
+  }
+  .ruby-switch:hover { border-color: var(--border-strong); color: var(--ink); }
+  .ruby-switch .sw-track {
+    width: 24px; height: 14px; border-radius: 99px; background: var(--border-strong);
+    position: relative; transition: background .15s ease; flex-shrink: 0;
+  }
+  .ruby-switch .sw-knob {
+    position: absolute; top: 2px; left: 2px; width: 10px; height: 10px;
+    border-radius: 50%; background: #fff; transition: transform .15s ease;
+  }
+  .ruby-switch.on {
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+  }
+  .ruby-switch.on .sw-track { background: var(--accent); }
+  .ruby-switch.on .sw-knob { transform: translateX(10px); }
   .btn-primary-sm {
-    height: 30px; padding: 0 12px; border-radius: 8px;
+    height: 28px; padding: 0 12px; border-radius: 7px;
     background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
-    display: inline-flex; align-items: center; gap: 5px;
-    white-space: nowrap; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap; flex-shrink: 0; line-height: 1; outline: none; transition: all .14s ease;
   }
   .btn-primary-sm:hover { background: var(--accent-hover); }
+  .btn-primary-sm:focus-visible, .btn-ghost-sm:focus-visible, .ruby-switch:focus-visible, .step-pill:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+  }
   .btn-ghost-sm {
-    height: 30px; padding: 0 10px; border-radius: 8px;
+    height: 28px; padding: 0 10px; border-radius: 7px;
     border: 1px solid var(--border); background: var(--surface);
     font-size: 11.5px; font-weight: 600; color: var(--ink-soft);
-    white-space: nowrap; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap; flex-shrink: 0; line-height: 1; outline: none; transition: all .14s ease;
   }
   .btn-ghost-sm:hover { border-color: var(--border-strong); color: var(--ink); }
 
@@ -472,11 +507,12 @@
     content: attr(data-placeholder); color: var(--ink-muted);
   }
 
-  /* SPELLCHECK & ABOVE-TEXT RUBY SPANS (CLICK TO APPLY <-> REVERT) */
+  /* SPELLCHECK & ABOVE-TEXT RUBY SPANS (DIRECT EDITABLE BASE + CLICKABLE RT PILL) */
   .hl-issue {
-    display: inline; cursor: pointer; border-radius: 4px; padding: 1px 3px;
-    transition: background .12s; user-select: none;
+    display: inline; border-radius: 4px; padding: 1px 3px; transition: background .12s;
   }
+  .hl-issue .hl-base { cursor: text; }
+  .hl-issue.spell .hl-base, .hl-issue.clinical .hl-base { cursor: pointer; }
   .hl-issue.spell { background: rgba(46, 102, 178, .12); border-bottom: 1.5px solid var(--blue); }
   .hl-issue.clinical { background: rgba(183, 121, 31, .14); border-bottom: 1.5px solid var(--amber); }
   .hl-issue.applied { background: rgba(43, 122, 75, .12); border-bottom: 1.5px dashed var(--green); }
@@ -484,7 +520,7 @@
   ruby { ruby-position: over; ruby-align: center; }
   rt {
     font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
-    line-height: 1.3; margin-bottom: 2px;
+    line-height: 1.3; margin-bottom: 2px; cursor: pointer; user-select: none;
   }
   .hl-issue.spell rt {
     color: var(--blue); background: var(--blue-bg);
@@ -499,19 +535,27 @@
     border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
   }
 
-  /* EVALUATION CHECKLIST BADGES (GREEN ✓ / RED ✕) */
+  /* EVALUATION CHECKLIST BADGES (CLICKABLE GREEN ✓ / RED ✕ + EDITABLE NOTES) */
   .chk-badge {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 17px; height: 17px; border-radius: 50%;
+    width: 18px; height: 18px; border-radius: 50%; padding: 0;
     font-size: 10.5px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+    transition: transform .1s ease, box-shadow .1s ease;
   }
+  .chk-badge.editable { cursor: pointer; }
+  .chk-badge.editable:hover { transform: scale(1.12); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
   .chk-badge.ok { background: var(--green-bg); color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); }
   .chk-badge.no { background: var(--red-bg); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); }
   .chk-badge.na { background: var(--surface-sub); color: var(--ink-muted); border: 1px solid var(--border); }
   .eval-cat-row.matched { background: color-mix(in srgb, var(--green-bg) 52%, var(--surface)); }
   .crit-list { display: flex; flex-direction: column; gap: 6px; }
   .crit-item { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.45; }
-  .crit-note { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+  .crit-note {
+    display: block; font-size: 11px; color: var(--ink-muted); margin-top: 2px;
+    padding: 1px 4px; border-radius: 4px; outline: none; border: 1px dashed transparent;
+  }
+  .crit-note[contenteditable="true"]:hover { border-color: var(--border); background: var(--surface-sub); }
+  .crit-note[contenteditable="true"]:focus { border-color: var(--accent); background: var(--surface); color: var(--ink); }
 
   .a4-footer {
     width: 100%; max-width: 760px;
@@ -519,13 +563,13 @@
     padding: 4px 2px; flex-shrink: 0;
   }
 
-  /* FLOATING DRAG-TO-CHAT BUTTON */
+  /* FLOATING DRAG-TO-CHAT BUTTON (WORKS ABOVE MODALS TOO) */
   .float-quote-btn {
-    position: fixed; z-index: 80; display: none;
+    position: fixed; z-index: 110; display: none;
     padding: 6px 11px; border-radius: 99px;
     background: var(--ink); color: #fff;
     font-size: 11.5px; font-weight: 700;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, .22);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .24);
     align-items: center; gap: 5px;
   }
   .float-quote-btn.show { display: inline-flex; }
@@ -959,7 +1003,10 @@
         <button class="step-pill active" data-step="3" onclick="setStep(3)">③ 리뷰</button>
       </div>
       <div class="step-cta-group">
-        <button class="btn-ghost-sm" id="btnToggleRuby" onclick="toggleRubyView()">원문 / 교정표시 전환</button>
+        <button class="ruby-switch on" id="btnToggleRuby" onclick="toggleRubyView()">
+          <span class="sw-track"><span class="sw-knob"></span></span>
+          <span>글 위 제안</span>
+        </button>
         <button class="btn-primary-sm" id="btnStepNext" onclick="advanceStep()">재검토 실행 ↻</button>
       </div>
     </div>
@@ -1801,12 +1848,11 @@ function setStep(step) {
   } else if (step === 2) {
     nextBtn.textContent = '③ 리뷰 실행 →';
     rubyBtn.style.display = 'inline-flex';
-    rubyBtn.textContent = showRubyInStep ? '순수 편집 보기' : '글 위 제안 표시';
   } else {
     nextBtn.textContent = '재검토 실행 ↻';
     rubyBtn.style.display = 'inline-flex';
-    rubyBtn.textContent = showRubyInStep ? '순수 편집 보기' : '교정 흔적 보기';
   }
+  rubyBtn.classList.toggle('on', showRubyInStep);
   applySheetModeClasses();
   renderA4Content();
   renderRightPanel();
@@ -1858,17 +1904,23 @@ function renderA4Content() {
       const escSugg = escapeHtml(fx.sugg);
       if (fx.applied && fx.appliedTo) {
         const escNew = escapeHtml(fx.appliedTo);
-        const rep = `<span class="hl-issue applied" contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="다시 클릭하면 원문 '${escOrig}'(으)로 되돌립니다"><ruby>${escNew}<rt>✓ 원문: ${escOrig}</rt></ruby></span>`;
+        const rep = `<span class="hl-issue applied"><ruby><span class="hl-base" title="커서를 두고 직접 수정할 수 있습니다">${escNew}</span><rt contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="클릭하면 원문 '${escOrig}'(으)로 되돌립니다">↶ 원복 (${escOrig})</rt></ruby></span>`;
         html = html.replace(escNew, rep);
       } else if (html.includes(escOrig)) {
         const cls = fx.type === 'spell' ? 'spell' : 'clinical';
-        const rep = `<span class="hl-issue ${cls}" contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="클릭하면 '${escSugg}'(으)로 바로 치환합니다"><ruby>${escOrig}<rt>${escSugg}</rt></ruby></span>`;
+        const rep = `<span class="hl-issue ${cls}"><ruby><span class="hl-base" onclick="toggleFixInlineIfCollapsed('${fx.id}', event)" title="클릭하면 '${escSugg}'(으)로 바로 치환합니다">${escOrig}</span><rt contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="클릭하면 '${escSugg}'(으)로 바로 치환합니다">${escSugg}</rt></ruby></span>`;
         html = html.replace(escOrig, rep);
       }
     });
   }
   detailEl.innerHTML = html;
   opinionEl.innerHTML = escapeHtml(c.opinion);
+}
+
+function toggleFixInlineIfCollapsed(id, ev) {
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed) return;
+  toggleFixInline(id, ev);
 }
 
 function toggleFixInline(id, ev) {
@@ -2240,7 +2292,9 @@ function bindDragToChat() {
     const right = document.getElementById('rightPane');
     if (text.length >= 2 && sel.rangeCount > 0) {
       const node = sel.anchorNode;
-      if ((a4 && a4.contains(node)) || (right && right.contains(node))) {
+      const el = node && node.nodeType === 3 ? node.parentElement : node;
+      const inModal = el && el.closest && !!el.closest('.modal');
+      if ((a4 && a4.contains(node)) || (right && right.contains(node)) || inModal) {
         selectedTextQuote = text.slice(0, 120);
         const rect = sel.getRangeAt(0).getBoundingClientRect();
         btn.style.left = Math.max(16, Math.min(window.innerWidth - 130, rect.left + rect.width / 2 - 55)) + 'px';
@@ -2256,6 +2310,7 @@ function bindDragToChat() {
 function addSelectionToChat() {
   if (!selectedTextQuote) return;
   document.getElementById('floatQuoteBtn').classList.remove('show');
+  document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
   const ws = document.getElementById('workspaceGrid');
   if (ws.classList.contains('chat-hidden')) toggleChatPane();
   chatAttachments.push({ id: 'q_' + Date.now(), type:'quote', label: `❝ "${selectedTextQuote}"` });
@@ -2466,6 +2521,13 @@ const WHO_OFFICIAL_CATS = [
 ];
 
 function getEvalDetailData(c) {
+  if (c.evalDetailState) return c.evalDetailState;
+  const seed = createInitialEvalDetail(c);
+  c.evalDetailState = seed;
+  return seed;
+}
+
+function createInitialEvalDetail(c) {
   if (c.id === 'c1') {
     return {
       whoMatched: 'Probable',
@@ -2496,27 +2558,27 @@ function getEvalDetailData(c) {
       },
       korSummary: '총 9점 → 상당히 확실함 (Probable, 6~11점 구간)',
       korItems: [
-        ['1. 의약품 투여/사용 후 이상사례 발현까지 시간적 선후관계가 타당한가?', 'ok', '+3점', '16:20 Daratumumab 시작 후 18:25 발현 (+3)'],
-        ['2. 의약품과 관련된 문헌·허가사항에 알려진 유해반응인가?', 'ok', '+2점', 'FDA/식약처 라벨 1차 주입 시 37% IRR 명시 (+2)'],
-        ['3. 의약품 투여 중단 또는 용량 감소 시 증상이 호전되었는가?', 'ok', '+2점', '종료 및 수액·대증처치 후 회복 (+2)'],
-        ['4. 동일 의약품 재투여 시 이상사례가 재발하였는가?', 'no', '0점', '2~4차 전처치 하 무증상 (+0)'],
-        ['5. 기저질환이나 병용약물 등 다른 원인으로 설명될 수 있는가?', 'ok', '+2점', '패혈증 배제되나 Velcade 저혈압 가능성 일부 있어 0점(+2/+0 중 실무 +2)'],
-        ['6. 특이적 진단검사 또는 혈중 약물농도로 인과성이 입증되었는가?', 'na', '0점', '미시행 (Tryptase 채혈 여부 추가 확인 권장)'],
-        ['7. 과거 동일·유사 계열 약물에서 유사 이상사례가 있었는가?', 'na', '0점', '과거 노출력 없음 (초회 투여)'],
-        ['8. 용량 또는 주입속도 변화에 따라 증상 정도가 변하였는가?', 'na', '0점', '1차 증속 중 발현 후 종료로 회복']
+        ['1. 의약품 투여/사용 후 이상사례 발현까지 시간적 선후관계가 타당한가?', 'ok', '+3점', '16:20 Daratumumab 시작 후 18:25 발현 (+3)', 3, 0],
+        ['2. 의약품과 관련된 문헌·허가사항에 알려진 유해반응인가?', 'ok', '+2점', 'FDA/식약처 라벨 1차 주입 시 37% IRR 명시 (+2)', 2, 0],
+        ['3. 의약품 투여 중단 또는 용량 감소 시 증상이 호전되었는가?', 'ok', '+2점', '종료 및 수액·대증처치 후 회복 (+2)', 2, 0],
+        ['4. 동일 의약품 재투여 시 이상사례가 재발하였는가?', 'no', '0점', '2~4차 전처치 하 무증상 (+0)', 2, 0],
+        ['5. 기저질환이나 병용약물 등 다른 원인으로 설명될 수 있는가?', 'ok', '+2점', '패혈증 배제되나 Velcade 저혈압 가능성 일부 있어 0점(+2/+0 중 실무 +2)', 2, 0],
+        ['6. 특이적 진단검사 또는 혈중 약물농도로 인과성이 입증되었는가?', 'na', '0점', '미시행 (Tryptase 채혈 여부 추가 확인 권장)', 2, 0],
+        ['7. 과거 동일·유사 계열 약물에서 유사 이상사례가 있었는가?', 'na', '0점', '과거 노출력 없음 (초회 투여)', 1, 0],
+        ['8. 용량 또는 주입속도 변화에 따라 증상 정도가 변하였는가?', 'na', '0점', '1차 증속 중 발현 후 종료로 회복', 1, 0]
       ],
       naranjoSummary: '총 6점 → 상당히 확실함 (Probable, 5~8점 구간)',
       naranjoItems: [
-        ['1. 이 이상사례에 대해 기존에 결론지어진 보고가 있는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '다잘렉스 1차 주입 IRR 37% 확립'],
-        ['2. 의심약물 투여 후 이상사례가 발생하였는가? (예 +2 / 아니오 -1 / 모름 0)', 'ok', '+2점', '16:20 주입 개시 → 18:25 오한·발열'],
-        ['3. 약물 중단 또는 특이 길항제 투여 후 호전되었는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '종료 및 수액 부하·트라마돌 투여 후 회복'],
-        ['4. 동일 약물 재투여 시 이상사례가 다시 나타났는가? (예 +2 / 아니오 -1 / 모름 0)', 'na', '0점', '전처치 유지 하 재투여 완료(무증상 → 0점 처리)'],
-        ['5. 이 약물 외에 이상사례를 일으킬 다른 원인이 있는가? (예 -1 / 아니오 +2 / 모름 0)', 'na', '0점', '보르테조밉 저혈압 가능성 잔존으로 중립 0점'],
-        ['6. 위약 투여 시 이상사례가 재발하였는가? (예 -1 / 아니오 +1 / 모름 0)', 'na', '0점', '미시행 (Not done)'],
-        ['7. 혈액이나 체액에서 독성 농도의 약물이 검출되었는가? (예 +1 / 아니오 0 / 모름 0)', 'na', '0점', '미시행 (Not done)'],
-        ['8. 용량 증가 시 심해지거나 감소 시 덜해졌는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '50cc/hr 증속 과정에서 발현, 후속 조절 시 안정'],
-        ['9. 과거에 동일 또는 유사 약물에 대해 비슷한 반응을 보였는가? (예 +1 / 아니오 0 / 모름 0)', 'no', '0점', '초회 투여로 과거력 없음'],
-        ['10. 객관적 증거에 의해 이상사례가 확인되었는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '체온 37.9℃, 혈압 80/35 mmHg 활력징후 기록 확인']
+        ['1. 이 이상사례에 대해 기존에 결론지어진 보고가 있는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '다잘렉스 1차 주입 IRR 37% 확립', 1, 0],
+        ['2. 의심약물 투여 후 이상사례가 발생하였는가? (예 +2 / 아니오 -1 / 모름 0)', 'ok', '+2점', '16:20 주입 개시 → 18:25 오한·발열', 2, -1],
+        ['3. 약물 중단 또는 특이 길항제 투여 후 호전되었는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '종료 및 수액 부하·트라마돌 투여 후 회복', 1, 0],
+        ['4. 동일 약물 재투여 시 이상사례가 다시 나타났는가? (예 +2 / 아니오 -1 / 모름 0)', 'na', '0점', '전처치 유지 하 재투여 완료(무증상 → 0점 처리)', 2, -1],
+        ['5. 이 약물 외에 이상사례를 일으킬 다른 원인이 있는가? (예 -1 / 아니오 +2 / 모름 0)', 'na', '0점', '보르테조밉 저혈압 가능성 잔존으로 중립 0점', -1, 2],
+        ['6. 위약 투여 시 이상사례가 재발하였는가? (예 -1 / 아니오 +1 / 모름 0)', 'na', '0점', '미시행 (Not done)', -1, 1],
+        ['7. 혈액이나 체액에서 독성 농도의 약물이 검출되었는가? (예 +1 / 아니오 0 / 모름 0)', 'na', '0점', '미시행 (Not done)', 1, 0],
+        ['8. 용량 증가 시 심해지거나 감소 시 덜해졌는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '50cc/hr 증속 과정에서 발현, 후속 조절 시 안정', 1, 0],
+        ['9. 과거에 동일 또는 유사 약물에 대해 비슷한 반응을 보였는가? (예 +1 / 아니오 0 / 모름 0)', 'no', '0점', '초회 투여로 과거력 없음', 1, 0],
+        ['10. 객관적 증거에 의해 이상사례가 확인되었는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '체온 37.9℃, 혈압 80/35 mmHg 활력징후 기록 확인', 1, 0]
       ],
       ctcaeMatched: 'Grade 3',
       ctcaeGrades: [
@@ -2552,9 +2614,9 @@ function getEvalDetailData(c) {
       Unassessable: [['no','필수 정보 확보 여부']]
     },
     korSummary: `${c.evalSummary.kor} (한국형 v2.0 기준: 확실함 ≥12 · 상당히 확실함 6~11 · 가능함 2~5)`,
-    korItems: (c.evalChecklists.kor || []).map(r => [r[0], 'ok', r[1], r[2]]),
+    korItems: (c.evalChecklists.kor || []).map(r => [r[0], 'ok', r[1], r[2], parseInt(r[1], 10) || 2, 0]),
     naranjoSummary: `${c.evalSummary.naranjo} (Naranjo 기준: Definite ≥9 · Probable 5~8 · Possible 1~4)`,
-    naranjoItems: (c.evalChecklists.naranjo || []).map(r => [r[0], 'ok', r[1], r[2]]),
+    naranjoItems: (c.evalChecklists.naranjo || []).map(r => [r[0], 'ok', r[1], r[2], parseInt(r[1], 10) || 1, 0]),
     ctcaeMatched: c.id === 'c3' ? 'Grade 2' : (isBlank ? '' : 'Grade 3'),
     ctcaeGrades: [
       ['Grade 1 (경증)', 'no', '무증상 또는 경미, 중재 불필요', '해당 없음'],
@@ -2573,10 +2635,108 @@ function getEvalDetailData(c) {
   };
 }
 
-function badgeHtml(state) {
-  if (state === 'ok') return `<span class="chk-badge ok" title="충족">✓</span>`;
-  if (state === 'no') return `<span class="chk-badge no" title="미충족">✕</span>`;
-  return `<span class="chk-badge na" title="미시행/해당없음">—</span>`;
+function badgeHtml(state, clickFn) {
+  const sym = state === 'ok' ? '✓' : (state === 'no' ? '✕' : '—');
+  const cls = state === 'ok' ? 'ok' : (state === 'no' ? 'no' : 'na');
+  if (clickFn) {
+    return `<button type="button" class="chk-badge ${cls} editable" onclick="${clickFn}" title="클릭하여 판정(✓ / ✕ / —) 직접 변경">${sym}</button>`;
+  }
+  return `<span class="chk-badge ${cls}">${sym}</span>`;
+}
+
+function toggleWhoCheck(catKey, idx) {
+  const c = getCase();
+  const d = getEvalDetailData(c);
+  const item = d.whoChecks[catKey] && d.whoChecks[catKey][idx];
+  if (!item) return;
+  item[0] = item[0] === 'ok' ? 'no' : (item[0] === 'no' ? 'na' : 'ok');
+  // Auto-select top category where all items are 'ok' if matched
+  const fullOk = WHO_OFFICIAL_CATS.find(cat => (d.whoChecks[cat.key] || []).every(x => x[0] === 'ok'));
+  if (fullOk) {
+    d.whoMatched = fullOk.key;
+    c.evalSummary.who = `${fullOk.title} (직접 수정)`;
+  }
+  renderEvalModal('who');
+  renderRightPanel();
+}
+
+function selectWhoCategory(catKey) {
+  const c = getCase();
+  const d = getEvalDetailData(c);
+  const cat = WHO_OFFICIAL_CATS.find(x => x.key === catKey);
+  if (!cat) return;
+  d.whoMatched = catKey;
+  c.evalSummary.who = `${cat.title} (직접 선택)`;
+  renderEvalModal('who');
+  renderRightPanel();
+  toast(`WHO-UMC 판정을 "${cat.title}"(으)로 변경했습니다.`);
+}
+
+function toggleScoreItem(tab, idx) {
+  const c = getCase();
+  const d = getEvalDetailData(c);
+  const items = tab === 'kor' ? d.korItems : d.naranjoItems;
+  const row = items[idx];
+  if (!row) return;
+  const next = row[1] === 'ok' ? 'no' : (row[1] === 'no' ? 'na' : 'ok');
+  row[1] = next;
+  const pts = next === 'ok' ? (row[4] ?? 1) : (next === 'no' ? (row[5] ?? 0) : 0);
+  row[2] = `${pts > 0 ? '+' : ''}${pts}점`;
+  const total = items.reduce((s, r) => s + (parseInt(r[2], 10) || 0), 0);
+  if (tab === 'kor') {
+    const grade = total >= 12 ? 'Certain' : (total >= 6 ? 'Probable' : (total >= 2 ? 'Possible' : 'Unlikely'));
+    d.korSummary = `총 ${total}점 → ${grade} (직접 수정 반영)`;
+    c.evalSummary.kor = `${total}점 (${grade})`;
+  } else {
+    const grade = total >= 9 ? 'Definite' : (total >= 5 ? 'Probable' : (total >= 1 ? 'Possible' : 'Doubtful'));
+    d.naranjoSummary = `총 ${total}점 → ${grade} (직접 수정 반영)`;
+    c.evalSummary.naranjo = `${total}점 (${grade})`;
+  }
+  renderEvalModal(tab);
+  renderRightPanel();
+}
+
+function toggleCtcaeGrade(idx) {
+  const c = getCase();
+  const d = getEvalDetailData(c);
+  d.ctcaeGrades.forEach((g, i) => g[1] = (i === idx ? 'ok' : 'no'));
+  d.ctcaeMatched = d.ctcaeGrades[idx][0].split(' ')[0] + ' ' + d.ctcaeGrades[idx][0].split(' ')[1];
+  const hasSae = d.saeItems.some(s => s[1] === 'ok');
+  c.evalSummary.ctcae = `CTCAE G${idx + 1} · ${hasSae ? '중대성 검토' : '비중대'} (직접 수정)`;
+  renderEvalModal('ctcae');
+  renderRightPanel();
+}
+
+function toggleSaeItem(idx) {
+  const c = getCase();
+  const d = getEvalDetailData(c);
+  const s = d.saeItems[idx];
+  if (!s) return;
+  s[1] = s[1] === 'ok' ? 'no' : 'ok';
+  const gIdx = d.ctcaeGrades.findIndex(g => g[1] === 'ok');
+  const gNum = gIdx >= 0 ? gIdx + 1 : 3;
+  const hasSae = d.saeItems.some(x => x[1] === 'ok');
+  c.evalSummary.ctcae = `CTCAE G${gNum} · ${hasSae ? '중대성(SAE) 검토' : '비중대'} (직접 수정)`;
+  renderEvalModal('ctcae');
+  renderRightPanel();
+}
+
+function updateEvalNote(section, keyOrIdx, subIdx, val) {
+  const d = getEvalDetailData(getCase());
+  const txt = val.trim();
+  if (section === 'who' && d.whoChecks[keyOrIdx] && d.whoChecks[keyOrIdx][subIdx]) d.whoChecks[keyOrIdx][subIdx][1] = txt;
+  if (section === 'kor' && d.korItems[keyOrIdx]) d.korItems[keyOrIdx][3] = txt;
+  if (section === 'naranjo' && d.naranjoItems[keyOrIdx]) d.naranjoItems[keyOrIdx][3] = txt;
+  if (section === 'ctcae' && d.ctcaeGrades[keyOrIdx]) d.ctcaeGrades[keyOrIdx][3] = txt;
+  if (section === 'sae' && d.saeItems[keyOrIdx]) d.saeItems[keyOrIdx][2] = txt;
+}
+
+function resetEvalDetail(tab) {
+  const c = getCase();
+  delete c.evalDetailState;
+  renderEvalModal(tab);
+  renderRightPanel();
+  toast('AI 초기 판정과 근거로 복원했습니다.');
 }
 
 function openEvalModal(tab) {
@@ -2596,11 +2756,18 @@ function renderEvalModal(tab) {
   };
   document.getElementById('evalModalTitle').textContent = titles[tab];
   const body = document.getElementById('evalModalBody');
+  const editHint = `
+    <div style="font-size:11.5px; color:var(--ink-soft); background:var(--surface-sub); border:1px solid var(--border); border-radius:8px; padding:7px 10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+      <span>각 <b style="color:var(--green);">✓</b>/<b style="color:var(--red);">✕</b> 배지를 눌러 직접 수정하고, 근거 문장도 바로 고칠 수 있습니다. 문장을 드래그하면 <b>[💬 채팅에 추가]</b>가 뜹니다.</span>
+      <button class="btn-xs" onclick="resetEvalDetail('${tab}')">↺ 초기 판정 복원</button>
+    </div>
+  `;
 
   if (tab === 'who') {
     body.innerHTML = `
+      ${editHint}
       <div style="font-size:12px; color:var(--ink-soft); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <span>공식 WHO-UMC 평가 기준의 세부 조건마다 현재 사례의 충족 여부를 <b style="color:var(--green);">✓(충족)</b> · <b style="color:var(--red);">✕(미충족)</b>로 표시합니다.</span>
+        <span>공식 WHO-UMC 평가 기준의 세부 조건 충족 여부</span>
         <span class="lit-role-tag">현재 판정: ${escapeHtml(c.evalSummary.who)}</span>
       </div>
       <table class="wide-tbl">
@@ -2613,7 +2780,11 @@ function renderEvalModal(tab) {
               <tr class="eval-cat-row ${matched ? 'matched' : ''}">
                 <td>
                   <b>${escapeHtml(cat.title)}</b>
-                  ${matched ? `<br/><span class="lit-role-tag" style="margin-top:4px; display:inline-block;">현재 판정 ✓</span>` : ''}
+                  <div style="margin-top:6px;">
+                    ${matched
+                      ? `<span class="lit-role-tag">현재 판정 ✓</span>`
+                      : `<button class="btn-xs" onclick="selectWhoCategory('${cat.key}')">이 범주로 판정</button>`}
+                  </div>
                 </td>
                 <td>
                   <div class="crit-list">
@@ -2621,10 +2792,10 @@ function renderEvalModal(tab) {
                       const ch = checks[idx] || ['na', ''];
                       return `
                         <div class="crit-item">
-                          ${badgeHtml(ch[0])}
-                          <div>
+                          ${badgeHtml(ch[0], `toggleWhoCheck('${cat.key}', ${idx})`)}
+                          <div style="flex:1;">
                             <span>${escapeHtml(txt)}</span>
-                            ${ch[1] ? `<span class="crit-note">${escapeHtml(ch[1])}</span>` : ''}
+                            <span class="crit-note" contenteditable="true" onblur="updateEvalNote('who','${cat.key}',${idx},this.innerText)" title="클릭해 근거 문장을 직접 수정할 수 있습니다">${escapeHtml(ch[1] || '근거 메모 직접 입력…')}</span>
                           </div>
                         </div>
                       `;
@@ -2642,18 +2813,19 @@ function renderEvalModal(tab) {
     const items = isKor ? d.korItems : d.naranjoItems;
     const summary = isKor ? d.korSummary : d.naranjoSummary;
     body.innerHTML = `
+      ${editHint}
       <div class="card" style="background:var(--accent-soft); padding:9px 12px;">
         <strong>${escapeHtml(summary)}</strong>
       </div>
       <table class="wide-tbl">
-        <thead><tr><th style="width:7%; text-align:center;">판정</th><th style="width:45%;">공식 평가 항목</th><th style="width:12%;">점수</th><th>본 사례 임상 근거</th></tr></thead>
+        <thead><tr><th style="width:7%; text-align:center;">판정</th><th style="width:45%;">공식 평가 항목</th><th style="width:12%;">점수</th><th>본 사례 임상 근거 (클릭 시 수정)</th></tr></thead>
         <tbody>
-          ${items.length ? items.map(r => `
+          ${items.length ? items.map((r, idx) => `
             <tr>
-              <td style="text-align:center;">${badgeHtml(r[1])}</td>
+              <td style="text-align:center;">${badgeHtml(r[1], `toggleScoreItem('${tab}', ${idx})`)}</td>
               <td><b>${escapeHtml(r[0])}</b></td>
               <td><b>${escapeHtml(r[2])}</b></td>
-              <td>${escapeHtml(r[3])}</td>
+              <td><div class="crit-note" style="font-size:12px; color:var(--ink);" contenteditable="true" onblur="updateEvalNote('${tab}',${idx},0,this.innerText)">${escapeHtml(r[3])}</div></td>
             </tr>
           `).join('') : `<tr><td colspan="4">본문을 작성한 뒤 리뷰를 실행하면 항목별 ✓/✕ 판정이 채워집니다.</td></tr>`}
         </tbody>
@@ -2661,29 +2833,30 @@ function renderEvalModal(tab) {
     `;
   } else {
     body.innerHTML = `
-      <div style="font-size:12px; font-weight:800; color:var(--accent);">1) CTCAE v5.0 중증도 등급 비교</div>
+      ${editHint}
+      <div style="font-size:12px; font-weight:800; color:var(--accent);">1) CTCAE v5.0 중증도 등급 비교 (✓ 클릭 시 해당 등급 선택)</div>
       <table class="wide-tbl">
-        <thead><tr><th style="width:7%; text-align:center;">해당</th><th style="width:20%;">등급</th><th style="width:36%;">공식 정의</th><th>본 사례 근거</th></tr></thead>
+        <thead><tr><th style="width:7%; text-align:center;">해당</th><th style="width:20%;">등급</th><th style="width:36%;">공식 정의</th><th>본 사례 근거 (클릭 시 수정)</th></tr></thead>
         <tbody>
-          ${d.ctcaeGrades.map(g => `
+          ${d.ctcaeGrades.map((g, idx) => `
             <tr class="eval-cat-row ${g[1]==='ok' ? 'matched' : ''}">
-              <td style="text-align:center;">${badgeHtml(g[1])}</td>
+              <td style="text-align:center;">${badgeHtml(g[1], `toggleCtcaeGrade(${idx})`)}</td>
               <td><b>${escapeHtml(g[0])}</b></td>
               <td>${escapeHtml(g[2])}</td>
-              <td>${escapeHtml(g[3])}</td>
+              <td><div class="crit-note" style="font-size:12px; color:var(--ink);" contenteditable="true" onblur="updateEvalNote('ctcae',${idx},0,this.innerText)">${escapeHtml(g[3] || '근거 메모 입력…')}</div></td>
             </tr>
           `).join('')}
         </tbody>
       </table>
       <div style="font-size:12px; font-weight:800; color:var(--accent); margin-top:4px;">2) 약사법·식약처 법정 중대한 이상사례(SAE) 5대 기준</div>
       <table class="wide-tbl">
-        <thead><tr><th style="width:7%; text-align:center;">해당</th><th style="width:35%;">법정 중대성 기준</th><th>본 사례 검토 결과</th></tr></thead>
+        <thead><tr><th style="width:7%; text-align:center;">해당</th><th style="width:35%;">법정 중대성 기준</th><th>본 사례 검토 결과 (클릭 시 수정)</th></tr></thead>
         <tbody>
-          ${d.saeItems.map(s => `
+          ${d.saeItems.map((s, idx) => `
             <tr>
-              <td style="text-align:center;">${badgeHtml(s[1])}</td>
+              <td style="text-align:center;">${badgeHtml(s[1], `toggleSaeItem(${idx})`)}</td>
               <td><b>${escapeHtml(s[0])}</b></td>
-              <td>${escapeHtml(s[2])}</td>
+              <td><div class="crit-note" style="font-size:12px; color:var(--ink);" contenteditable="true" onblur="updateEvalNote('sae',${idx},0,this.innerText)">${escapeHtml(s[2])}</div></td>
             </tr>
           `).join('')}
         </tbody>
