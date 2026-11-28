@@ -90,49 +90,54 @@
     z-index: 40;
   }
   .row-util {
-    height: 36px;
-    padding: 0 14px;
+    min-height: 36px; height: auto;
+    padding: 4px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--border);
-    gap: 10px;
+    gap: 8px;
   }
-  .util-left { display: flex; align-items: center; gap: 6px; }
+  .row-util::-webkit-scrollbar, .row-actions::-webkit-scrollbar { display: none; }
+  .util-left { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .brand {
     display: flex; align-items: center; gap: 6px;
     font-weight: 800; font-size: 13.5px; letter-spacing: -0.02em; margin-right: 4px;
+    white-space: nowrap; flex-shrink: 0;
   }
   .brand-mark {
     width: 20px; height: 20px; border-radius: 6px;
     background: var(--accent); color: #fff;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 800;
+    font-size: 10px; font-weight: 800; flex-shrink: 0;
   }
   .util-icon-btn {
     width: 26px; height: 26px; border-radius: 6px;
     display: inline-flex; align-items: center; justify-content: center;
-    color: var(--ink-soft); transition: background .12s;
+    color: var(--ink-soft); transition: background .12s; flex-shrink: 0;
   }
   .util-icon-btn:hover { background: var(--surface-sub); color: var(--ink); }
   .util-icon-btn svg { width: 14px; height: 14px; }
-  .sep-v { width: 1px; height: 14px; background: var(--border); margin: 0 2px; }
+  .sep-v { width: 1px; height: 14px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
   .autosave-pill {
     display: inline-flex; align-items: center; gap: 5px;
     font-size: 11.5px; color: var(--ink-muted); padding: 2px 6px; border-radius: 99px;
+    white-space: nowrap; flex-shrink: 0;
   }
-  .autosave-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .autosave-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
   .autosave-pill.off .autosave-dot { background: var(--border-strong); }
 
-  .util-right { display: flex; align-items: center; gap: 6px; }
+  .util-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .util-link-btn {
     padding: 4px 8px; border-radius: 6px;
     font-size: 11.5px; font-weight: 600; color: var(--ink-soft);
     display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap; flex-shrink: 0;
   }
   .util-link-btn:hover { background: var(--surface-sub); color: var(--ink); }
-  .status-dot-sm { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-  .theme-sw { display: inline-flex; gap: 4px; margin-left: 2px; }
+  .status-dot-sm { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .theme-sw { display: inline-flex; gap: 4px; margin-left: 2px; flex-shrink: 0; }
   .theme-dot {
     width: 14px; height: 14px; border-radius: 50%;
     border: 1.5px solid var(--border-strong);
@@ -143,19 +148,21 @@
   .theme-dot.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
   .row-actions {
-    height: 48px;
-    padding: 0 14px;
+    min-height: 46px; height: auto;
+    padding: 5px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  .actions-left { display: flex; align-items: center; gap: 4px; }
+  .actions-left { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .ribbon-btn {
     height: 36px; padding: 0 10px; border-radius: 8px;
     display: inline-flex; align-items: center; gap: 6px;
     font-size: 12px; font-weight: 600; color: var(--ink-soft);
     border: 1px solid transparent; transition: all .12s;
+    white-space: nowrap; flex-shrink: 0;
   }
   .ribbon-btn:hover { background: var(--surface-sub); color: var(--ink); }
   .ribbon-btn.active {
@@ -164,37 +171,41 @@
   }
   .ribbon-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-  .actions-right { display: flex; align-items: center; gap: 8px; position: relative; }
+  .actions-right { display: flex; align-items: center; gap: 6px; position: relative; flex-wrap: wrap; }
   .case-picker-btn {
     height: 32px; padding: 0 10px; border-radius: 8px;
     background: var(--surface-sub); border: 1px solid var(--border);
     display: inline-flex; align-items: center; gap: 7px;
     font-size: 12px; font-weight: 600; color: var(--ink);
+    white-space: nowrap; flex-shrink: 0;
   }
   .case-picker-btn:hover { border-color: var(--border-strong); background: var(--surface); }
   .case-date-chip {
     font-size: 10.5px; font-weight: 600; color: var(--ink-muted);
     background: var(--panel); border: 1px solid var(--border);
     padding: 1px 6px; border-radius: 5px;
+    white-space: nowrap; flex-shrink: 0;
   }
   .policy-select {
     height: 32px; padding: 0 10px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--surface);
     font-size: 12px; font-weight: 600; color: var(--ink-soft);
+    white-space: nowrap; flex-shrink: 0;
   }
   .meddra-badge {
     height: 32px; padding: 0 10px; border-radius: 8px;
     background: var(--green-bg); color: var(--green);
     font-size: 11.5px; font-weight: 700;
     display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap; flex-shrink: 0;
   }
 
   /* ================= CASE EXPLORER POPOVER ================= */
   .case-popover {
-    position: absolute; top: 38px; right: 0; width: 410px;
+    position: fixed; top: 82px; right: 14px; width: 410px; max-width: calc(100vw - 28px);
     background: var(--panel); border: 1px solid var(--border-strong);
     border-radius: 12px; box-shadow: 0 14px 36px rgba(15, 23, 42, .14);
-    z-index: 60; display: none; padding: 12px;
+    z-index: 80; display: none; padding: 12px;
   }
   .case-popover.open { display: block; }
   .case-pop-search {
@@ -207,6 +218,7 @@
   .sort-pill {
     padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 600;
     background: var(--surface-sub); color: var(--ink-soft); border: 1px solid var(--border);
+    white-space: nowrap;
   }
   .sort-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   .case-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
@@ -224,11 +236,24 @@
   .workspace {
     flex: 1; min-height: 0;
     display: grid;
-    grid-template-columns: 300px 1fr 376px;
+    grid-template-columns: 300px minmax(0, 1fr) 376px;
     overflow: hidden;
   }
-  .workspace.chat-hidden { grid-template-columns: 0 1fr 376px; }
+  .workspace.chat-hidden { grid-template-columns: 0 minmax(0, 1fr) 376px; }
+  .workspace.right-hidden { grid-template-columns: 300px minmax(0, 1fr) 0; }
+  .workspace.chat-hidden.right-hidden { grid-template-columns: 0 minmax(0, 1fr) 0; }
   .workspace.chat-hidden .chat-pane { overflow: hidden; border-right: none; }
+  .workspace.right-hidden .right-pane { overflow: hidden; border-left: none; }
+  @media (max-width: 1240px) {
+    .workspace { grid-template-columns: 260px minmax(0, 1fr) 320px; }
+    .workspace.chat-hidden { grid-template-columns: 0 minmax(0, 1fr) 320px; }
+    .workspace.right-hidden { grid-template-columns: 260px minmax(0, 1fr) 0; }
+  }
+  @media (max-width: 1020px) {
+    .workspace { grid-template-columns: 236px minmax(0, 1fr) 290px; }
+    .workspace.chat-hidden { grid-template-columns: 0 minmax(0, 1fr) 290px; }
+    .workspace.right-hidden { grid-template-columns: 236px minmax(0, 1fr) 0; }
+  }
 
   /* ================= LEFT CHAT PANE ================= */
   .chat-pane {
@@ -332,13 +357,14 @@
   }
   .scope-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
   .composer-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap;
   }
-  .composer-tools { display: flex; align-items: center; gap: 3px; position: relative; }
+  .composer-tools { display: flex; align-items: center; gap: 3px; position: relative; flex-wrap: wrap; }
   .cmp-btn {
     height: 24px; padding: 0 6px; border-radius: 6px;
     font-size: 11px; font-weight: 600; color: var(--ink-soft);
     display: inline-flex; align-items: center; gap: 3px;
+    white-space: nowrap; flex-shrink: 0;
   }
   .cmp-btn:hover { background: var(--surface-sub); color: var(--ink); }
   .send-btn {
@@ -366,7 +392,8 @@
 
   /* ================= CENTER A4 DOCUMENT PANE ================= */
   .doc-pane {
-    overflow-y: auto; padding: 14px 20px 28px;
+    min-width: 0;
+    overflow-y: auto; padding: 14px 18px 28px;
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     position: relative;
   }
@@ -374,11 +401,11 @@
     width: 100%; max-width: 760px;
     background: var(--panel); border: 1px solid var(--border);
     border-radius: 10px; padding: 6px 10px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     flex-shrink: 0; box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
   }
   .step-pills {
-    display: inline-flex; align-items: center; gap: 2px; flex-wrap: wrap;
+    display: inline-flex; align-items: center; gap: 2px; flex-wrap: nowrap; flex-shrink: 0;
     background: var(--surface-sub); padding: 3px; border-radius: 8px;
     border: 1px solid var(--border);
   }
@@ -387,6 +414,7 @@
     font-size: 12px; font-weight: 600; color: var(--ink-muted);
     background: transparent; border: none; outline: none;
     display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap; flex-shrink: 0;
     transition: all .14s ease;
   }
   .step-pill:hover { color: var(--ink); }
@@ -395,8 +423,8 @@
     background: var(--surface); color: var(--accent); font-weight: 800;
     box-shadow: 0 1px 3px rgba(15, 23, 42, .10);
   }
-  .step-arrow { color: var(--border-strong); font-size: 11px; padding: 0 1px; user-select: none; }
-  .step-cta-group { display: flex; align-items: center; gap: 8px; }
+  .step-arrow { color: var(--border-strong); font-size: 11px; padding: 0 1px; user-select: none; white-space: nowrap; flex-shrink: 0; }
+  .step-cta-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .ruby-switch {
     height: 28px; padding: 0 9px; border-radius: 7px;
     border: 1px solid var(--border); background: var(--surface);
@@ -469,6 +497,7 @@
   }
 
   /* TIGHT 7-SECTION KAERS A4 TABLES */
+  .tbl-scroll { width: 100%; overflow-x: auto; border-radius: 6px; }
   .a4-tight-tbl {
     width: 100%; border-collapse: collapse; table-layout: fixed;
     font-size: 11.5px; line-height: 1.4;
@@ -477,11 +506,12 @@
   .a4-tight-tbl th {
     background: var(--surface-sub); color: var(--ink-soft);
     font-size: 10.5px; font-weight: 700; text-align: left;
-    padding: 5px 7px; border-bottom: 1px solid var(--border-strong); border-right: 1px solid var(--border);
+    padding: 5px 6px; border-bottom: 1px solid var(--border-strong); border-right: 1px solid var(--border);
+    white-space: nowrap;
   }
   .a4-tight-tbl th:last-child, .a4-tight-tbl td:last-child { border-right: none; }
   .a4-tight-tbl td {
-    padding: 4px 7px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+    padding: 4px 6px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
     vertical-align: top; word-break: keep-all; overflow-wrap: anywhere;
   }
   .a4-tight-tbl tr:last-child td { border-bottom: none; }
@@ -494,22 +524,22 @@
   }
   .tbl-del-btn { font-size: 11px; color: var(--ink-muted); padding: 0 3px; }
   .tbl-del-btn:hover { color: var(--red); }
-  .date-pair { display: inline-flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-  .date-row { display: inline-flex; align-items: center; gap: 3px; }
-  .date-lbl { font-size: 9.5px; font-weight: 700; color: var(--ink-muted); width: 14px; }
   .date-mask-inp {
     font-variant-numeric: tabular-nums;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 10.5px; font-weight: 600; width: 84px; padding: 1px 4px;
+    font-size: 10px; font-weight: 600; width: 76px; max-width: 100%; padding: 2px 2px;
     border: 1px solid var(--border); border-radius: 4px; background: var(--surface);
     color: var(--ink); text-align: center; outline: none;
   }
   .date-mask-inp:focus { border-color: var(--accent); background: var(--accent-soft); }
   .date-mask-inp::placeholder { color: var(--ink-muted); letter-spacing: .04em; }
+  .dose-num { font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+  .dose-sub { font-size: 9.5px; color: var(--ink-muted); text-align: center; margin-top: 1px; }
   .drug-kpic-link {
     display: inline-flex; align-items: center; gap: 2px;
     font-size: 10px; font-weight: 700; color: var(--accent);
     background: var(--accent-soft); padding: 0 5px; border-radius: 4px; margin-top: 2px;
+    white-space: nowrap;
   }
   .drug-kpic-link:hover { background: var(--accent); color: #fff; text-decoration: none; }
 
@@ -552,9 +582,9 @@
 
   /* A4 SECTIONS */
   .a4-sec { display: flex; flex-direction: column; gap: 6px; }
-  .a4-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .a4-sec-title { font-size: 12.5px; font-weight: 800; color: var(--accent); }
-  .a4-sec-tools { display: flex; align-items: center; gap: 6px; }
+  .a4-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .a4-sec-title { font-size: 12.5px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .a4-sec-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .mode-chip-btn {
     padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
     background: var(--surface-sub); border: 1px solid var(--border); color: var(--ink-soft);
@@ -660,7 +690,10 @@
   .right-pane {
     background: var(--panel);
     border-left: 1px solid var(--border);
-    overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .right-pane-body {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px;
     display: flex; flex-direction: column; gap: 10px;
   }
   .card {
@@ -671,7 +704,22 @@
     display: flex; align-items: center; justify-content: space-between;
     gap: 8px; margin-bottom: 8px;
   }
-  .card-title { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .card-title { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .rule-badge-pill {
+    padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+  }
+  .custom-rule-row {
+    display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 7px; font-size: 12px;
+  }
+  .custom-rule-text { flex: 1; outline: none; border-radius: 4px; padding: 1px 4px; }
+  .custom-rule-text:focus { background: var(--accent-soft); }
+  .custom-rule-chip {
+    padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft);
+  }
+  .custom-rule-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .dot-ind { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   .dot-ind.amber { background: var(--amber); }
   .dot-ind.blue { background: var(--blue); }
@@ -750,6 +798,7 @@
   .btn-xs {
     padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
     border: 1px solid var(--border); background: var(--surface-sub); color: var(--ink-soft);
+    white-space: nowrap; flex-shrink: 0;
   }
   .btn-xs:hover { border-color: var(--accent); color: var(--accent); }
   .btn-xs.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -996,18 +1045,6 @@
         <span>▾</span>
       </button>
 
-      <!-- CASE EXPLORER POPOVER -->
-      <div class="case-popover" id="popCases">
-        <input class="case-pop-search" id="caseSearchInp" placeholder="환자명, 등록번호, 의심약물, 증상으로 검색…" oninput="renderCasePopover()" />
-        <div class="case-sort-pills">
-          <button class="sort-pill active" data-sort="date" onclick="setCaseSort('date')">날짜순</button>
-          <button class="sort-pill" data-sort="patient" onclick="setCaseSort('patient')">환자별</button>
-          <button class="sort-pill" data-sort="drug" onclick="setCaseSort('drug')">의심약별</button>
-          <button class="sort-pill" data-sort="severity" onclick="setCaseSort('severity')">심각도순</button>
-        </div>
-        <div class="case-list" id="caseListEl"></div>
-      </div>
-
       <select class="policy-select" id="policySelect" onchange="changePolicy(this.value)">
         <option value="clinical">정책: 임상 실무형 (WHO-UMC)</option>
         <option value="strict">정책: 규제 감사형 (엄격 기준)</option>
@@ -1015,7 +1052,24 @@
       </select>
 
       <div class="meddra-badge" title="MedDRA 공식 용어집 연결됨">MedDRA v27.1 · 한/영 ✓</div>
+
+      <button class="ribbon-btn active" id="btnToggleRight" onclick="toggleRightPane()" title="오른쪽 분석·검토 패널 접기/펼치기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        분석 패널
+      </button>
     </div>
+  </div>
+
+  <!-- CASE EXPLORER POPOVER -->
+  <div class="case-popover" id="popCases">
+    <input class="case-pop-search" id="caseSearchInp" placeholder="환자명, 등록번호, 의심약물, 증상으로 검색…" oninput="renderCasePopover()" />
+    <div class="case-sort-pills">
+      <button class="sort-pill active" data-sort="date" onclick="setCaseSort('date')">날짜순</button>
+      <button class="sort-pill" data-sort="patient" onclick="setCaseSort('patient')">환자별</button>
+      <button class="sort-pill" data-sort="drug" onclick="setCaseSort('drug')">의심약별</button>
+      <button class="sort-pill" data-sort="severity" onclick="setCaseSort('severity')">심각도순</button>
+    </div>
+    <div class="case-list" id="caseListEl"></div>
   </div>
 </header>
 
@@ -1204,9 +1258,12 @@
       <!-- 4. 검토의견 -->
       <div class="a4-sec a4-sec-opinion" data-asec="opinion">
         <div class="a4-sec-head">
-          <div class="a4-sec-title">4. 검토의견</div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div class="a4-sec-title">4. 검토의견</div>
+            <button class="rule-badge-pill" id="opinionRuleBadge" style="display:none;" onclick="openReportConfigModal()"></button>
+          </div>
           <div class="a4-sec-tools">
-            <button class="btn-xs" onclick="openReportConfigModal()">평가도구 · 의견 구성 선택</button>
+            <button class="btn-xs" onclick="openReportConfigModal()">평가도구 · 의견 · 자유 규칙</button>
             <button class="ico-btn" onclick="copySection('opinion')" title="검토의견 복사">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
@@ -1220,7 +1277,7 @@
       <!-- 5. 의심의약품 (KAERS 필수 표) -->
       <div class="a4-sec a4-sec-kaers" data-asec="suspect">
         <div class="a4-sec-head">
-          <div class="a4-sec-title">5. 의심의약품</div>
+          <div class="a4-sec-title">5. 의심의약품 <span style="font-size:10.5px; font-weight:600; color:var(--ink-muted);">(KAERS 수치: 20mg정 40mg 1일 2회 → 용량 2 · 횟수 2 · 간격 0.5)</span></div>
           <div class="a4-sec-tools">
             <button class="btn-xs" onclick="addStructuredRow('suspect')">+ 의심약 추가</button>
           </div>
@@ -1257,7 +1314,18 @@
   </section>
 
   <!-- RIGHT: STEP-AWARE EDITING & REVIEW PANEL -->
-  <aside class="right-pane" id="rightPane"></aside>
+  <aside class="right-pane" id="rightPane">
+    <div class="chat-head">
+      <div class="chat-head-title" id="rightPaneHeadTitle">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        분석 · 검토 패널
+      </div>
+      <div class="chat-head-btns">
+        <button class="icon-xs" title="오른쪽 분석 패널 접기" onclick="toggleRightPane()">✕</button>
+      </div>
+    </div>
+    <div class="right-pane-body" id="rightPaneBody"></div>
+  </aside>
 
 </main>
 
@@ -1436,9 +1504,39 @@
 const SVG_COPY = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
 const SVG_UNDO = `<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`;
 
+const KPIC_DIRECT_URLS = [
+  { keys:['다잘렉스', 'daratumumab', 'darzalex'], url:'https://www.health.kr/drug/2017110300001' },
+  { keys:['벨케이드', 'bortezomib', 'velcade'], url:'https://www.health.kr/drug/A11AOOOOO5111' },
+  { keys:['덱사메타손', 'dexamethasone'], url:'https://www.health.kr/drug-info/ingredient/I000829' },
+  { keys:['노바스크', '암로디핀', 'amlodipine'], url:'https://www.health.kr/drug/A11ABBBBB0949' },
+  { keys:['피라진아미드', 'pyrazinamide'], url:'https://www.health.kr/drug/A11A0450A0294' },
+  { keys:['리팜핀', '리팜피신', 'rifampin', 'rifampicin', '이소니아지드'], url:'https://www.health.kr/drug/A11A0450A0276' },
+  { keys:['마이암부톨', '에탐부톨', 'ethambutol'], url:'https://www.health.kr/drug/A11A0450A0151' },
+  { keys:['페치딘', '페티딘', 'pethidine', 'meperidine'], url:'https://www.health.kr/drug/A11ADDDDD0156' },
+  { keys:['나로핀', '로피바카인', 'ropivacaine', 'naropin'], url:'https://www.health.kr/drug/A11ACCCCC0543' }
+];
+
 function kpicUrl(q) {
-  return 'https://www.health.kr/searchDrug/search_total_result.asp?FindWord=' + encodeURIComponent(q || '');
+  const s = (q || '').toLowerCase();
+  const hit = KPIC_DIRECT_URLS.find(item => item.keys.some(k => s.includes(k)));
+  if (hit) return hit.url;
+  const clean = (q || '').replace(/\(.*?\)/g, '').trim().split(/\s+/)[0] || '';
+  return clean
+    ? 'https://nedrug.mfds.go.kr/searchDrug?itemName=' + encodeURIComponent(clean)
+    : 'https://www.health.kr/drug-info/ingredient';
 }
+
+/* 공식 식약처 KAERS / ICH E2B(R3) 선택 항목 */
+const KAERS_OUTCOMES = ['회복됨', '회복중', '회복되지 않음', '회복되었으나 후유증 남음', '치명적(사망)', '알 수 없음'];
+const KAERS_SAE_OPTS = ['비중대', '중대 (입원/연장)', '중대 (의학적으로 중요)', '중대 (생명위협)', '중대 (사망)', '중대 (장애/기능저하)', '중대 (선천적 기형)'];
+const KAERS_DRUG_ACTIONS = ['투여중지', '용량감소', '용량증가', '용량변경없음', '알 수 없음', '해당사항 없음'];
+const KAERS_RECHALLENGE_OPTS = ['재투여함 - 이상사례 재발', '재투여함 - 재발 안됨', '재투여함 - 결과 모름', '재투여하지 않음', '모름'];
+const QUICK_RULE_CHIPS = [
+  "WHO-UMC로 평가하되 'WHO-UMC' 단어는 언급하지 마라",
+  "검토의견은 존댓말로 작성해라",
+  "검토의견은 2문장 이내로 간결하게 요약해라",
+  "영문 병기는 제외하고 한글로만 작성해라"
+];
 
 /* ==================== CASE DATASET ==================== */
 const CASES = [
@@ -1469,16 +1567,16 @@ const CASES = [
     title: '이상사례 보고서 — 다잘렉스주(Daratumumab) 급성 주입관련반응',
     rawEmr: `[혈액내과 경과기록 5/21~5/22] 환자: 박OO (2405-8831), 59세 여성, 다발성골수종 1차 항암, 기저 고혈압 5년\n15:30 Velcade 1.94mg SC / 15:45 Dexa 20mg IV\n16:20 Darzalex 881.6mg IV start (50cc/hr→증속)\n18:25 T 37.9, chill(+) → Tramadol 50mg IV → 호전\n23:30 주입 종료 / 5/22 00:15 BP 80/35 저혈압, 어지럼 → N/S loading, 기저약 감량 후 호전\n이후 5/28, 6/4, 6/11 2~4차 투여 모두 무증상`,
     adrRows: [
-      { term:'주입관련반응 (발열 37.9℃ · 오한)', meddra:'10051792', startDate:'2026-05-21', endDate:'2026-05-21', timeNote:'18:25~19:10', outcome:'회복됨', sae:'비중대', action:'Tramadol 50mg IV 처치' },
-      { term:'지연성 저혈압 (BP 80/35 · 어지럼)', meddra:'10021097', startDate:'2026-05-22', endDate:'2026-05-22', timeNote:'00:15~01:30', outcome:'회복됨', sae:'중대성 검토', action:'생리식염수 수액 부하' }
+      { term:'주입관련반응', meddra:'10051792', startDate:'2026-05-21', endDate:'2026-05-21', timeNote:'발열 37.9℃ · 오한 (18:25~19:10)', outcome:'회복됨', sae:'비중대', action:'Tramadol 50mg IV 처치' },
+      { term:'저혈압', meddra:'10021097', startDate:'2026-05-22', endDate:'2026-05-22', timeNote:'BP 80/35 · 어지럼 (00:15~01:30)', outcome:'회복됨', sae:'중대 (의학적으로 중요)', action:'생리식염수 수액 부하' }
     ],
     suspectRows: [
-      { drug:'다잘렉스주 (Daratumumab · IV)', kpicQuery:'다잘렉스주', dose:'881.6 mg', freq:'1', interval:'7 일', startDate:'2026-05-21', endDate:'2026-05-21', indication:'다발성골수종', meddraCode:'10028228', action:'주입 완료 (종료 45분 후 저혈압)', lot:'확인 필요' }
+      { drug:'다잘렉스주 100mg/5mL (Daratumumab · IV)', kpicQuery:'다잘렉스주', dose:'8.8', doseNote:'881.6mg', freq:'1', interval:'7', startDate:'2026-05-21', endDate:'2026-05-21', indication:'다발성골수종', meddraCode:'10028228', action:'용량변경없음', rechallenge:'재투여함 - 재발 안됨', lot:'확인 필요' }
     ],
     concomRows: [
-      { drug:'벨케이드주 (Bortezomib · SC)', kpicQuery:'벨케이드주', dose:'1.94 mg', freq:'1', interval:'7 일', startDate:'2026-05-21', endDate:'2026-05-21', indication:'다발성골수종', meddraCode:'10028228', note:'저혈압 8~12% 잠재 감별' },
-      { drug:'덱사메타손주 (Dexamethasone · IV)', kpicQuery:'덱사메타손', dose:'20 mg', freq:'1', interval:'7 일', startDate:'2026-05-21', endDate:'2026-05-21', indication:'주입관련반응 예방', meddraCode:'10051792', note:'전처치 약물' },
-      { drug:'암로디핀정 (Amlodipine · PO)', kpicQuery:'암로디핀', dose:'5 mg', freq:'1', interval:'1 일', startDate:'2021-05-01', endDate:'', indication:'본태성 고혈압', meddraCode:'10015488', note:'저혈압 발현 시 일시 보류' }
+      { drug:'벨케이드주 3.5mg (Bortezomib · SC)', kpicQuery:'벨케이드주', dose:'0.55', doseNote:'1.94mg', freq:'1', interval:'7', startDate:'2026-05-21', endDate:'2026-05-21', indication:'다발성골수종', meddraCode:'10028228', action:'해당사항 없음', note:'저혈압 8~12% 잠재 감별' },
+      { drug:'덱사메타손주 5mg/mL (Dexamethasone · IV)', kpicQuery:'덱사메타손', dose:'4', doseNote:'20mg', freq:'1', interval:'7', startDate:'2026-05-21', endDate:'2026-05-21', indication:'주입관련반응 예방', meddraCode:'10051792', action:'해당사항 없음', note:'전처치 약물' },
+      { drug:'노바스크정 5mg (Amlodipine · PO)', kpicQuery:'노바스크정', dose:'1', doseNote:'5mg', freq:'1', interval:'1', startDate:'2021-05-01', endDate:'', indication:'본태성 고혈압', meddraCode:'10015488', action:'투여중지', note:'저혈압 발현 시 일시 보류' }
     ],
     detailTimeline: (withReg) => `59세 여성(${withReg ? '박OO, 2405-8831, ' : ''}다발성골수종, 고혈압 5년 기저) 1차 항암 중 발생한 이상사례임.\n• 2026-05-21 15:30 Velcade 1.94mg SC, 15:45 Dexamethasone 20mg IV 전처치 투여\n• 16:20 Darzalex(Daratumumab 881.6mg) 정맥 주입 시작(50cc/hr→증속)\n• 18:25 발열(37.9℃) 및 오한 발생 → Tramadol 50mg IV 투여 후 호전\n• 23:30 주입 종료 → 5/22 00:15 혈압 80/35 mmHg 저혈압·어지럼 발생 → 생리식염수 수액 부하 및 혈압약 조절로 회복됨\n• 이후 추적보고상 2~4차 투여(5/28·6/4·6/11)에서 표준 전처치 하 이상반응 재발 없음`,
     detailProse: (withReg) => `59세 여성(${withReg ? '박OO, 2405-8831, ' : ''}다발성골수종, 고혈압 5년 기저)이 2026-05-21 Darzalex(Daratumumab 881.6mg) 1차 정맥 주입 중(16:20 시작) 18:25에 발열(37.9℃) 및 오한이 발생하였다. 트라마돌 50mg 투여 후 호전되었으나, 23:30 종료 후 다음 날 00:15 혈압 80/35 mmHg 저혈압과 어지럼이 발생하여 생리식염수 수액 부하 및 혈압약 조절로 회복되었다. 이후 추적보고상 2~4차 투여(5/28·6/4·6/11)에서는 이상반응이 재발하지 않았다.`,
@@ -1612,14 +1710,14 @@ const CASES = [
     title: '이상사례 보고서 — 항결핵제(HREZ) 투여 중 약인성 간손상',
     rawEmr: `[호흡기내과 외래 5/18] 김OO (2404-1190), 64세 남성, 폐결핵 HREZ(Isoniazid 300mg, Rifampin 600mg, Ethambutol 800mg, Pyrazinamide 1500mg) 복용 3주차.\n5/18 AST 412 / ALT 538 / T.Bil 2.4 상승, 오심·식욕부진 호소 → HREZ 전 약물 일시 중단 후 5/25 AST 68 / ALT 84 회복. Pyrazinamide 제외 후 재도입 예정.`,
     adrRows: [
-      { term:'약인성 간손상 (AST 412 / ALT 538 U/L)', meddra:'10072268', startDate:'2026-05-18', endDate:'', timeNote:'회복 진행중', outcome:'회복중', sae:'중대성 검토', action:'HREZ 전 약물 일시 중단' }
+      { term:'약인성 간손상', meddra:'10072268', startDate:'2026-05-18', endDate:'', timeNote:'AST 412 / ALT 538 U/L · 회복 진행중', outcome:'회복중', sae:'중대 (의학적으로 중요)', action:'HREZ 전 약물 일시 중단' }
     ],
     suspectRows: [
-      { drug:'피라진아미드정 (Pyrazinamide · PO)', kpicQuery:'피라진아미드', dose:'1500 mg', freq:'1', interval:'1 일', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', action:'투여 중지 (제외 후 재도입 예정)', lot:'—' },
-      { drug:'이소니아지드 · 리팜핀 (PO)', kpicQuery:'리팜핀', dose:'300/600 mg', freq:'1', interval:'1 일', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', action:'일시 중지 후 순차 재도입', lot:'—' }
+      { drug:'유한피라진아미드정 250mg (Pyrazinamide · PO)', kpicQuery:'피라진아미드', dose:'6', doseNote:'1500mg', freq:'1', interval:'1', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', action:'투여중지', rechallenge:'재투여하지 않음', lot:'' },
+      { drug:'리팜핀캡슐 300mg (Rifampin · PO)', kpicQuery:'리팜핀', dose:'2', doseNote:'600mg', freq:'1', interval:'1', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', action:'투여중지', rechallenge:'재투여하지 않음', lot:'' }
     ],
     concomRows: [
-      { drug:'에탐부톨정 (Ethambutol · PO)', kpicQuery:'에탐부톨', dose:'800 mg', freq:'1', interval:'1 일', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', note:'간독성 기여도 낮음' }
+      { drug:'마이암부톨제피정 400mg (Ethambutol · PO)', kpicQuery:'에탐부톨', dose:'2', doseNote:'800mg', freq:'1', interval:'1', startDate:'2026-04-27', endDate:'2026-05-18', indication:'폐결핵', meddraCode:'10037440', action:'투여중지', note:'간독성 기여도 낮음' }
     ],
     detailTimeline: (withReg) => `64세 남성(${withReg ? '김OO, 2404-1190, ' : ''}폐결핵, HBV(-)) 항결핵 1차 요법 중 발생한 간손상 사례임.\n• 2026-04-27 HREZ 4제(Isoniazid 300mg, Rifampin 600mg, Ethambutol 800mg, Pyrazinamide 1500mg) 시작\n• 5/18(복용 3주) 오심·식욕부진 및 AST 412 U/L, ALT 538 U/L, T.Bil 2.4 mg/dL 확인 → 전 약물 중단\n• 5/25(중단 7일) 추적 검사 AST 68 / ALT 84로 현저히 호전`,
     detailProse: (withReg) => `64세 남성(${withReg ? '김OO, 2404-1190, ' : ''}폐결핵) 환자가 2026년 4월 27일 HREZ 4제 요법을 시작한 뒤 복용 3주차인 5월 18일 오심 및 식욕부진과 함께 AST 412 U/L, ALT 538 U/L, Total Bilirubin 2.4 mg/dL 상승이 확인되었다. 전 약물 중단(5/18) 1주일 후인 5월 25일 추적 검사에서 AST 68 / ALT 84로 회복 중이다.`,
@@ -1712,11 +1810,11 @@ const CASES = [
     title: '이상사례 보고서 — 분만 후 경막외 Ropivacaine · Pethidine 어지럼/저혈압',
     rawEmr: `[산부인과 병동 5/11] 이OO (2405-0412), 33세 여성. 09:00 경막외 Ropivacaine PCA 유지 중, 10:20 떨림으로 Pethidine 25mg IV 1회 투여. 10:40 BP 88/52, 어지럼·오심 발생 → 앙와위 휴식 및 수액 300mL 투여 후 11:30 회복.`,
     adrRows: [
-      { term:'일시적 저혈압 · 어지럼 (BP 88/52)', meddra:'10013573', startDate:'2026-05-11', endDate:'2026-05-11', timeNote:'10:40~11:30', outcome:'회복됨', sae:'비중대', action:'앙와위 안정 · 수액 300mL' }
+      { term:'어지럼', meddra:'10013573', startDate:'2026-05-11', endDate:'2026-05-11', timeNote:'BP 88/52 · 일시적 저혈압 (10:40~11:30)', outcome:'회복됨', sae:'비중대', action:'앙와위 안정 · 수액 300mL' }
     ],
     suspectRows: [
-      { drug:'페치딘주 (Pethidine · IV)', kpicQuery:'페치딘주', dose:'25 mg', freq:'1', interval:'필요시', startDate:'2026-05-11', endDate:'2026-05-11', indication:'전율 / 떨림', meddraCode:'10008531', action:'투여 완료', lot:'—' },
-      { drug:'로피바카인주 (Ropivacaine · 경막외)', kpicQuery:'로피바카인', dose:'지속주입', freq:'1', interval:'0.5 일', startDate:'2026-05-11', endDate:'', indication:'제왕절개', meddraCode:'10006832', action:'수액 후 유지', lot:'—' }
+      { drug:'명문염산페치딘주사 25mg (Pethidine · IV)', kpicQuery:'페치딘주', dose:'1', doseNote:'25mg', freq:'1', interval:'1', startDate:'2026-05-11', endDate:'2026-05-11', indication:'전율 / 떨림', meddraCode:'10008531', action:'해당사항 없음', rechallenge:'재투여하지 않음', lot:'' },
+      { drug:'나로핀주사 2mg/mL (Ropivacaine · 경막외)', kpicQuery:'나로핀', dose:'1', doseNote:'PCA', freq:'2', interval:'0.5', startDate:'2026-05-11', endDate:'', indication:'제왕절개', meddraCode:'10006832', action:'용량변경없음', rechallenge:'재투여하지 않음', lot:'' }
     ],
     concomRows: [],
     detailTimeline: (withReg) => `33세 여성(${withReg ? '이OO, 2405-0412, ' : ''}제왕절개 분만 후) 무통치료 중 발생한 어지럼·저혈압 사례임.\n• 2026-05-11 09:00 경막외 Ropivacaine PCA 유지 시작\n• 10:20 떨림으로 Pethidine 25mg IV 추가 투여\n• 10:40 혈압 88/52 mmHg 저혈압 및 어지럼·오심 발생 → 하트만 수액 300mL·침상 안정 후 11:30 회복됨`,
@@ -1852,8 +1950,8 @@ const BUILTIN_MEDICAL_TERMS = [
   // 임상·ADR
   { term:'ADR', full:'Adverse Drug Reaction', ko:'약물유해반응', cat:'임상·ADR', source:'식약처 · KIDS' },
   { term:'SAE', full:'Serious Adverse Event', ko:'중대한 이상사례 (신속보고 대상 검토)', cat:'임상·ADR', source:'식약처 의약품안전용어' },
-  { term:'IRR', full:'Infusion-Related Reaction', ko:'주입관련반응 (MedDRA 10051792)', cat:'임상·ADR', source:'식약처 · MedDRA' },
-  { term:'DILI', full:'Drug-Induced Liver Injury', ko:'약인성 간손상 (MedDRA 10072268)', cat:'임상·ADR', source:'KCD-9 · KIDS' },
+  { term:'IRR', full:'Infusion-Related Reaction', ko:'주입관련반응(10051792)', cat:'임상·ADR', source:'식약처 · MedDRA' },
+  { term:'DILI', full:'Drug-Induced Liver Injury', ko:'약인성 간손상(10072268)', cat:'임상·ADR', source:'KCD-9 · KIDS' },
   { term:'SCAR', full:'Severe Cutaneous Adverse Reactions', ko:'중증피부이상반응 (SJS/TEN/DRESS 등)', cat:'임상·ADR', source:'KIDS · 식약처' },
   { term:'DRESS', full:'Drug Reaction with Eosinophilia and Systemic Symptoms', ko:'호산구증가·전신증상 동반 약물반응', cat:'임상·ADR', source:'KOSTOM · KCD-9' },
   { term:'AKI', full:'Acute Kidney Injury', ko:'급성 신손상', cat:'임상·ADR', source:'KOSTOM · KCD-9' },
@@ -1915,7 +2013,11 @@ const reportConfig = {
     severity: false,
     rechallenge: false
   },
-  ending: 'concise' // 'concise' | 'polite'
+  ending: 'concise', // 'concise' | 'polite'
+  customRules: [
+    { id:'cr1', text:"WHO-UMC로 평가하되 'WHO-UMC'라는 단어는 검토의견에 언급하지 마라", enabled:false },
+    { id:'cr2', text:"검토의견은 존댓말로 작성해라", enabled:false }
+  ]
 };
 let selectedTextQuote = '';
 
@@ -2018,15 +2120,24 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function toPoliteSentence(s) {
-  return s
-    .replace(/임\.?$/, '입니다.')
-    .replace(/함\.?$/, '합니다.')
-    .replace(/됨\.?$/, '됩니다.')
-    .replace(/음\.?$/, '습니다.');
+  const t = String(s || '').trim().replace(/\.$/, '');
+  return t
+    .replace(/임$/, '입니다.')
+    .replace(/함$/, '합니다.')
+    .replace(/됨$/, '됩니다.')
+    .replace(/음$/, '습니다.');
 }
 
 function rebuildCaseTexts(c, forceEvenIfEdited) {
   if (!c || (c.isBlank && !c.detailTimeline)) return;
+  const activeRules = (reportConfig.customRules || []).filter(r => r.enabled).map(r => r.text);
+  const rulesText = activeRules.join(' ');
+  const hideWhoWord = /who-umc/i.test(rulesText) && /(언급|빼|제외|쓰지|숨겨|생략|말라|마라|마)/.test(rulesText);
+  const forcePolite = /(존댓말|정중|높임|습니다|됩니다)/.test(rulesText);
+  const forceConcise = !forcePolite && /(간결체|보고체|반말|개조식)/.test(rulesText);
+  const shortSummary = /(2문장|짧게|간결하게\s*요약|핵심만)/.test(rulesText);
+  const hideEnglish = /영문/.test(rulesText) && /(제외|빼|말고|한글만)/.test(rulesText);
+
   if (!c.customDetailEdited || forceEvenIfEdited) {
     if (c.detailTimeline && c.detailProse) {
       c.detail = reportConfig.detailStyle === 'timeline'
@@ -2044,17 +2155,52 @@ function rebuildCaseTexts(c, forceEvenIfEdited) {
       if (reportConfig.opinionParts.literature && p.literature) segs.push(p.literature);
       if (reportConfig.opinionParts.causality) {
         const parts = [];
-        if (reportConfig.evalTools.who) parts.push(`WHO-UMC '${ev.who.split(' ')[0]}'`);
+        if (reportConfig.evalTools.who) {
+          parts.push(hideWhoWord ? `인과관계 기준상 '${ev.who}'` : `WHO-UMC '${ev.who.split(' ')[0]}'`);
+        }
         if (reportConfig.evalTools.kor) parts.push(`한국형 v2.0 ${ev.kor}`);
         if (reportConfig.evalTools.naranjo) parts.push(`Naranjo ${ev.naranjo}`);
-        if (parts.length) segs.push(`인과성은 ${parts.join(', ')}으로 평가함`);
+        if (parts.length) segs.push(hideWhoWord ? `${parts.join(', ')}으로 평가함` : `인과성은 ${parts.join(', ')}으로 평가함`);
       }
       if (reportConfig.opinionParts.severity && p.severity) segs.push(p.severity);
       if (reportConfig.opinionParts.rechallenge && p.rechallenge) segs.push(p.rechallenge);
-      c.opinion = segs.map(s => {
-        const formatted = reportConfig.ending === 'polite' ? toPoliteSentence(s) : (s.endsWith('.') ? s : s + '.');
+      let usedSegs = shortSummary ? segs.slice(0, 2) : segs;
+      const usePolite = forcePolite || (!forceConcise && reportConfig.ending === 'polite');
+      let result = usedSegs.map(s => {
+        const clean = s.trim();
+        const formatted = usePolite ? toPoliteSentence(clean) : (clean.endsWith('.') ? clean : clean + '.');
         return formatted.endsWith('.') ? formatted : formatted + '.';
       }).join(' ');
+      if (hideWhoWord) result = result.replace(/WHO-UMC\s*/gi, '');
+      if (hideEnglish) {
+        const enToKo = [
+          [/약학정보원\s*\(KPIC\)/gi, '약학정보원'],
+          [/Daratumumab/gi, '다라투무맙'],
+          [/Bortezomib/gi, '보르테조밉'],
+          [/Pyrazinamide/gi, '피라진아미드'],
+          [/Isoniazid/gi, '이소니아지드'],
+          [/Rifampin/gi, '리팜핀'],
+          [/Ropivacaine/gi, '로피바카인'],
+          [/Pethidine/gi, '페치딘'],
+          [/Meperidine/gi, '메페리딘'],
+          [/FDA\s*DailyMed/gi, '미국 FDA 허가사항'],
+          [/NIH\s*LiverTox/gi, '미국 간독성 데이터베이스'],
+          [/\bIRR\b/g, '주입관련반응'],
+          [/\bKPIC\b/g, '약학정보원'],
+          [/\bEMR\b/g, '전자의무기록'],
+          [/\bCTCAE\b/g, '표준 중증도'],
+          [/Probable\s*\(상당히 확실함\)/gi, '상당히 확실함'],
+          [/\bProbable\b/gi, '상당히 확실함'],
+          [/\bCertain\b/gi, '확실함'],
+          [/\bPossible\b/gi, '가능함'],
+          [/\bNaranjo\b/gi, '나란조'],
+          [/\bALT\b/g, '간수치'],
+          [/\bULN\b/g, '정상상한']
+        ];
+        enToKo.forEach(([re, ko]) => { result = result.replace(re, ko); });
+        result = result.replace(/\([A-Za-z0-9\s\-.,/%]+\)/g, '').replace(/[A-Za-z]+/g, '');
+      }
+      c.opinion = result.replace(/\s{2,}/g, ' ').replace(/\s+\./g, '.').trim();
     }
   }
 }
@@ -2092,6 +2238,16 @@ function applySheetModeClasses() {
   const hint = document.getElementById('detailStyleHint');
   if (hint) {
     hint.textContent = `${reportConfig.detailStyle === 'timeline' ? '시간대별 정리형' : '일반 서술형'} · ${reportConfig.showRegNo ? '등록번호 포함' : '등록번호 제외'} · 글 위 파란/주황 제안 클릭 시 치환/원복`;
+  }
+  const rBadge = document.getElementById('opinionRuleBadge');
+  if (rBadge) {
+    const activeCnt = (reportConfig.customRules || []).filter(r => r.enabled).length;
+    if (activeCnt > 0) {
+      rBadge.style.display = 'inline-block';
+      rBadge.textContent = `자유 규칙 ${activeCnt}개 적용중`;
+    } else {
+      rBadge.style.display = 'none';
+    }
   }
 }
 
@@ -2156,46 +2312,47 @@ function renderMetaBar() {
 
 function renderA4StructuredTables() {
   const c = getCase();
-  const outcomes = ['회복됨', '회복중', '회복되지않음', '후유증과 함께 회복', '알 수 없음'];
 
   const adrEl = document.getElementById('secAdrTbl');
   if (adrEl) {
     const rows = c.adrRows || [];
     adrEl.innerHTML = `
-      <table class="a4-tight-tbl">
-        <thead>
-          <tr>
-            <th style="width:24%;">이상반응명 (MedDRA)</th>
-            <th style="width:21%;">발현일 · 종료일</th>
-            <th style="width:15%;">회복여부(결과)</th>
-            <th style="width:12%;">중대성</th>
-            <th>조치 · 처치</th>
-            <th style="width:24px;"></th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.length ? rows.map((r, i) => `
+      <div class="tbl-scroll">
+        <table class="a4-tight-tbl" style="min-width:640px;">
+          <thead>
             <tr>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'term',this.innerText)"><b>${escapeHtml(r.term)}</b>${r.meddra ? `<br/><span style="font-size:10px; color:var(--ink-muted);">MedDRA ${escapeHtml(r.meddra)}</span>` : ''}</td>
-              <td>
-                <div class="date-pair">
-                  <div class="date-row"><span class="date-lbl">시</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'adr',${i},'startDate')" /></div>
-                  <div class="date-row"><span class="date-lbl">종</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'adr',${i},'endDate')" /></div>
-                </div>
-                ${r.timeNote ? `<div style="font-size:10px; color:var(--ink-muted); margin-top:2px;">${escapeHtml(r.timeNote)}</div>` : ''}
-              </td>
-              <td>
-                <select class="cell-sel" onchange="updateStructuredCell('adr',${i},'outcome',this.value)">
-                  ${outcomes.map(o => `<option ${r.outcome === o ? 'selected' : ''}>${o}</option>`).join('')}
-                </select>
-              </td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'sae',this.innerText)">${escapeHtml(r.sae)}</td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'action',this.innerText)">${escapeHtml(r.action)}</td>
-              <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('adr',${i})">×</button></td>
+              <th style="width:22%;">이상반응명</th>
+              <th style="width:94px;">발현일</th>
+              <th style="width:94px;">종료일</th>
+              <th style="width:15%;">회복여부(결과)</th>
+              <th style="width:16%;">중대성</th>
+              <th>조치 · 처치</th>
+              <th style="width:24px;"></th>
             </tr>
-          `).join('') : `<tr><td colspan="6" style="color:var(--ink-muted); text-align:center;">등록된 이상반응 없음 (+ 이상반응 행 추가)</td></tr>`}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            ${rows.length ? rows.map((r, i) => `
+              <tr>
+                <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'term',this.innerText)"><b>${escapeHtml(r.term)}${r.meddra && !String(r.term).includes(r.meddra) ? `(${escapeHtml(r.meddra)})` : ''}</b>${r.timeNote ? `<br/><span style="font-size:10px; color:var(--ink-muted);">${escapeHtml(r.timeNote)}</span>` : ''}</td>
+                <td><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'adr',${i},'startDate')" /></td>
+                <td><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'adr',${i},'endDate')" /></td>
+                <td>
+                  <select class="cell-sel" onchange="updateStructuredCell('adr',${i},'outcome',this.value)">
+                    ${KAERS_OUTCOMES.map(o => `<option value="${escapeHtml(o)}" ${r.outcome === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+                  </select>
+                </td>
+                <td>
+                  <select class="cell-sel" onchange="updateStructuredCell('adr',${i},'sae',this.value)">
+                    ${KAERS_SAE_OPTS.map(o => `<option value="${escapeHtml(o)}" ${r.sae === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+                  </select>
+                </td>
+                <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('adr',${i},'action',this.innerText)">${escapeHtml(r.action)}</td>
+                <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('adr',${i})">×</button></td>
+              </tr>
+            `).join('') : `<tr><td colspan="7" style="color:var(--ink-muted); text-align:center;">등록된 이상반응 없음 (+ 이상반응 행 추가)</td></tr>`}
+          </tbody>
+        </table>
+      </div>
     `;
   }
 
@@ -2203,42 +2360,57 @@ function renderA4StructuredTables() {
   if (susEl) {
     const rows = c.suspectRows || [];
     susEl.innerHTML = `
-      <table class="a4-tight-tbl">
-        <thead>
-          <tr>
-            <th style="width:20%;">의심의약품 (경로)</th>
-            <th style="width:10%;">용량</th>
-            <th style="width:6%; text-align:center;">횟수</th>
-            <th style="width:9%;">투여간격</th>
-            <th style="width:18%;">투여기간</th>
-            <th style="width:16%;">투여 목적 (MedDRA)</th>
-            <th>투여 조치 · Lot</th>
-            <th style="width:24px;"></th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.length ? rows.map((r, i) => `
+      <div class="tbl-scroll">
+        <table class="a4-tight-tbl" style="min-width:650px;">
+          <thead>
             <tr>
-              <td>
-                <div contenteditable="true" spellcheck="false" style="font-weight:700; outline:none;" onblur="updateStructuredCell('suspect',${i},'drug',this.innerText)">${escapeHtml(r.drug)}</div>
-                <a class="drug-kpic-link" href="${kpicUrl(r.kpicQuery || r.drug)}" target="_blank" rel="noopener">약학정보원 ↗</a>
-              </td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</td>
-              <td contenteditable="true" spellcheck="false" style="text-align:center;" onblur="updateStructuredCell('suspect',${i},'freq',this.innerText)">${escapeHtml(r.freq||'1')}</td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'interval',this.innerText)">${escapeHtml(r.interval||'')}</td>
-              <td>
-                <div class="date-pair">
-                  <div class="date-row"><span class="date-lbl">시</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'suspect',${i},'startDate')" /></div>
-                  <div class="date-row"><span class="date-lbl">종</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'suspect',${i},'endDate')" /></div>
-                </div>
-              </td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'indication',this.innerText)"><b>${escapeHtml(r.indication||'')}</b>${r.meddraCode ? `<br/><span style="font-size:10px; color:var(--ink-muted);">MedDRA ${escapeHtml(r.meddraCode)}</span>` : ''}</td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'action',this.innerText)">${escapeHtml(r.action)}${r.lot ? `<br/><span style="font-size:10px; color:var(--ink-muted);">Lot: ${escapeHtml(r.lot)}</span>` : ''}</td>
-              <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('suspect',${i})">×</button></td>
+              <th style="width:17%;">의심의약품 (함량·경로)</th>
+              <th style="width:42px; text-align:center;">용량</th>
+              <th style="width:32px; text-align:center;">횟수</th>
+              <th style="width:46px; text-align:center;">투여간격</th>
+              <th style="width:82px;">시작일</th>
+              <th style="width:82px;">종료일</th>
+              <th style="width:13%;">투여 목적</th>
+              <th style="width:12%;">투여 조치</th>
+              <th style="width:15%;">재투여 여부</th>
+              <th style="width:20px;"></th>
             </tr>
-          `).join('') : `<tr><td colspan="8" style="color:var(--ink-muted); text-align:center;">등록된 의심의약품 없음 (+ 의심약 추가)</td></tr>`}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            ${rows.length ? rows.map((r, i) => `
+              <tr>
+                <td>
+                  <div contenteditable="true" spellcheck="false" style="font-weight:700; outline:none;" onblur="updateStructuredCell('suspect',${i},'drug',this.innerText)">${escapeHtml(r.drug)}</div>
+                  <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:2px;">
+                    <a class="drug-kpic-link" href="${kpicUrl(r.kpicQuery || r.drug)}" target="_blank" rel="noopener">약학정보원 상세 ↗</a>
+                    ${r.lot ? `<span style="font-size:10px; color:var(--ink-muted);">Lot: ${escapeHtml(r.lot)}</span>` : ''}
+                  </div>
+                </td>
+                <td>
+                  <div class="dose-num" contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</div>
+                  ${r.doseNote ? `<div class="dose-sub">(${escapeHtml(r.doseNote)})</div>` : ''}
+                </td>
+                <td class="dose-num" contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'freq',this.innerText)">${escapeHtml(r.freq||'1')}</td>
+                <td class="dose-num" contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'interval',this.innerText)">${escapeHtml(r.interval||'1')}</td>
+                <td><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'suspect',${i},'startDate')" /></td>
+                <td><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'suspect',${i},'endDate')" /></td>
+                <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('suspect',${i},'indication',this.innerText)"><b>${escapeHtml(r.indication||'')}${r.meddraCode && !String(r.indication||'').includes(r.meddraCode) ? `(${escapeHtml(r.meddraCode)})` : ''}</b></td>
+                <td>
+                  <select class="cell-sel" onchange="updateStructuredCell('suspect',${i},'action',this.value)">
+                    ${KAERS_DRUG_ACTIONS.map(o => `<option value="${escapeHtml(o)}" ${r.action === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+                  </select>
+                </td>
+                <td>
+                  <select class="cell-sel" onchange="updateStructuredCell('suspect',${i},'rechallenge',this.value)">
+                    ${KAERS_RECHALLENGE_OPTS.map(o => `<option value="${escapeHtml(o)}" ${r.rechallenge === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+                  </select>
+                </td>
+                <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('suspect',${i})">×</button></td>
+              </tr>
+            `).join('') : `<tr><td colspan="10" style="color:var(--ink-muted); text-align:center;">등록된 의심의약품 없음 (+ 의심약 추가)</td></tr>`}
+          </tbody>
+        </table>
+      </div>
     `;
   }
 
@@ -2246,42 +2418,50 @@ function renderA4StructuredTables() {
   if (conEl) {
     const rows = c.concomRows || [];
     conEl.innerHTML = `
-      <table class="a4-tight-tbl">
-        <thead>
-          <tr>
-            <th style="width:20%;">병용의약품 (경로)</th>
-            <th style="width:10%;">용량</th>
-            <th style="width:6%; text-align:center;">횟수</th>
-            <th style="width:9%;">투여간격</th>
-            <th style="width:18%;">투여기간</th>
-            <th style="width:17%;">투여 목적 (MedDRA)</th>
-            <th>비고 (감별 사유)</th>
-            <th style="width:24px;"></th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.length ? rows.map((r, i) => `
+      <div class="tbl-scroll">
+        <table class="a4-tight-tbl" style="min-width:650px;">
+          <thead>
             <tr>
-              <td>
-                <div contenteditable="true" spellcheck="false" style="font-weight:700; outline:none;" onblur="updateStructuredCell('concom',${i},'drug',this.innerText)">${escapeHtml(r.drug)}</div>
-                <a class="drug-kpic-link" href="${kpicUrl(r.kpicQuery || r.drug)}" target="_blank" rel="noopener">약학정보원 ↗</a>
-              </td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</td>
-              <td contenteditable="true" spellcheck="false" style="text-align:center;" onblur="updateStructuredCell('concom',${i},'freq',this.innerText)">${escapeHtml(r.freq||'1')}</td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'interval',this.innerText)">${escapeHtml(r.interval||'')}</td>
-              <td>
-                <div class="date-pair">
-                  <div class="date-row"><span class="date-lbl">시</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'concom',${i},'startDate')" /></div>
-                  <div class="date-row"><span class="date-lbl">종</span><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'concom',${i},'endDate')" /></div>
-                </div>
-              </td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'indication',this.innerText)"><b>${escapeHtml(r.indication||'')}</b>${r.meddraCode ? `<br/><span style="font-size:10px; color:var(--ink-muted);">MedDRA ${escapeHtml(r.meddraCode)}</span>` : ''}</td>
-              <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'note',this.innerText)">${escapeHtml(r.note)}</td>
-              <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('concom',${i})">×</button></td>
+              <th style="width:17%;">병용의약품 (함량·경로)</th>
+              <th style="width:42px; text-align:center;">용량</th>
+              <th style="width:32px; text-align:center;">횟수</th>
+              <th style="width:46px; text-align:center;">투여간격</th>
+              <th style="width:82px;">시작일</th>
+              <th style="width:82px;">종료일</th>
+              <th style="width:13%;">투여 목적</th>
+              <th style="width:12%;">투여 조치</th>
+              <th>비고 (감별 사유)</th>
+              <th style="width:20px;"></th>
             </tr>
-          `).join('') : `<tr><td colspan="8" style="color:var(--ink-muted); text-align:center;">병용의약품 없음 (+ 병용약 추가)</td></tr>`}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            ${rows.length ? rows.map((r, i) => `
+              <tr>
+                <td>
+                  <div contenteditable="true" spellcheck="false" style="font-weight:700; outline:none;" onblur="updateStructuredCell('concom',${i},'drug',this.innerText)">${escapeHtml(r.drug)}</div>
+                  <a class="drug-kpic-link" href="${kpicUrl(r.kpicQuery || r.drug)}" target="_blank" rel="noopener">약학정보원 상세 ↗</a>
+                </td>
+                <td>
+                  <div class="dose-num" contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'dose',this.innerText)">${escapeHtml(r.dose)}</div>
+                  ${r.doseNote ? `<div class="dose-sub">(${escapeHtml(r.doseNote)})</div>` : ''}
+                </td>
+                <td class="dose-num" contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'freq',this.innerText)">${escapeHtml(r.freq||'1')}</td>
+                <td class="dose-num" contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'interval',this.innerText)">${escapeHtml(r.interval||'1')}</td>
+                <td><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.startDate||'')}" oninput="formatDateInput(this,'concom',${i},'startDate')" /></td>
+                <td><input class="date-mask-inp" inputmode="numeric" maxlength="10" placeholder="____-__-__" value="${escapeHtml(r.endDate||'')}" oninput="formatDateInput(this,'concom',${i},'endDate')" /></td>
+                <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'indication',this.innerText)"><b>${escapeHtml(r.indication||'')}${r.meddraCode && !String(r.indication||'').includes(r.meddraCode) ? `(${escapeHtml(r.meddraCode)})` : ''}</b></td>
+                <td>
+                  <select class="cell-sel" onchange="updateStructuredCell('concom',${i},'action',this.value)">
+                    ${KAERS_DRUG_ACTIONS.map(o => `<option value="${escapeHtml(o)}" ${(r.action || '해당사항 없음') === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+                  </select>
+                </td>
+                <td contenteditable="true" spellcheck="false" onblur="updateStructuredCell('concom',${i},'note',this.innerText)">${escapeHtml(r.note)}</td>
+                <td style="text-align:center;"><button class="tbl-del-btn" onclick="delStructuredRow('concom',${i})">×</button></td>
+              </tr>
+            `).join('') : `<tr><td colspan="10" style="color:var(--ink-muted); text-align:center;">병용의약품 없음 (+ 병용약 추가)</td></tr>`}
+          </tbody>
+        </table>
+      </div>
     `;
   }
 
@@ -2289,24 +2469,26 @@ function renderA4StructuredTables() {
   if (refEl) {
     const rows = c.evidence || [];
     refEl.innerHTML = `
-      <table class="a4-tight-tbl">
-        <thead>
-          <tr>
-            <th style="width:23%;">성분 · 출처 우선순위</th>
-            <th style="width:19%;">공식 문헌 링크</th>
-            <th>근거 요약 및 인용문</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.length ? rows.map(r => `
+      <div class="tbl-scroll">
+        <table class="a4-tight-tbl">
+          <thead>
             <tr>
-              <td><b>${escapeHtml(r.drug)}</b><br/><span style="font-size:10px; color:var(--ink-muted);">${escapeHtml(r.role)}</span></td>
-              <td><a href="${r.url}" target="_blank" rel="noopener" style="font-weight:700;">${escapeHtml(r.sourceLabel)}</a><br/><span style="font-size:10px; color:var(--green);">${escapeHtml(r.status)}</span></td>
-              <td style="font-size:11px; color:var(--ink-soft);">${escapeHtml(r.quote)}</td>
+              <th style="width:23%;">성분 · 출처 우선순위</th>
+              <th style="width:19%;">공식 문헌 링크</th>
+              <th>근거 요약 및 인용문</th>
             </tr>
-          `).join('') : `<tr><td colspan="3" style="color:var(--ink-muted); text-align:center;">연결된 참고 문헌이 없습니다.</td></tr>`}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            ${rows.length ? rows.map(r => `
+              <tr>
+                <td><b>${escapeHtml(r.drug)}</b><br/><span style="font-size:10px; color:var(--ink-muted);">${escapeHtml(r.role)}</span></td>
+                <td><a href="${r.url}" target="_blank" rel="noopener" style="font-weight:700;">${escapeHtml(r.sourceLabel)}</a><br/><span style="font-size:10px; color:var(--green);">${escapeHtml(r.status)}</span></td>
+                <td style="font-size:11px; color:var(--ink-soft);">${escapeHtml(r.quote)}</td>
+              </tr>
+            `).join('') : `<tr><td colspan="3" style="color:var(--ink-muted); text-align:center;">연결된 참고 문헌이 없습니다.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
     `;
   }
 }
@@ -2315,14 +2497,26 @@ function updateStructuredCell(kind, idx, field, val) {
   const c = getCase();
   const map = { adr:'adrRows', suspect:'suspectRows', concom:'concomRows' };
   const arr = c[map[kind]];
-  if (arr && arr[idx]) arr[idx][field] = val.trim();
+  if (arr && arr[idx]) {
+    const clean = val.trim();
+    if (kind === 'adr' && field === 'term') {
+      const firstLine = clean.split('\n')[0].trim();
+      const m = firstLine.match(/^(.+?)\((\d+)\)$/);
+      if (m) { arr[idx].term = m[1].trim(); arr[idx].meddra = m[2]; return; }
+    }
+    if ((kind === 'suspect' || kind === 'concom') && field === 'indication') {
+      const m = clean.match(/^(.+?)\((\d+)\)$/);
+      if (m) { arr[idx].indication = m[1].trim(); arr[idx].meddraCode = m[2]; return; }
+    }
+    arr[idx][field] = clean;
+  }
 }
 
 function addStructuredRow(kind) {
   const c = getCase();
-  if (kind === 'adr') { c.adrRows = c.adrRows || []; c.adrRows.push({ term:'이상반응 입력', meddra:'', startDate:'', endDate:'', timeNote:'', outcome:'회복되지않음', sae:'비중대', action:'' }); }
-  if (kind === 'suspect') { c.suspectRows = c.suspectRows || []; c.suspectRows.push({ drug:'의심약명', kpicQuery:'', dose:'', freq:'1', interval:'1 일', startDate:'', endDate:'', indication:'투여 목적 입력', meddraCode:'', action:'투여 중지', lot:'' }); }
-  if (kind === 'concom') { c.concomRows = c.concomRows || []; c.concomRows.push({ drug:'병용약명', kpicQuery:'', dose:'', freq:'1', interval:'1 일', startDate:'', endDate:'', indication:'투여 목적 입력', meddraCode:'', note:'' }); }
+  if (kind === 'adr') { c.adrRows = c.adrRows || []; c.adrRows.push({ term:'이상반응 입력', meddra:'', startDate:'', endDate:'', timeNote:'', outcome:'회복되지 않음', sae:'비중대', action:'' }); }
+  if (kind === 'suspect') { c.suspectRows = c.suspectRows || []; c.suspectRows.push({ drug:'의심약명', kpicQuery:'', dose:'1', doseNote:'', freq:'1', interval:'1', startDate:'', endDate:'', indication:'투여 목적 입력', meddraCode:'', action:'투여중지', rechallenge:'재투여하지 않음', lot:'' }); }
+  if (kind === 'concom') { c.concomRows = c.concomRows || []; c.concomRows.push({ drug:'병용약명', kpicQuery:'', dose:'1', doseNote:'', freq:'1', interval:'1', startDate:'', endDate:'', indication:'투여 목적 입력', meddraCode:'', action:'해당사항 없음', note:'' }); }
   renderA4StructuredTables();
 }
 
@@ -2357,8 +2551,17 @@ function renderReportConfigModal() {
     ['rechallenge', '재투여 · 알레르기 라벨링 권고']
   ];
 
+  const rulesHtml = (reportConfig.customRules || []).map(r => `
+    <div class="custom-rule-row">
+      <input type="checkbox" ${r.enabled ? 'checked' : ''} onchange="toggleCustomRule('${r.id}', this.checked)" />
+      <span class="custom-rule-text" contenteditable="true" spellcheck="false" onblur="updateCustomRuleText('${r.id}', this.innerText)">${escapeHtml(r.text)}</span>
+      <span class="lit-role-tag ${r.enabled ? '' : 'concom'}">${r.enabled ? '적용중' : '대기'}</span>
+      <button class="tbl-del-btn" onclick="deleteCustomRule('${r.id}')" title="규칙 삭제">×</button>
+    </div>
+  `).join('');
+
   document.getElementById('reportConfigBody').innerHTML = `
-    <p style="font-size:12px; color:var(--ink-soft);">내 보고서 양식에 꼭 넣고 싶은 항목과 평가 도구, 검토의견에 포함할 문장만 자유롭게 체크하세요. 설정 즉시 A4와 오른쪽 평가 패널에 반영됩니다.</p>
+    <p style="font-size:12px; color:var(--ink-soft);">내 보고서 양식에 꼭 넣고 싶은 항목, 평가 도구, 검토의견 문장뿐 아니라 <b>자연어 자유 규칙</b>까지 원하는 대로 설정할 수 있습니다.</p>
     <div class="cfg-grid">
       <div class="cfg-box">
         <h4>① A4 표시 표 · 항목 선택</h4>
@@ -2391,7 +2594,72 @@ function renderReportConfigModal() {
         <label class="cfg-opt"><input type="radio" name="opEnd" ${reportConfig.ending==='polite'?'checked':''} onchange="reportConfig.ending='polite'; applyReportConfig(true);" /><span>정중 서술체 (~판단됩니다)</span></label>
       </div>
     </div>
+
+    <div class="cfg-box" style="background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 26%, transparent);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <h4 style="margin-bottom:0;">④ AI 자유 규칙 추가 (자연어로 직접 지시)</h4>
+        <span style="font-size:11px; color:var(--ink-soft);">왼쪽 AI 도우미 채팅에서도 "앞으로 ~하지 마"라고 말하면 여기에 자동 저장됩니다</span>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:2px;">
+        <input class="field-inp" id="customRuleInput" placeholder="예: 검토의견에 WHO-UMC로 평가하되 'WHO-UMC' 단어는 언급하지 마라 / 존댓말로 작성해라" onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomRule();}" />
+        <button class="btn-primary-sm" onclick="addCustomRule()">+ 규칙 추가</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:5px;">
+        ${QUICK_RULE_CHIPS.map((q, idx) => `<button class="custom-rule-chip" onclick="addPresetRule(${idx})">+ ${escapeHtml(q)}</button>`).join('')}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:5px; margin-top:2px;">
+        ${rulesHtml || `<div style="font-size:11.5px; color:var(--ink-muted);">등록된 자유 규칙이 없습니다.</div>`}
+      </div>
+    </div>
   `;
+}
+
+function addCustomRule(textOverride) {
+  const inp = document.getElementById('customRuleInput');
+  const txt = (textOverride !== undefined ? textOverride : (inp ? inp.value : '')).trim();
+  if (!txt) { toast('추가할 규칙 내용을 입력해 주세요.'); return; }
+  reportConfig.customRules = reportConfig.customRules || [];
+  const exist = reportConfig.customRules.find(r => r.text === txt);
+  if (exist) {
+    exist.enabled = true;
+  } else {
+    reportConfig.customRules.unshift({ id:'cr_' + Date.now(), text: txt, enabled: true });
+  }
+  if (inp && textOverride === undefined) inp.value = '';
+  applyReportConfig(true);
+  renderReportConfigModal();
+  toast('자유 규칙을 추가하고 A4 검토의견에 즉시 반영했습니다.');
+}
+
+function addPresetRule(idxOrTxt) {
+  const txt = typeof idxOrTxt === 'number' ? (QUICK_RULE_CHIPS[idxOrTxt] || '') : idxOrTxt;
+  if (txt) addCustomRule(txt);
+}
+
+function toggleCustomRule(id, checked) {
+  const r = (reportConfig.customRules || []).find(x => x.id === id);
+  if (!r) return;
+  r.enabled = checked;
+  applyReportConfig(true);
+  renderReportConfigModal();
+  toast(checked ? '자유 규칙을 활성화해 검토의견에 반영했습니다.' : '자유 규칙을 해제했습니다.');
+}
+
+function updateCustomRuleText(id, val) {
+  const r = (reportConfig.customRules || []).find(x => x.id === id);
+  if (!r) return;
+  const txt = val.trim();
+  if (txt) {
+    r.text = txt;
+    applyReportConfig(true);
+  }
+}
+
+function deleteCustomRule(id) {
+  reportConfig.customRules = (reportConfig.customRules || []).filter(x => x.id !== id);
+  applyReportConfig(true);
+  renderReportConfigModal();
+  toast('자유 규칙을 삭제했습니다.');
 }
 
 function applyReportConfig(rebuildTexts) {
@@ -2662,8 +2930,13 @@ function parsePatientInfoFromText() {
 
 /* ==================== RIGHT PANEL RENDERER (STEP-AWARE) ==================== */
 function renderRightPanel() {
-  const pane = document.getElementById('rightPane');
+  const pane = document.getElementById('rightPaneBody') || document.getElementById('rightPane');
+  const headTitle = document.getElementById('rightPaneHeadTitle');
   const c = getCase();
+  if (headTitle) {
+    const labelMap = { 1:'① 작성 가이드', 2:'② 첨삭 · 표준 용어', 3:'③ 인과성 · 문헌 리뷰' };
+    headTitle.innerHTML = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg> ${labelMap[curStep] || '분석 · 검토 패널'}`;
+  }
 
   if (curStep === 1) {
     pane.innerHTML = `
@@ -2810,7 +3083,7 @@ function renderRightPanel() {
 
   const medHtml = c.meddra.length ? c.meddra.map(m => `
     <div class="meddra-item">
-      <span><b>${escapeHtml(m.ko)}</b> (${escapeHtml(m.en)} · ${m.code})</span>
+      <span><b>${escapeHtml(m.ko)}(${escapeHtml(m.code)})</b></span>
       <button class="ico-btn" onclick="copyText('${m.ko}(${m.code})', 'MedDRA 용어를 복사했습니다.')" title="MedDRA 용어 복사">${SVG_COPY}</button>
     </div>
   `).join('') : `<div style="font-size:11.5px; color:var(--ink-muted);">이상반응 입력 후 MedDRA LLT 코드가 매핑됩니다.</div>`;
@@ -2820,7 +3093,7 @@ function renderRightPanel() {
     <div class="card">
       <div class="card-head">
         <div class="card-title"><span class="dot-ind amber"></span>인과성 · 중증도 판정</div>
-        <button class="btn-xs" onclick="openReportConfigModal()">도구 선택 ⚙</button>
+        <button class="btn-xs" onclick="openReportConfigModal()">도구 선택</button>
       </div>
       <div class="eval-rows">
         ${reportConfig.evalTools.who ? `<button class="eval-row" onclick="openEvalModal('who')"><span class="eval-row-name">WHO-UMC 등급</span><span class="eval-row-val">${escapeHtml(ev.who)}</span></button>` : ''}
@@ -3001,8 +3274,25 @@ function bindTooltips() {
 }
 
 /* ==================== CASE EXPLORER POPOVER (SEARCH + SORT) ==================== */
+function handleResponsiveWorkspace() {
+  const ws = document.getElementById('workspaceGrid');
+  if (!ws) return;
+  if (window.innerWidth <= 1080) {
+    if (!ws.classList.contains('chat-hidden')) {
+      ws.classList.add('chat-hidden');
+      const btn = document.getElementById('btnToggleChat');
+      if (btn) btn.classList.remove('active');
+    }
+  }
+}
+
+window.addEventListener('resize', handleResponsiveWorkspace);
+
 function toggleCasePopover() {
-  document.getElementById('popCases').classList.toggle('open');
+  const pop = document.getElementById('popCases');
+  const hdr = document.querySelector('.top-shell');
+  if (pop && hdr) pop.style.top = (hdr.getBoundingClientRect().bottom + 4) + 'px';
+  pop.classList.toggle('open');
 }
 
 function setCaseSort(mode) {
@@ -3050,6 +3340,13 @@ function toggleChatPane() {
   const ws = document.getElementById('workspaceGrid');
   ws.classList.toggle('chat-hidden');
   document.getElementById('btnToggleChat').classList.toggle('active', !ws.classList.contains('chat-hidden'));
+}
+
+function toggleRightPane() {
+  const ws = document.getElementById('workspaceGrid');
+  ws.classList.toggle('right-hidden');
+  const btn = document.getElementById('btnToggleRight');
+  if (btn) btn.classList.toggle('active', !ws.classList.contains('right-hidden'));
 }
 
 function attachMock(kind) {
@@ -3108,9 +3405,15 @@ function sendChat() {
   chatAttachments = [];
   renderChatAttachments();
 
-  // Execute requested scope
+  // Check if user is adding a persistent natural-language rule
+  const isRuleCmd = /(규칙|앞으로|언급하지|존댓말|하지\s*마|하지마|빼고\s*작성|생략해)/.test(text);
   let reply = '';
-  if (chatScope === 'write') {
+  if (isRuleCmd) {
+    reportConfig.customRules = reportConfig.customRules || [];
+    reportConfig.customRules.unshift({ id:'cr_' + Date.now(), text, enabled:true });
+    applyReportConfig(true);
+    reply = `요청하신 자유 규칙을 [양식 · 의견 설정]에 등록하고 A4 검토의견에 즉시 반영했습니다: "${escapeHtml(text)}"`;
+  } else if (chatScope === 'write') {
     if (text.includes('원문')) parsePatientInfoFromText();
     setStep(1);
     reply = '① 쓰기 단계 기준으로 A4 환자정보와 초안을 정리했습니다. 확인 후 [첨삭 실행 →]을 눌러주세요.';
@@ -3119,7 +3422,7 @@ function sendChat() {
     reply = '초안 작성 및 ② 맞춤법·임상 표현 첨삭 단계까지 완료했습니다. 오른쪽 카드를 보며 반영하거나 직접 수정하세요.';
   } else {
     setStep(3);
-    reply = '① 쓰기 → ② 첨삭 → ③ 인과성·문헌 리뷰까지 한 번에 완료했습니다. 오른쪽 패널의 WHO-UMC·한국형·나란조 결과를 확인해 주세요.';
+    reply = '① 쓰기 → ② 첨삭 → ③ 인과성·문헌 리뷰까지 한 번에 완료했습니다. 오른쪽 패널의 인과성·문헌 결과를 확인해 주세요.';
   }
 
   msgBox.innerHTML += `<div class="msg ai"><div class="msg-bubble">${reply}</div><div class="msg-meta">AI 도우미 (LLM Wiki 참조)</div></div>`;
@@ -3147,7 +3450,7 @@ function pickModel(name, btn) {
   });
   btn.classList.add('active');
   btn.querySelector('span:last-child').textContent = '✓';
-  document.getElementById('btnModelLabel').textContent = '⚙ ' + name.split(' ')[0] + ' ▾';
+  document.getElementById('btnModelLabel').textContent = name.split(' ')[0] + ' ▾';
   togglePop('popModel');
   toast(`모델을 "${name}"(으)로 전환했습니다.`);
 }
