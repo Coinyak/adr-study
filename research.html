@@ -1116,22 +1116,22 @@
     <!-- SECTION 5: INTERACTIVE SIMULATOR -->
     <section class="doc-sec" id="sec-sim">
       <div class="sec-num">Section 05 · Interactive Research Lab</div>
-      <h2>★ 정책 세팅 시뮬레이터 (2강 4개 사례 실시간 민감도 실험)</h2>
-      <p>아래 프리셋을 누르거나 개별 세팅값을 바꿔 보세요. <strong>동일한 2강 4개 증례의 한국형 알고리즘 점수, WHO-UMC 등급, 심각도 판정이 어떻게 달라지는지</strong> 실시간으로 확인하고, 하단의 봇 정책 JSON을 바로 복사할 수 있습니다.</p>
+      <h2>★ 정책 세팅 시뮬레이터 (예시 4개 증례 실시간 민감도 실험)</h2>
+      <p>아래 프리셋을 누르거나 개별 세팅값을 바꿔 보세요. <em>(참고: 4개 증례는 강의 자료가 아니라 민감도 테스트용 샘플 증례이며, 실제 평가 기준은 사용자가 선택·등록하는 임상 실무/규제/원내 SOP 기준을 따릅니다.)</em> 동일한 증례에서 <strong>한국형 알고리즘 점수, WHO-UMC 등급, 심각도 판정이 어떻게 달라지는지</strong> 실시간으로 비교하고 정책 JSON을 복사할 수 있습니다.</p>
 
       <div class="sim-panel">
         <div class="sim-head">
           <div>
             <h3>ADR Policy Sensitivity Simulator</h3>
-            <p>세팅값 변화에 따른 4개 케이스(Daratumumab · Pyrazinamide · Fosaprepitant · Pethidine) 판정 비교</p>
+            <p>세팅값 변화에 따른 4개 테스트 케이스(Daratumumab · Pyrazinamide · Fosaprepitant · Pethidine) 판정 비교</p>
           </div>
         </div>
 
         <div class="preset-bar" role="group" aria-label="정책 프리셋">
-          <button type="button" class="preset-btn active" data-preset="lecture">① 2강 강의 원안 재현</button>
-          <button type="button" class="preset-btn" data-preset="clinical">② 임상 실무형 (권장 균형)</button>
-          <button type="button" class="preset-btn" data-preset="strict">③ 엄격한 규제 · 피해구제형</button>
-          <button type="button" class="preset-btn" data-preset="delabel">④ 초보수적 (과잉 라벨링 방지)</button>
+          <button type="button" class="preset-btn active" data-preset="clinical">① 임상 실무형 (WHO-UMC 권장 균형)</button>
+          <button type="button" class="preset-btn" data-preset="strict">② 엄격 규제 · 피해구제형 (허가사항 보수)</button>
+          <button type="button" class="preset-btn" data-preset="delabel">③ 과잉 라벨링 방지형 (디라벨링 보수)</button>
+          <button type="button" class="preset-btn" data-preset="screening">④ 관대한 선별 보고형 (신호 탐지 우선)</button>
         </div>
 
         <div class="sim-controls">
@@ -1156,8 +1156,8 @@
           <div class="ctrl-item">
             <label for="p_dechallenge">3. Dechallenge 인정 기준 (<code>dechallenge_policy</code>)</label>
             <select id="p_dechallenge">
-              <option value="lenient_lecture">관대함 (단회 주사·완료 투여 후 호전도 +3점 — 2강 방식)</option>
-              <option value="moderate_clinical">임상 중립 (실제 중단·처치 회복 인정, 단회/완료 투여는 0점)</option>
+              <option value="lenient_lecture">관대함 (단회 주사·완료 투여 후 호전도 +3점 — 신호 탐지 우선)</option>
+              <option value="moderate_clinical" selected>임상 중립 (실제 중단·처치 회복 인정, 단회/완료 투여는 0점)</option>
               <option value="strict_pure">엄격함 (순수 중단 자연 호전만 +3점, 악화 시 -2점)</option>
             </select>
             <div class="ctrl-desc">사례 1(미중단)·사례 3(처치병행)·사례 4(단회 IV+악화) 분기</div>
@@ -1167,7 +1167,7 @@
             <label for="p_underlying">4. 비약물·기저질환 가중치 (<code>underlying_weight</code>)</label>
             <select id="p_underlying">
               <option value="conservative_keep">보수적 유지 (시간 근접성 있으면 Possible 허용)</option>
-              <option value="strict_alternative">대체원인 우선 (강력한 출혈·감염 시 Unlikely 하향)</option>
+              <option value="strict_alternative" selected>대체원인 우선 (강력한 출혈·감염 시 Unlikely 하향)</option>
             </select>
             <div class="ctrl-desc">사례 4(Hb 11.5→6.3 산후 출혈 + BP 69/42) WHO-UMC 판정 분기</div>
           </div>
@@ -1175,8 +1175,8 @@
           <div class="ctrl-item">
             <label for="p_irr">5. 1차 주입 IRR 재투여 음성 (<code>first_dose_rechallenge</code>)</label>
             <select id="p_irr">
-              <option value="penalize_minus2">기계적 감점 (-2점 적용 — 2강 방식)</option>
-              <option value="exempt_zero">약리 예외 인정 (0점 처리)</option>
+              <option value="penalize_minus2">기계적 감점 (-2점 일괄 적용)</option>
+              <option value="exempt_zero" selected>약리 예외 인정 (0점 처리)</option>
             </select>
             <div class="ctrl-desc">Daratumumab 등 첫 주입 특이 IRR의 재투여 음성 감점 여부</div>
           </div>
@@ -1184,8 +1184,8 @@
           <div class="ctrl-item">
             <label for="p_override">6. 알고리즘 vs WHO-UMC 충돌 &amp; 과거력 중복</label>
             <select id="p_override">
-              <option value="who_override_allow_dedup">WHO-UMC 보정 + 과거력 중복 허용 (2강 방식)</option>
-              <option value="who_override_no_dedup">WHO-UMC 보정 + 과거력 중복 금지 (권장)</option>
+              <option value="who_override_allow_dedup">WHO-UMC 보정 + 과거력 중복 허용</option>
+              <option value="who_override_no_dedup" selected>WHO-UMC 보정 + 과거력 중복 금지 (권장)</option>
               <option value="raw_score_no_dedup">알고리즘 원점수 그대로 (보정 없음) + 중복 금지</option>
             </select>
             <div class="ctrl-desc">사례 2(12점 미재투여)와 사례 3(과거력+재투약 중복)에 영향</div>
@@ -1194,8 +1194,8 @@
           <div class="ctrl-item" style="grid-column: 1 / -1;">
             <label for="p_serious">7. 심각도(Serious) &amp; CTCAE 연계 기준 (<code>seriousness_policy</code>)</label>
             <select id="p_serious">
-              <option value="narrow_statutory">좁은 해석 (즉각 회복 시 Non-serious — 2강 방식)</option>
-              <option value="ctcae_g3_serious">엄격 연계 (CTCAE Grade ≥3·재발성 저혈압 BP 80/35 시 Serious 권고)</option>
+              <option value="narrow_statutory">좁은 해석 (즉각 회복 시 Non-serious)</option>
+              <option value="ctcae_g3_serious" selected>엄격 연계 (CTCAE Grade ≥3·재발성 저혈압 BP 80/35 시 Serious 권고)</option>
             </select>
           </div>
         </div>
@@ -1457,38 +1457,46 @@
 
       <div class="wireframe" id="wireframePreview" data-theme="warm" aria-label="3단 워크스페이스 시각적 와이어프레임">
         <div class="wf-topbar">
-          <span class="wf-chip">LLM: GPT-4o / 로컬 Ollama ▾</span>
-          <span class="wf-chip">정책: 임상 실무형 ▾</span>
-          <span class="wf-chip">말투: 음슴체 핵심 ▾</span>
-          <span class="wf-chip">MedDRA v27 ✓</span>
+          <span class="wf-chip">홈 · 평가 · KAERS 8탭 · 참고자료</span>
+          <span class="wf-chip">정책: 임상 실무형 / 원내 커스텀 ▾</span>
+          <span class="wf-chip">MedDRA v27.1 ✓</span>
           <span class="wf-chip cta">★ 분석 및 평가</span>
         </div>
         <div class="wf-body">
           <div class="wf-pane">
-            <div class="wf-pane-head">Left · AI 챗봇 (대화 · 세팅)</div>
-            <div class="wf-bubble user">검토의견을 우리 팀 스타일로 2줄 음슴체로 줄여줘.</div>
-            <div class="wf-bubble">반영했습니다. Bortezomib 배제 근거를 한 문장으로 압축했고, 앞으로 이 말투를 기본값으로 저장할까요? <span class="wf-mini-btn">저장</span></div>
-            <div class="wf-bubble user">평소 쓰던 보고서 예시 2개 붙여넣을게. 이 스타일 기억해줘.</div>
+            <div class="wf-pane-head">Left · AI 도우미 (이음 + Codex형)</div>
+            <div class="wf-bubble user">EMR과 첨부한 랩 캡처 기준으로 A4에 초안 작성해 줘.</div>
+            <div class="wf-bubble">가운데 A4에 초안을 작성했고, 앞으로도 <strong>~판단합니다</strong> 어미를 유지할까요? <span class="wf-mini-btn">영구 저장</span></div>
+            <div class="wf-card" style="margin-top:8px;padding:7px 8px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;">
+              <div style="font-size:10.5px;color:#64748b;margin-bottom:5px;">📎 SOP.pdf · 🖼️ Lab캡처.png (OCR 0MB)</div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;font-size:10.2px;font-weight:650;">
+                <span class="wf-chip">자동·GPT-4o ▾</span>
+                <span class="wf-chip">📎</span>
+                <span class="wf-chip">🖼️</span>
+                <span class="wf-chip">• 변경추적 ON</span>
+              </div>
+            </div>
+            <div style="font-size:10.5px;color:#475569;margin-top:5px;">📁 ADR_2026_사례 (<code>.adr-note/</code>) ▾</div>
           </div>
           <div class="wf-pane desk">
             <div class="wf-a4">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;border-bottom:1px solid #e6edf5;padding-bottom:4px;">
-                <h5 style="margin:0;border:0;padding:0;">ADR 평가 보고서 (A4 자유 작성)</h5>
-                <span style="font-size:10.5px;color:#4f46e5;font-weight:700;">자동스크롤 ON ●</span>
+                <h5 style="margin:0;border:0;padding:0;">ADR 평가 보고서 (직접 작성 + AI 작성)</h5>
+                <span style="font-size:10.5px;color:#4f46e5;font-weight:700;">+ 새 빈 A4 · 자동스크롤</span>
               </div>
               <p style="line-height:2.1;"><strong>[상세내용]</strong> 5/21 16:20 Daratumumab IV 시작. 18:25 T 37.9℃ 오한 → Tramadol IV. <span class="sp-ruby sp-amber"><span class="rt">CTCAE G3 재발 근거</span><span class="rb">21:15 BP 92/47 → 00:15 80/35</span></span>, 코막힘 → NS 1L·Hydrocortisone 100mg·O2 후 회복. <span class="sp-ruby sp-blue"><span class="rt">사전 등록 가능</span><span class="rb">추적보고</span></span> 예정.</p>
               <p style="line-height:2.1;"><strong>[검토의견]</strong> 첫 주입 증속 중 코막힘 동반 <span class="sp-ruby sp-green"><span class="rt">MedDRA 10051792</span><span class="rb">급성 IRR</span></span>로 <span class="sp-ruby sp-red"><span class="rt">판단됨</span><span class="rb">판단되는 것으로 사료됩니다.</span></span> 병용약 가능성 낮아 Probable로 평가함.</p>
             </div>
           </div>
           <div class="wf-pane">
-            <div class="wf-pane-head">Right · 분석 및 교정 <span style="color:#dc2626;">4건</span></div>
+            <div class="wf-pane-head">Right · 분석 및 평가 결과 <span style="color:#dc2626;">전체 표시</span></div>
             <div class="wf-card">
               <div><span class="sp-dot dot-amber"></span><strong>인과성 · 민감도</strong> · Probable (9점) / CTCAE G3</div>
-              <div class="wf-help">Dechallenge 엄격 기준 적용 시 <strong>Possible</strong> 변동 가능</div>
+              <div class="wf-help">📚 참조: 원내_IRR_SOP(원내 기준) · 개인정리(참고)</div>
             </div>
             <div class="wf-card">
               <div><span class="sp-dot dot-red"></span><strong>입력:</strong> 판단되는 것으로 사료됩니다</div>
-              <div class="wf-cand">대치어: 판단됨 · 확인됨 <span class="wf-mini-btn">적용</span></div>
+              <div class="wf-cand">대치어: 판단됨 · 판단합니다 <span class="wf-mini-btn">적용</span></div>
               <div class="wf-help">im-not-ai 번역투 교정 · 직접 수정 가능</div>
             </div>
             <div class="wf-card">
@@ -1591,6 +1599,21 @@
               <td>인과성 판정+민감도 · 병용약 근거표 · MedDRA <code>한글(코드)</code> 추천 · 누락 체크</td>
               <td><strong>2nd Opinion 교차검증</strong>(작성자 판정 vs 정책 판정 차이 사유) · 수치/누락 병용약 지적 · 맞춤법/<code>im-not-ai</code> 교정 · MedDRA 검수</td>
             </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>양방향 A4 작성 · 멀티모달 첨부 · 사용자 맞춤형 참고자료 라이브러리</h3>
+      <p>이음오피스(Apache 2.0)와 Codex·Antigravity의 작업 흐름을 반영해, 중앙 A4에서 <strong>사용자가 빈 용지에 직접 타이핑·수정</strong>하거나 <strong>좌측 챗봇에 EMR·파일·이미지를 넣어 A4를 직접 작성·수정</strong>하게 둘 다 지원합니다. 또한 공부용 자료와 실무 기준을 혼동하지 않도록 <strong>사용자가 원하는 참고자료를 직접 올리고 역할을 3단계로 지정</strong>합니다.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>구성 요소</th><th>동작 방식</th><th>실무 설계 포인트</th></tr></thead>
+          <tbody>
+            <tr><td><strong>양방향 A4 작성 &amp; 변경추적</strong></td><td>상단 <code>[+ 새 빈 A4]</code> 직접 작성·수정 ↔ 좌측 AI 챗봇이 A4 본문에 바로 초안 작성·부분 수정</td><td><code>• 변경 내용 추적</code> ON 시 AI 수정·근거를 4색 루비로 표시하고, OFF/편집 모드에서는 한글 IME 안전 자유 입력.</td></tr>
+            <tr><td><strong><code>📎</code> 파일 첨부</strong></td><td><code>PDF · DOCX · HWPX · TXT · CSV · MD</code> 다중 첨부 및 <code>@참조</code></td><td>Python 없이 <strong>순수 Rust 경량 파서(&lt;1MB)</strong>로 원내 SOP·검사결과 텍스트를 즉시 추출.</td></tr>
+            <tr><td><strong><code>🖼️</code> 이미지 업로드</strong></td><td>EMR·랩 캡처·피부발진 사진 파일 선택, 드래그, <code>Ctrl+V</code> 붙여넣기</td><td>무거운 로컬 OCR(0MB) 없이 연결된 <strong>멀티모달 Vision LLM</strong>으로 직접 판독(수치·날짜는 Guardrail 03 대조).</td></tr>
+            <tr><td><strong><code>📁</code> 프로젝트 폴더 (<code>.adr-note/</code>)</strong></td><td>로컬 폴더 연결 시 과거 보고서·SOP·MedDRA <code>.zip</code> 자동 인덱싱</td><td>이음오피스(<code>.ieumoffice</code>)처럼 폴더 안 <code>.adr-note/</code>에 정책·문체·대화 기억을 저장해 앱·MCP 공용 사용.</td></tr>
+            <tr><td><strong>사용자 맞춤형 참고자료 세팅</strong></td><td>파일·URL·메모를 등록하고 역할을 <strong>① 원내 기준(SOP) ② 임상 가이드라인 ③ 보조 참고자료(공부 노트 등 · 기준 아님)</strong> 중 선택</td><td>로컬 SQLite FTS5에 인덱싱. 강의 자료 등 개인 공부 노트는 판정 기준이 아닌 체크포인트 참고로만 제한 가능.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1717,26 +1740,31 @@
         <li><strong>OS 네이티브 자격증명 보안</strong>: 입력한 API 키는 Windows <strong>DPAPI(Credential Manager)</strong> · macOS <strong>Keychain</strong>에 자동 암호화 저장.</li>
       </ul>
 
-      <h3>2) IeumOffice형 멀티 LLM 연결 (3-어댑터 &amp; 2-Pass 파이프라인)</h3>
-      <p>상단 드롭다운에서 누구나 본인 API나 사내/로컬 LLM을 바로 선택하고 <code>[연결 테스트]</code>로 확인합니다. 프로바이더별 스펙 차이를 흡수하는 <strong>3-어댑터(OpenAI-Compat / Anthropic / Gemini·Azure)</strong>와 빠른 응답을 위한 <strong>2-Pass 파이프라인</strong>으로 구성합니다.</p>
+      <h3>2) 이음오피스형 구독 연동 + 멀티 LLM 연결 (좌측 컴포저 통합 &amp; 2-Pass)</h3>
+      <p>이음오피스(<code>pblsketch/ieumoffice</code>, Apache 2.0)처럼 별도 종량제 API 키 없이도 <strong>사용자가 이미 구독 중인 AI 계정(Claude · ChatGPT/Codex · Google Antigravity)</strong>을 연동하거나 <strong>무료(Gemini · OpenRouter)</strong>, <strong>상용 API</strong>, <strong>병원 사내 API</strong>, <strong>로컬 Ollama</strong>를 좌측 컴포저 모델 선택기에서 바로 전환합니다. 프로바이더 차이는 <strong>3-어댑터(OpenAI-Compat / Anthropic / Gemini·OAuth)</strong>가 흡수하며, 업로드된 이미지는 로컬 OCR 없이 Vision 지원 LLM으로 직접 전달됩니다.</p>
 
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>연결 모드</th><th>지원 프로바이더 / 엔드포인트</th><th>특징</th></tr></thead>
           <tbody>
             <tr>
-              <td><strong>1. 상용 API 직접 연결</strong></td>
-              <td><strong>OpenAI (GPT)</strong> · <strong>Google Gemini</strong> · <strong>Anthropic Claude</strong></td>
-              <td>개인별 API 키 입력 후 즉시 사용 (프로바이더별 네이티브 Structured Output 어댑터 분리).</td>
+              <td><strong>1. 기존 구독 연동 · 무료</strong></td>
+              <td><strong>Claude · ChatGPT/Codex · Antigravity</strong> 구독 연동 · <strong>Gemini / OpenRouter(무료)</strong></td>
+              <td>이음오피스식 공식 세션 연동으로 추가 API 과금 없이 개인 구독·무료 할당량 바로 활용.</td>
             </tr>
             <tr>
-              <td><strong>2. 엔터프라이즈 API</strong></td>
+              <td><strong>2. 상용 API 직접 연결</strong></td>
+              <td><strong>OpenAI (GPT)</strong> · <strong>Google Gemini</strong> · <strong>Anthropic Claude</strong></td>
+              <td>개인별 API 키 입력(DPAPI·Keychain 저장) 후 네이티브 Structured Output + Vision 직접 호출.</td>
+            </tr>
+            <tr>
+              <td><strong>3. 엔터프라이즈 API</strong></td>
               <td><strong>Azure OpenAI</strong> · 병원 사내 AI 게이트웨이 (<code>Custom Base URL</code> + Header/Key)</td>
               <td>사내 계약 보안 환경 그대로 연결 + 사내 프록시·루트 인증서(<code>.pem</code>) 설정 지원.</td>
             </tr>
             <tr>
-              <td><strong>3. 오프라인 로컬 LLM</strong></td>
-              <td><strong>Ollama</strong> (<code>localhost:11434/v1</code>) · <strong>LM Studio</strong> (<code>localhost:1234/v1</code>)</td>
+              <td><strong>4. 오프라인 로컬 LLM</strong></td>
+              <td><strong>Ollama</strong> (<code>localhost:11434/v1</code>, Qwen2.5-VL 등) · <strong>LM Studio</strong> (<code>localhost:1234/v1</code>)</td>
               <td><strong>외부 전송 0% · 비용 0원</strong>. 2-Pass 구조(추출 → 로컬 엔진 &lt;50ms → 서술)로 로컬 모델 지연 최소화.</td>
             </tr>
           </tbody>
@@ -1756,34 +1784,35 @@
       <h2>MCP 서버 · 플러그인(스킬) 통합 아키텍처 &amp; 단계별 로드맵</h2>
       <p>결정론적 코어 ADR 엔진(<strong><code>adr-core</code></strong>)을 Windows 앱 안에 가두지 않고 <strong>표준 MCP 서버(<code>adr-mcp</code>)</strong>로 분리 설계합니다. 코드 1벌로 <strong>Windows 전용 3단 앱</strong>과 <strong>기존 AI 앱(Claude Desktop · IeumOffice · Antigravity · Cursor)</strong> 양쪽을 동시에 지원합니다.</p>
 
-      <h3>1) 공용 MCP 서버(<code>adr-mcp</code>) 노출 툴 7종 (100% 결정론적 · 환각 0%)</h3>
+      <h3>1) 공용 MCP 서버(<code>adr-mcp</code>) 노출 툴 8종 (100% 결정론적 · 환각 0%)</h3>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>MCP Tool 이름</th><th>기능 (로컬 코드 · 공식 DB 기반)</th><th>주요 효과</th></tr></thead>
           <tbody>
             <tr><td><code>lookup_drug_label</code></td><td>식약처 로컬 DB/API(이상반응 슬라이싱) + DUR + OpenFDA INN 브리지 조회</td><td>병용약 5~10개 근거표 수 초 내 생성</td></tr>
             <tr><td><code>search_meddra_llt</code></td><td>업로드된 한/영 <code>llt.asc</code>(<code>$</code> 파싱, Current만) SQLite FTS5 Top-20 후보 반환</td><td>8자리 가짜 코드 환각 0%, 검사명 순수 필터</td></tr>
+            <tr><td><code>search_user_references</code></td><td>사용자가 등록한 원내 SOP · 임상 가이드라인 · 보조 참고자료 FTS5 검색 + 역할별 우선순위 반환</td><td>내 기준(SOP)·참고자료만 근거로 정확히 인용</td></tr>
             <tr><td><code>score_causality</code></td><td><code>Drug M × Event N</code> 매트릭스 · 한국형 v2.0 · WHO-UMC · DDI(<code>G.k.1=3</code>) · 민감도 계산</td><td>산수 오류 0%, 정책 프리셋별 변동 즉시 비교</td></tr>
             <tr><td><code>grade_ctcae_and_sae</code></td><td>CTCAE v5.0 배수 자동 산출 + 법정 SAE 5항목 + EMA IME 알림</td><td>AST/ALT·Cr·ANC 배수 착오 차단</td></tr>
-            <tr><td><code>check_clinical_traps</code></td><td>가성 Cr · 노시보 · 조영제 7성분 · 한국인 PGx 6종 · R1 곁사슬 · 지연성/전구증상 체크</td><td>1~16강 임상 함정 자동 경고</td></tr>
+            <tr><td><code>check_clinical_traps</code></td><td>가성 Cr · 노시보 · 조영제 7성분 · 한국인 PGx 6종 · R1 곁사슬 · 지연성/전구증상 체크</td><td>임상 함정 6종 자동 경고 및 체크포인트 표시</td></tr>
             <tr><td><code>lint_korean_adr_text</code></td><td><code>GeulLint</code> + <code>im-not-ai</code> 번역투 + 원문 숫자/날짜 불변성 검증 + 원내 사전</td><td>0ms 오프라인 교정 &amp; 수치 변질 차단</td></tr>
             <tr><td><code>format_kaers_8tabs</code></td><td>KAERS-NeDrug 8개 탭 복사용 포맷(<code>0.33일</code> 환산·순수 검사명·<code>C.1.8.1</code> 검증)</td><td>의약품안전나라 입력 시간 대폭 단축</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>2) 플러그인 · 스킬 패키지 &amp; 쉬운 설치 설계</h3>
+      <h3>2) 하이브리드 2-트랙 전략 (이음오피스/Antigravity 즉시 연동 + 초경량 전용 앱)</h3>
       <ul>
-        <li><strong>플러그인 구성 (<code>adr-pharmacist-plugin</code>)</strong>: 단일 실행 바이너리 <code>adr-mcp</code> + <strong>병원약사 ADR 평가 스킬(<code>SKILL.md</code></strong>: 2-Pass 절차·반대가설 강제·과거력 4분류·3층 개인 문체 규칙) + 기본 정책 프리셋 묶음.</li>
-        <li><strong>터미널 없는 원클릭 설치</strong>: Windows 앱 설정 화면에 <strong><code>[Claude Desktop / IeumOffice / Cursor에 MCP 자동 등록]</code></strong> 버튼을 두어, 사용자가 JSON 설정 파일이나 명령줄을 직접 건드리지 않고 클릭 1번으로 플러그인까지 연결(Python/Node 별도 설치 불필요).</li>
+        <li><strong>트랙 ① MCP + 스킬 + <code>.adr-note/</code> 규격 우선 배포 (이음오피스 · Antigravity · Codex)</strong>: 바이너리를 역설계할 필요 없이 Apache 2.0 공개 구조인 <strong>이음오피스(<code>pblsketch/ieumoffice</code>)</strong>·Antigravity·Claude Desktop·Codex에 <code>adr-mcp</code>(8개 결정론적 툴) + <code>SKILL.md</code>를 1클릭 등록해 실제 HWP/Word/EMR로 평가 정확도를 먼저 검증합니다.</li>
+        <li><strong>트랙 ② 초경량 Tauri v2 전용 앱(Windows · macOS)</strong>: 무거운 Electron 오피스 덩어리를 빼고, 이음오피스의 장점(좌측 컴포저·구독연동·<code>.adr-note</code> 폴더·변경추적) + ADR 전용 <strong>우측 전체 분석 패널·4색 루비·KAERS 8탭</strong>을 합친 10~20MB 전용 앱이 동일한 <code>adr-core</code>·<code>.adr-note/</code> 폴더를 공유합니다.</li>
       </ul>
 
       <h3>3) 현실적 단계별 구현 로드맵 (Phase 1 → 3)</h3>
       <div class="tri-grid">
         <div class="tri-card">
-          <span class="tri-tag">Phase 1 · Core MVP</span>
-          <h4>핵심 엔진 + 3단 앱 + MCP 코어</h4>
-          <p><code>M×N</code> 정책 엔진(2강 4사례 단위테스트) · <code>adr-mcp</code> 7개 툴 · Windows 3단 앱(편집/리뷰 분리, <code>Warm Paper</code>) · 멀티 LLM 3-어댑터(2-Pass) · MedDRA(<code>$</code>) · <code>GeulLint</code>/<code>im-not-ai</code> · KAERS 8탭 도우미.</p>
+          <span class="tri-tag">Phase 1 · Core &amp; MCP First</span>
+          <h4>결정론적 코어 + <code>adr-mcp</code> + 3단 앱 MVP</h4>
+          <p><code>adr-mcp</code> 8개 툴(<code>search_user_references</code> 포함) + 이음오피스·Antigravity 플러그인 1클릭 등록으로 실전 평가 검증 → 동일 코어 위 Tauri v2(Win/Mac) 3단 앱 · 좌측 컴포저(파일/이미지/<code>.adr-note</code>) · A4 직접 작성+루비.</p>
         </div>
         <div class="tri-card">
           <span class="tri-tag">Phase 2 · 실무 완성</span>
@@ -1816,15 +1845,6 @@
   };
 
   const PRESETS = {
-    lecture: {
-      concomitant: 'clinical_plausibility',
-      grouping: 'syndrome_cluster',
-      dechallenge: 'lenient_lecture',
-      underlying: 'conservative_keep',
-      irr: 'penalize_minus2',
-      override: 'who_override_allow_dedup',
-      serious: 'narrow_statutory'
-    },
     clinical: {
       concomitant: 'clinical_plausibility',
       grouping: 'syndrome_cluster',
@@ -1851,6 +1871,15 @@
       irr: 'penalize_minus2',
       override: 'who_override_no_dedup',
       serious: 'narrow_statutory'
+    },
+    screening: {
+      concomitant: 'clinical_plausibility',
+      grouping: 'syndrome_cluster',
+      dechallenge: 'lenient_lecture',
+      underlying: 'conservative_keep',
+      irr: 'penalize_minus2',
+      override: 'who_override_allow_dedup',
+      serious: 'ctcae_g3_serious'
     }
   };
 
@@ -1929,10 +1958,10 @@
       : `시간적 근접성 유지 및 Dechallenge(${c4_de >= 0 ? '+' + c4_de : c4_de}) 반영 → Possible.`;
 
     return [
-      { id: 1, name: '사례 1 · Daratumumab (IRR)', baseWho: 'Probable', baseSev: 'Non-serious', score: c1_score, alg: c1_alg, who: c1_who, sev: c1_sev, note: c1_note },
+      { id: 1, name: '사례 1 · Daratumumab (IRR)', baseWho: 'Probable', baseSev: 'Serious', score: c1_score, alg: c1_alg, who: c1_who, sev: c1_sev, note: c1_note },
       { id: 2, name: '사례 2 · Pyrazinamide (간독성)', baseWho: 'Probable', baseSev: 'Serious', score: c2_score, alg: c2_alg, who: c2_who, sev: c2_sev, note: c2_note },
       { id: 3, name: '사례 3 · Fosaprepitant (두드러기)', baseWho: 'Certain', baseSev: 'Non-serious', score: c3_score, alg: c3_alg, who: c3_who, sev: c3_sev, note: c3_note },
-      { id: 4, name: '사례 4 · Pethidine (어지러움)', baseWho: 'Possible', baseSev: 'Non-serious', score: c4_score, alg: c4_alg, who: c4_who, sev: c4_sev, note: c4_note },
+      { id: 4, name: '사례 4 · Pethidine (어지러움)', baseWho: 'Unlikely', baseSev: 'Non-serious', score: c4_score, alg: c4_alg, who: c4_who, sev: c4_sev, note: c4_note },
     ];
   }
 
@@ -1957,8 +1986,8 @@
       const sevChanged = r.sev !== r.baseSev;
       const shifted = whoChanged || sevChanged;
       const badgeText = shifted
-        ? (whoChanged ? `원안 ${r.baseWho} → ${r.who}` : `심각도 ${r.baseSev} → ${r.sev}`)
-        : '2강 원안과 동일';
+        ? (whoChanged ? `실무형(${r.baseWho}) → ${r.who}` : `심각도 ${r.baseSev} → ${r.sev}`)
+        : '임상 실무형 기준';
       return `
         <div class="sim-case ${shifted ? 'shifted' : ''}">
           <div class="sim-case-top">

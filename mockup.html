@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADR Note — 예상 모식도 (인터랙티브 UI 프로토타입)</title>
+<title>ADR Note — 이음(Ieum) + Codex형 AI 워크스페이스 모식도</title>
 <style>
   :root {
-    --desk: #efede8;
-    --panel: #fbfaf7;
+    --desk: #f0f1f4;
+    --panel: #ffffff;
     --surface: #ffffff;
-    --surface-sub: #f4f2ec;
-    --border: #e4dfd6;
-    --border-strong: #d3ccc0;
-    --ink: #1c1917;
-    --ink-soft: #57534e;
-    --ink-muted: #78716c;
-    --accent: #1e3a5f;
-    --accent-hover: #152b47;
-    --accent-soft: #edf2f7;
+    --surface-sub: #f6f7f9;
+    --surface-hover: #eef0f4;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --ink: #18181b;
+    --ink-soft: #52525b;
+    --ink-muted: #71717a;
+    --accent: #1d3f73;
+    --accent-hover: #142c52;
+    --accent-soft: #edf2f9;
     --red: #c84b4b;
     --red-bg: #fdf2f2;
     --amber: #b7791f;
@@ -27,28 +28,32 @@
     --blue: #2e66b2;
     --blue-bg: #eff5fc;
     --radius: 12px;
-    --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 12px rgba(28, 25, 23, 0.03);
-    --shadow-a4: 0 2px 6px rgba(28, 25, 23, 0.06), 0 14px 36px rgba(28, 25, 23, 0.06);
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 3px 10px rgba(24, 24, 27, 0.03);
+    --shadow-composer: 0 4px 16px rgba(24, 24, 27, 0.06), 0 1px 3px rgba(24, 24, 27, 0.04);
+    --shadow-a4: 0 2px 6px rgba(24, 24, 27, 0.06), 0 14px 36px rgba(24, 24, 27, 0.07);
+    --shadow-pop: 0 12px 32px rgba(24, 24, 27, 0.12), 0 2px 6px rgba(24, 24, 27, 0.06);
   }
-  body[data-theme="cool"] {
-    --desk: #eaeff5;
-    --panel: #fafbfd;
+  body[data-theme="warm"] {
+    --desk: #efede8;
+    --panel: #fbfaf7;
     --surface: #ffffff;
-    --surface-sub: #f1f5f9;
-    --border: #dfe6ef;
-    --border-strong: #cbd5e1;
-    --ink: #0f172a;
-    --ink-soft: #475569;
-    --ink-muted: #64748b;
-    --accent: #1d3f73;
-    --accent-hover: #132c52;
-    --accent-soft: #ecf2fa;
+    --surface-sub: #f4f2ec;
+    --surface-hover: #ebe8df;
+    --border: #e4dfd6;
+    --border-strong: #d3ccc0;
+    --ink: #1c1917;
+    --ink-soft: #57534e;
+    --ink-muted: #78716c;
+    --accent: #1e3a5f;
+    --accent-hover: #152b47;
+    --accent-soft: #edf2f7;
   }
   body[data-theme="sage"] {
     --desk: #e8f0eb;
     --panel: #fafcfa;
     --surface: #ffffff;
     --surface-sub: #eef4f0;
+    --surface-hover: #e3ece6;
     --border: #d7e4dc;
     --border-strong: #c0d4c8;
     --ink: #182520;
@@ -64,7 +69,7 @@
   body {
     font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13.5px;
-    line-height: 1.6;
+    line-height: 1.58;
     color: var(--ink);
     background: var(--desk);
     display: flex;
@@ -74,69 +79,184 @@
   }
   .mono { font-family: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
   .num { font-variant-numeric: tabular-nums; }
+  svg.ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+  svg.ico-lg { width: 18px; height: 18px; }
 
-  /* Subtle Prototype Ribbon */
-  .proto-banner {
-    background: #1c2430;
-    color: #cbd5e1;
-    font-size: 11.8px;
-    padding: 5px 16px;
+  /* Two-Tier IeumOffice Top Chrome */
+  .top-util {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 5px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex: 0 0 auto;
+    font-size: 12px;
   }
-  .proto-banner a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
-  .proto-banner a:hover { text-decoration: underline; }
-  .proto-banner .left { display: flex; align-items: center; gap: 10px; }
-  .proto-pill {
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 1px 7px;
+  .util-left, .util-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 750;
+    color: var(--ink);
+    padding-right: 6px;
+  }
+  .brand-mark {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .icon-ghost {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    border-radius: 6px;
+    padding: 4px 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: inherit;
+    font-size: 11.8px;
+  }
+  .icon-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+
+  .autosave-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.6px;
+    color: var(--ink-soft);
+    padding: 2px 8px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.12);
-    color: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+  }
+  .autosave-switch {
+    width: 26px;
+    height: 15px;
+    border-radius: 999px;
+    background: var(--accent);
+    position: relative;
+    transition: background 0.15s;
+  }
+  .autosave-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s;
+  }
+  .autosave-pill.off .autosave-switch { background: var(--border-strong); }
+  .autosave-pill.off .autosave-switch::after { transform: translateX(-11px); }
+
+  .menu-tabs { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
+  .menu-tab {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 12.2px;
+    font-weight: 550;
+    color: var(--ink-soft);
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .menu-tab:hover { background: var(--surface-hover); color: var(--ink); }
+  .menu-tab.active { color: var(--ink); font-weight: 700; position: relative; }
+  .menu-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: -5px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
   }
 
-  /* Desktop App Topbar */
-  .app-bar {
+  .nav-link {
+    font-size: 11.6px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+  .nav-link:hover { background: var(--surface-hover); color: var(--ink); }
+  .theme-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 6px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .theme-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.18);
+    cursor: pointer;
+    padding: 0;
+  }
+  .theme-dot.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.2px var(--accent); }
+
+  /* Row 2: IeumOffice Ribbon Toolbar */
+  .ribbon {
     background: var(--panel);
     border-bottom: 1px solid var(--border);
-    padding: 8px 14px;
+    padding: 6px 14px;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
     flex: 0 0 auto;
   }
-  .brand {
+  .rib-group { display: flex; align-items: center; gap: 4px; }
+  .rib-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    border-radius: 9px;
+    padding: 5px 10px;
+    min-width: 60px;
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 750;
-    font-size: 14px;
-    color: var(--ink);
-    margin-right: 4px;
-  }
-  .brand-mark {
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    background: var(--accent);
-    color: #fff;
-    display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    gap: 3px;
+    font: inherit;
+    font-size: 11.2px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
   }
-  .sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+  .rib-btn:hover { background: var(--surface-sub); color: var(--ink); }
+  .rib-btn.active {
+    background: var(--surface-sub);
+    border-color: var(--border-strong);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .sep { width: 1px; height: 28px; background: var(--border); margin: 0 4px; }
 
   select.ctl, button.ctl {
     font: inherit;
-    font-size: 12.4px;
+    font-size: 12.2px;
     font-weight: 550;
     color: var(--ink);
     background: var(--surface);
@@ -147,7 +267,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
+    transition: background 0.14s, border-color 0.14s;
   }
   select.ctl:hover, button.ctl:hover { background: var(--surface-sub); border-color: var(--border-strong); }
   button.ctl.primary {
@@ -161,45 +281,28 @@
   button.ctl.soft { background: var(--surface-sub); }
   .bar-right { margin-left: auto; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-  .theme-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 7px;
-    background: var(--surface-sub);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-  }
-  .theme-dot {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(0,0,0,0.18);
-    cursor: pointer;
-    padding: 0;
-  }
-  .theme-dot.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent); }
-
   /* 3-Pane Workspace */
   .workspace {
     flex: 1 1 auto;
     min-height: 0;
     display: grid;
-    grid-template-columns: 288px minmax(0, 1fr) 376px;
+    grid-template-columns: 320px minmax(0, 1fr) 376px;
     transition: grid-template-columns 0.18s ease;
   }
-  .workspace.right-closed { grid-template-columns: 288px minmax(0, 1fr) 0px; }
+  .workspace.left-closed { grid-template-columns: 0px minmax(0, 1fr) 376px; }
+  .workspace.left-closed .pane-left { display: none; }
 
-  /* Left Pane: Assistant / Chat */
+  /* LEFT PANE: Authentic IeumOffice + Codex / Antigravity Assistant */
   .pane-left {
     background: var(--panel);
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     min-height: 0;
+    position: relative;
   }
   .pane-head {
-    padding: 11px 14px;
+    padding: 10px 13px;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -207,21 +310,89 @@
     gap: 8px;
     flex: 0 0 auto;
   }
-  .pane-title { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .pane-title-wrap { display: flex; align-items: center; gap: 7px; }
+  .pane-title { font-size: 13px; font-weight: 720; color: var(--ink); letter-spacing: -0.01em; }
   .pane-sub { font-size: 11px; color: var(--ink-muted); }
+  .head-actions { display: flex; align-items: center; gap: 3px; }
+  .ico-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .ico-btn:hover { background: var(--surface-hover); color: var(--ink); }
+
+  /* Left Body: Welcome vs Chat Feed */
+  .left-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .welcome-view {
+    flex: 1 1 auto;
+    padding: 28px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .welcome-view h2 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 750;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .welcome-view p {
+    margin: 0 0 18px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 264px;
+  }
+  .welcome-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    max-width: 260px;
+  }
+  .w-pill {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.13s, border-color 0.13s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .w-pill:hover { background: var(--surface-sub); border-color: var(--border-strong); }
 
   .chat-feed {
-    flex: 1 1 auto;
-    overflow-y: auto;
     padding: 12px;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 9px;
   }
+  .chat-feed.active { display: flex; }
   .msg {
     padding: 9px 11px;
-    border-radius: 11px;
-    font-size: 12.6px;
+    border-radius: 12px;
+    font-size: 12.4px;
     line-height: 1.54;
     border: 1px solid var(--border);
     background: var(--surface);
@@ -235,6 +406,18 @@
   }
   .msg.bot { align-self: flex-start; max-width: 96%; }
   .msg-role { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
+  .msg-att-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+  .msg-att {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.8px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
 
   .cfg-patch {
     margin-top: 7px;
@@ -261,45 +444,273 @@
   .mini-btn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
   .mini-btn.solid:hover { background: var(--accent-hover); }
 
-  .quick-prompts {
-    padding: 8px 12px 4px;
-    border-top: 1px solid var(--border);
-    display: flex;
+  /* Codex / Antigravity / IeumOffice Composer Dock */
+  .composer-dock {
+    padding: 8px 10px 9px;
+    background: var(--panel);
+    flex: 0 0 auto;
+    position: relative;
+  }
+  .composer-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow-composer);
+    padding: 9px 10px 8px;
+    transition: border-color 0.14s, box-shadow 0.14s;
+  }
+  .composer-card:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2.5px rgba(29, 63, 115, 0.10), var(--shadow-composer);
+  }
+  .composer-card.drag-over {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .att-strip {
+    display: none;
     flex-wrap: wrap;
     gap: 5px;
+    margin-bottom: 7px;
   }
-  .qp {
-    font: inherit;
-    font-size: 11.2px;
-    color: var(--ink-soft);
-    background: var(--surface);
+  .att-strip.has-items { display: flex; }
+  .att-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: var(--surface-sub);
     border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 3px 9px;
-    cursor: pointer;
-    text-align: left;
-  }
-  .qp:hover { background: var(--surface-sub); color: var(--ink); }
-
-  .chat-form {
-    padding: 8px 12px 12px;
-    display: flex;
-    gap: 6px;
-  }
-  .chat-form input {
-    flex: 1;
-    min-width: 0;
-    font: inherit;
-    font-size: 12.5px;
-    padding: 7px 10px;
-    border-radius: 9px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
+    font-size: 11.2px;
     color: var(--ink);
   }
-  .chat-form input:focus { outline: none; border-color: var(--accent); }
+  .att-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex: 0 0 auto;
+  }
+  .att-name { max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
+  .att-rm {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    padding: 0 2px;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .att-rm:hover { color: var(--red); }
 
-  /* Center Pane: A4 Desk Canvas */
+  .composer-input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    resize: none;
+    background: transparent;
+    font: inherit;
+    font-size: 12.8px;
+    line-height: 1.48;
+    color: var(--ink);
+    min-height: 44px;
+    max-height: 120px;
+    padding: 0;
+  }
+  .composer-input::placeholder { color: var(--ink-muted); }
+
+  .composer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid var(--surface-sub);
+  }
+  .comp-tools { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; min-width: 0; }
+  .model-pill {
+    border: 1px solid transparent;
+    background: var(--surface-sub);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 4px 7px;
+    font: inherit;
+    font-size: 11.3px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    max-width: 116px;
+  }
+  .model-pill span.lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .model-pill:hover { background: var(--surface-hover); border-color: var(--border); }
+
+  .comp-ico-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .comp-ico-btn:hover { background: var(--surface-sub); color: var(--ink); }
+
+  .track-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .track-pill .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); }
+  .track-pill.on { border-color: #b7dec6; background: var(--green-bg); color: var(--green); }
+  .track-pill.on .tdot { background: var(--green); }
+
+  .send-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 30px;
+    transition: background 0.14s, transform 0.1s;
+  }
+  .send-circle:hover { background: var(--accent-hover); }
+  .send-circle:active { transform: scale(0.95); }
+
+  /* Bottom Folder / Project Bar (mirrors IeumOffice "프로젝트 열기" + Codex Workspace) */
+  .folder-footer {
+    margin-top: 6px;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .folder-trigger {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 11.6px;
+    font-weight: 600;
+    padding: 4px 6px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .folder-trigger:hover { background: var(--surface-hover); color: var(--ink); }
+  .folder-trigger.connected { color: var(--ink); }
+  .folder-badge {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+  }
+
+  /* Upward Popovers anchored inside Composer Dock */
+  .pop-menu {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: calc(100% - 4px);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 13px;
+    box-shadow: var(--shadow-pop);
+    padding: 8px;
+    z-index: 60;
+    display: none;
+  }
+  .pop-menu.open { display: block; }
+  .pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.2px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    padding: 2px 6px 6px;
+    border-bottom: 1px solid var(--surface-sub);
+    margin-bottom: 5px;
+  }
+  .pop-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    padding: 6px 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .pop-item:hover { background: var(--surface-sub); }
+  .pop-item.active { background: var(--accent-soft); font-weight: 650; }
+  .pop-item .sub { font-size: 10.8px; color: var(--ink-muted); }
+  .pop-row-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px 2px;
+    margin-top: 4px;
+    border-top: 1px solid var(--surface-sub);
+    font-size: 11.4px;
+  }
+  .pop-note {
+    font-size: 10.8px;
+    color: var(--ink-muted);
+    padding: 5px 8px 2px;
+    line-height: 1.4;
+  }
+
+  .folder-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    font-size: 11.6px;
+  }
+  .folder-file-row:hover { background: var(--surface-sub); }
+  .folder-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; color: var(--ink); }
+
+  /* CENTER PANE: A4 Desk Canvas */
   .pane-center {
     background: var(--desk);
     display: flex;
@@ -327,7 +738,7 @@
   }
   .seg button {
     font: inherit;
-    font-size: 11.8px;
+    font-size: 11.6px;
     font-weight: 600;
     border: 0;
     background: transparent;
@@ -341,12 +752,12 @@
     color: var(--ink);
     box-shadow: 0 1px 2px rgba(0,0,0,0.08);
   }
-  .save-state { font-size: 11.5px; color: var(--ink-muted); }
+  .save-state { font-size: 11.4px; color: var(--ink-muted); }
 
   .a4-scroll {
     flex: 1 1 auto;
     overflow-y: auto;
-    padding: 6px 24px 36px;
+    padding: 6px 24px 34px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -357,7 +768,7 @@
     min-height: 760px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 5px;
     box-shadow: var(--shadow-a4);
     padding: 36px 44px 44px;
   }
@@ -371,10 +782,10 @@
     margin-bottom: 18px;
     border-bottom: 1.5px solid var(--ink);
   }
-  .a4-meta h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; color: var(--ink); }
+  .a4-meta h1 { margin: 0; font-size: 17.5px; letter-spacing: -0.02em; color: var(--ink); }
   .a4-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
-    font-size: 11.5px;
+    font-size: 11.4px;
     font-weight: 650;
     padding: 2px 8px;
     border-radius: 6px;
@@ -410,10 +821,16 @@
     border-radius: 8px;
     background: #fcfcfb;
     border: 1px dashed var(--border-strong);
+    min-height: 76px;
+  }
+  .a4-prose[data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: var(--ink-muted);
+    pointer-events: none;
   }
   .a4-prose p { margin: 0 0 8px; }
 
-  /* Nara-speller inspired soft inline ruby (Review mode, user-select: none on ruby!) */
+  /* Nara-speller inspired inline ruby (Review mode, user-select: none on .rt) */
   .ann {
     display: inline-flex;
     flex-direction: column;
@@ -434,11 +851,7 @@
     -webkit-user-select: none;
     opacity: 0.92;
   }
-  .ann .rb {
-    padding: 0 2px;
-    border-radius: 2px;
-    font-weight: 600;
-  }
+  .ann .rb { padding: 0 2px; border-radius: 2px; font-weight: 600; }
   .ann.c-red .rt { color: var(--red); }
   .ann.c-red .rb { color: var(--red); border-bottom: 1.8px solid var(--red); background: rgba(200,75,75,0.06); }
   .ann.c-amber .rt { color: var(--amber); }
@@ -447,12 +860,12 @@
   .ann.c-green .rb { color: var(--green); border-bottom: 1.8px solid var(--green); background: rgba(43,122,75,0.07); }
   .ann.c-blue .rt { color: var(--blue); }
   .ann.c-blue .rb { color: var(--blue); border-bottom: 1.8px solid var(--blue); background: rgba(46,102,178,0.07); }
-  .ann.active-focus .rb { box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.16); }
+  .ann.active-focus .rb { box-shadow: 0 0 0 3px rgba(29, 63, 115, 0.16); }
   .ann.resolved .rt { display: none; }
   .ann.resolved .rb { color: inherit; border-bottom: none; background: rgba(43,122,75,0.11); font-weight: 500; }
 
   .a4-footer {
-    padding: 9px 20px;
+    padding: 8px 20px;
     background: var(--panel);
     border-top: 1px solid var(--border);
     display: flex;
@@ -464,7 +877,7 @@
   }
   .a4-footer .group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-  /* Right Pane: Full Analysis & Soft Cards */
+  /* RIGHT PANE: Full Analysis & Evaluation Cards */
   .pane-right {
     background: var(--panel);
     border-left: 1px solid var(--border);
@@ -487,11 +900,6 @@
     border-radius: var(--radius);
     padding: 12px 13px;
     box-shadow: var(--shadow-card);
-    transition: border-color 0.16s, box-shadow 0.16s;
-  }
-  .soft-card.pulse {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
   }
   .card-head {
     display: flex;
@@ -508,21 +916,25 @@
   .dot-green { background: var(--green); }
   .dot-blue { background: var(--blue); }
 
-  /* M×N Matrix & Dual Report/Labeling */
-  .kv-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.2px; padding: 3px 0; border-bottom: 1px solid var(--surface-sub); }
-  .kv-row:last-child { border-bottom: none; }
-  .dual-split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
+  .ctx-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ctx-badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
   }
+
+  .kv-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.1px; padding: 3px 0; border-bottom: 1px solid var(--surface-sub); }
+  .kv-row:last-child { border-bottom: none; }
+  .dual-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .dual-box {
     padding: 8px 9px;
     border-radius: 8px;
     background: var(--surface-sub);
     border: 1px solid var(--border);
-    font-size: 11.6px;
+    font-size: 11.5px;
     line-height: 1.45;
   }
   .dual-box strong { display: block; font-size: 11px; color: var(--ink-muted); margin-bottom: 2px; }
@@ -532,12 +944,11 @@
     border-radius: 8px;
     background: var(--amber-bg);
     border: 1px solid #ecd7a3;
-    font-size: 11.6px;
+    font-size: 11.5px;
     color: #7c4f0a;
     line-height: 1.45;
   }
 
-  /* Mini Timeline Bar */
   .tl-row { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 8px; margin: 5px 0; font-size: 11px; }
   .tl-label { color: var(--ink-soft); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tl-track { height: 14px; background: var(--surface-sub); border-radius: 999px; position: relative; overflow: hidden; }
@@ -545,7 +956,6 @@
   .tl-bar.con { background: #94a3b8; opacity: 0.7; }
   .tl-bar.ev { background: var(--red); opacity: 0.88; }
 
-  /* Issue / Correction Item */
   .issue-item {
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -557,19 +967,13 @@
   }
   .issue-item:last-child { margin-bottom: 0; }
   .issue-item:hover { border-color: var(--border-strong); }
-  .issue-item.active-card { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(30,58,95,0.1); }
+  .issue-item.active-card { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(29,63,115,0.1); }
   .issue-item.done { opacity: 0.56; background: var(--surface-sub); }
   .issue-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; }
-  .cand-box {
-    margin: 6px 0 4px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    align-items: center;
-  }
+  .cand-box { margin: 6px 0 4px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
   .cand-chip {
     font: inherit;
-    font-size: 11.6px;
+    font-size: 11.5px;
     font-weight: 650;
     padding: 3px 8px;
     border-radius: 6px;
@@ -583,7 +987,7 @@
     width: 100%;
     margin-top: 4px;
     font: inherit;
-    font-size: 11.6px;
+    font-size: 11.5px;
     padding: 4px 7px;
     border: 1px solid var(--border);
     border-radius: 6px;
@@ -592,7 +996,6 @@
   }
   .issue-help { font-size: 11.3px; color: var(--ink-muted); margin-top: 4px; line-height: 1.42; }
 
-  /* Drug Evidence Compact Table */
   .mini-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
   .mini-tbl th, .mini-tbl td { border-bottom: 1px solid var(--border); padding: 5px 4px; text-align: left; vertical-align: top; }
   .mini-tbl th { color: var(--ink-muted); font-weight: 650; font-size: 11px; }
@@ -632,7 +1035,7 @@
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 80;
+    z-index: 90;
     padding: 20px;
   }
   .modal-backdrop.open { display: flex; }
@@ -649,14 +1052,14 @@
     overflow: hidden;
   }
   .modal-head {
-    padding: 14px 18px;
+    padding: 13px 18px;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
     background: var(--panel);
   }
-  .modal-head h3 { margin: 0; font-size: 15px; color: var(--ink); }
+  .modal-head h3 { margin: 0; font-size: 14.8px; color: var(--ink); }
   .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 13px; }
   .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
   .path-card {
@@ -687,14 +1090,26 @@
   .kaers-val { font-size: 12.4px; color: var(--ink); }
   .kaers-tab { font-size: 10.8px; font-weight: 700; color: var(--accent); }
 
+  .field-lbl { display: block; font-size: 11.8px; font-weight: 650; color: var(--ink-soft); margin: 10px 0 4px; }
+  .field-inp {
+    width: 100%;
+    font: inherit;
+    font-size: 12.6px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
   .toast {
     position: fixed;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%) translateY(16px);
-    background: #1c2430;
+    background: #18181b;
     color: #fff;
-    font-size: 12.4px;
+    font-size: 12.2px;
     font-weight: 600;
     padding: 8px 16px;
     border-radius: 999px;
@@ -708,33 +1123,81 @@
   @media (max-width: 1120px) {
     body { overflow: auto; }
     .workspace { grid-template-columns: 1fr; height: auto; }
-    .pane-left, .pane-right { max-height: 460px; }
+    .pane-left, .pane-right { max-height: 540px; }
     .a4-sheet { padding: 22px 20px; min-height: auto; }
   }
 </style>
 </head>
-<body data-theme="warm">
+<body data-theme="clean">
 
-<div class="proto-banner">
-  <div class="left">
-    <span class="proto-pill">UI 예상 모식도</span>
-    <span>ADR Note (Windows · macOS 공용 Tauri v2 + MCP) 인터랙티브 화면 미리보기 — 버튼·밑줄·대치어·모달이 실제로 동작합니다.</span>
+<!-- Tier 1: IeumOffice-Style Utility & Menu Bar -->
+<div class="top-util">
+  <div class="util-left">
+    <div class="brand-pill">
+      <span class="brand-mark">ADR</span>
+      <span>ADR Note</span>
+    </div>
+    <button type="button" class="icon-ghost" title="로컬 저장" onclick="showToast('로컬 SQLite에 저장되었습니다')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    </button>
+    <button type="button" class="icon-ghost" id="btnTopUndo" title="되돌리기">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+    </button>
+    <span class="autosave-pill" id="autoSaveToggle" role="switch" aria-checked="true">
+      <span class="autosave-switch"></span>
+      <span>자동 저장</span>
+    </span>
+    <nav class="menu-tabs" aria-label="주 메뉴">
+      <button type="button" class="menu-tab active">홈</button>
+      <button type="button" class="menu-tab" id="tabEval">평가·검증</button>
+      <button type="button" class="menu-tab" id="tabKaers">KAERS 8탭</button>
+      <button type="button" class="menu-tab" id="tabRefs">참고자료</button>
+      <button type="button" class="menu-tab" id="tabSetup">초기 세팅</button>
+      <button type="button" class="menu-tab" id="tabMcp">MCP·플러그인</button>
+      <button type="button" class="menu-tab" id="tabLlm">LLM·구독</button>
+    </nav>
   </div>
-  <div class="left">
-    <a href="research.html">← 연구 설계 노트</a>
-    <span>·</span>
-    <a href="summary.html">핵심 요약</a>
-    <span>·</span>
-    <a href="index.html">원본 강의</a>
+  <div class="util-right">
+    <a class="nav-link" href="research.html">설계 노트</a>
+    <a class="nav-link" href="summary.html">핵심 요약</a>
+    <div class="theme-dots" title="배경 테마 전환">
+      <button type="button" class="theme-dot active" data-theme-pick="clean" style="background:#f0f1f4;" aria-label="이음 클린"></button>
+      <button type="button" class="theme-dot" data-theme-pick="warm" style="background:#efede8;" aria-label="웜 페이퍼"></button>
+      <button type="button" class="theme-dot" data-theme-pick="sage" style="background:#d9e8df;" aria-label="소프트 세이지"></button>
+    </div>
   </div>
 </div>
 
-<!-- Desktop Topbar -->
-<header class="app-bar">
-  <div class="brand">
-    <span class="brand-mark">ADR</span>
-    <span>ADR Note</span>
+<!-- Tier 2: Compact IeumOffice Icon Ribbon -->
+<header class="ribbon">
+  <div class="rib-group">
+    <button type="button" class="rib-btn active" id="btnToggleLeft" title="좌측 AI 도우미 패널 열기/닫기">
+      <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>AI 도우미</span>
+    </button>
+    <button type="button" class="rib-btn" id="btnModeDraft" title="EMR 붙여넣기 → 보고서 초안 작성">
+      <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>EMR→초안</span>
+    </button>
+    <button type="button" class="rib-btn" id="btnModeProof" title="작성본 원문 유지 + 첨삭·교차검증">
+      <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>첨삭·검증</span>
+    </button>
+    <button type="button" class="rib-btn" id="btnRibKaers">
+      <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+      <span>KAERS 8탭</span>
+    </button>
+    <button type="button" class="rib-btn" id="btnRibRefs" title="내 원내 SOP·가이드라인·참고자료 관리">
+      <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>참고자료</span>
+    </button>
+    <button type="button" class="rib-btn" id="btnRibQuiz">
+      <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>초기 세팅</span>
+    </button>
   </div>
+
+  <div class="sep"></div>
 
   <select class="ctl" id="caseSelect" aria-label="샘플 증례 선택">
     <option value="c1">사례 1 · Daratumumab (IRR)</option>
@@ -742,66 +1205,192 @@
     <option value="c4">사례 4 · Pethidine (어지러움)</option>
   </select>
 
-  <div class="sep"></div>
-
-  <select class="ctl" id="llmSelect" aria-label="LLM 모델 선택">
-    <option>LLM: GPT-4o (OpenAI)</option>
-    <option>LLM: 병원 사내 엔터프라이즈</option>
-    <option>LLM: Claude 3.7 Sonnet</option>
-    <option>LLM: Ollama (로컬)</option>
-  </select>
-
   <select class="ctl" id="policySelect" aria-label="평가 정책 선택">
-    <option value="clinical">정책: 임상 실무형</option>
-    <option value="strict">정책: 엄격 규제형</option>
-    <option value="lecture">정책: 2강 강의 기준</option>
+    <option value="clinical">정책: 임상 실무형 (WHO-UMC)</option>
+    <option value="strict">정책: 엄격 규제형 (ICH·보수)</option>
+    <option value="custom">정책: 원내 커스텀 (내 참고자료 우선)</option>
   </select>
 
-  <button type="button" class="ctl soft" id="btnMeddra" title="MedDRA .zip 또는 llt.asc 업로드 상태">MedDRA v27.1 · 한/영</button>
+  <button type="button" class="ctl soft" id="btnMeddra" title="MedDRA .zip 또는 llt.asc 로컬 DB 상태">MedDRA v27.1 · 한/영 ✓</button>
 
   <div class="bar-right">
-    <div class="theme-dots" title="색상 테마 전환">
-      <button type="button" class="theme-dot active" data-theme-pick="warm" style="background:#efede8;" aria-label="웜 페이퍼"></button>
-      <button type="button" class="theme-dot" data-theme-pick="cool" style="background:#dfe7f2;" aria-label="쿨 슬레이트"></button>
-      <button type="button" class="theme-dot" data-theme-pick="sage" style="background:#d9e8df;" aria-label="소프트 세이지"></button>
-    </div>
-    <button type="button" class="ctl" id="btnQuizModal">초기 세팅</button>
-    <button type="button" class="ctl" id="btnMcpModal">MCP · 플러그인</button>
     <button type="button" class="ctl primary" id="btnAnalyze">분석 및 평가</button>
   </div>
 </header>
 
-<!-- 3-Pane IeumOffice-Style Workspace -->
+<!-- 3-Pane IeumOffice + Codex/Antigravity Workspace -->
 <div class="workspace" id="workspace">
 
-  <!-- LEFT PANE: Conversational Assistant -->
-  <aside class="pane-left">
+  <!-- LEFT PANE: Authentic IeumOffice + Codex/Antigravity AI Assistant -->
+  <aside class="pane-left" id="paneLeft">
     <div class="pane-head">
-      <div>
-        <div class="pane-title">어시스턴트</div>
-        <div class="pane-sub">문체 조정 · 세팅 변경 · 질문</div>
+      <div class="pane-title-wrap">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="pane-title">AI 도우미</span>
       </div>
-      <span class="pane-sub mono">2-Pass</span>
-    </div>
-
-    <div class="chat-feed" id="chatFeed">
-      <div class="msg bot">
-        <div class="msg-role">ADR Note</div>
-        EMR을 그대로 붙여넣으시면 초안을 작성하고, 이미 쓰신 보고서를 넣으시면 원문을 유지한 채 첨삭·교차검증합니다.<br>
-        말투나 기준을 바꾸고 싶으시면 <em>"앞으로는 ~해줘"</em>라고 말씀해 주세요.
+      <div class="head-actions">
+        <button type="button" class="ico-btn" id="btnNewChat" title="새 대화 (초기 화면으로)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        </button>
+        <button type="button" class="ico-btn" id="btnCollapseLeft" title="AI 도우미 접기">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
       </div>
     </div>
 
-    <div class="quick-prompts">
-      <button type="button" class="qp" data-prompt="tone">"앞으로는 '판단합니다'로 고정"</button>
-      <button type="button" class="qp" data-prompt="short">"검토의견 2줄로 압축"</button>
-      <button type="button" class="qp" data-prompt="bort">"Bortezomib 배제 근거 설명"</button>
+    <div class="left-body" id="leftBody">
+      <!-- IeumOffice-style Welcome View -->
+      <div class="welcome-view" id="welcomeView">
+        <h2>ADR 평가와 초안 작성을 맡기세요</h2>
+        <p>EMR 기록·랩 캡처 이미지·임상 사진·원내 SOP 파일을 첨부하거나 폴더를 연결하면, 내 기준과 말투로 A4 보고서를 작성·검증합니다.</p>
+        <div class="welcome-pills">
+          <button type="button" class="w-pill" data-prompt="draft">사례 1 EMR 초안 작성 · 교차검증</button>
+          <button type="button" class="w-pill" data-prompt="tone">앞으로는 '판단합니다'로 고정해 줘</button>
+          <button type="button" class="w-pill" data-prompt="multimodal">첨부한 랩 캡처 · SOP 기준으로 재검토</button>
+        </div>
+      </div>
+
+      <!-- Conversation History -->
+      <div class="chat-feed" id="chatFeed"></div>
     </div>
 
-    <form class="chat-form" id="chatForm">
-      <input type="text" id="chatInput" placeholder="지시 또는 세팅 변경 입력..." autocomplete="off">
-      <button type="submit" class="ctl">전송</button>
-    </form>
+    <!-- Codex / Antigravity / IeumOffice Composer Dock -->
+    <div class="composer-dock" id="composerDock">
+      <!-- Hidden Real File/Image/Directory Inputs -->
+      <input type="file" id="realFileInput" multiple accept=".pdf,.docx,.hwpx,.txt,.csv,.md,.zip" hidden>
+      <input type="file" id="realImgInput" multiple accept="image/*" hidden>
+      <input type="file" id="realDirInput" webkitdirectory directory multiple hidden>
+
+      <!-- Upward Popover 1: Model & LLM Selector -->
+      <div class="pop-menu" id="popModel">
+        <div class="pop-head">
+          <span>모델 · 추론 방식 선택</span>
+          <span class="mono" style="font-size:10.5px;">Vision 지원</span>
+        </div>
+        <div id="modelList"></div>
+        <div class="pop-row-controls">
+          <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="chk2Pass" checked style="accent-color:var(--accent);"> 2-Pass 교차검증
+          </label>
+          <div class="seg" style="padding:1px;">
+            <button type="button" class="active" data-depth="standard" style="padding:2px 7px;font-size:11px;">표준</button>
+            <button type="button" data-depth="deep" style="padding:2px 7px;font-size:11px;">깊게</button>
+          </div>
+        </div>
+        <button type="button" class="pop-item" id="btnOpenLlmModalFromPop" style="margin-top:4px;border-top:1px solid var(--surface-sub);border-radius:0 0 8px 8px;">
+          <span>⚙ LLM · API 키 · 엔드포인트 설정...</span>
+          <span class="sub">Keychain</span>
+        </button>
+      </div>
+
+      <!-- Upward Popover 2: File Attachment Menu -->
+      <div class="pop-menu" id="popFile">
+        <div class="pop-head">
+          <span>파일 첨부 (로컬 파싱 · Python 0%)</span>
+        </div>
+        <button type="button" class="pop-item" id="btnPickPcFile">
+          <span>내 PC에서 파일 선택...</span>
+          <span class="sub">PDF·DOCX·TXT</span>
+        </button>
+        <button type="button" class="pop-item" data-sample-att="file" data-name="원내_항암제_IRR_SOP.pdf" data-meta="PDF · 420KB">
+          <span>샘플: 원내_항암제_IRR_SOP.pdf</span>
+          <span class="sub">+ 첨부</span>
+        </button>
+        <button type="button" class="pop-item" data-sample-att="file" data-name="0521_EMR_경과기록.txt" data-meta="TXT · 14KB">
+          <span>샘플: 0521_EMR_경과기록.txt</span>
+          <span class="sub">+ 첨부</span>
+        </button>
+      </div>
+
+      <!-- Upward Popover 3: Multimodal Image Upload Menu -->
+      <div class="pop-menu" id="popImg">
+        <div class="pop-head">
+          <span>이미지 업로드 (Ctrl+V · 드래그 가능)</span>
+        </div>
+        <button type="button" class="pop-item" id="btnPickPcImg">
+          <span>내 PC에서 이미지 선택...</span>
+          <span class="sub">PNG·JPG</span>
+        </button>
+        <button type="button" class="pop-item" data-sample-att="image" data-name="0521_Lab_결과캡처.png" data-meta="AST/ALT 캡처">
+          <span>샘플: 0521_Lab_결과캡처.png</span>
+          <span class="sub">+ 첨부</span>
+        </button>
+        <button type="button" class="pop-item" data-sample-att="image" data-name="피부발진_임상사진.png" data-meta="약진 확인">
+          <span>샘플: 피부발진_임상사진.png</span>
+          <span class="sub">+ 첨부</span>
+        </button>
+        <div class="pop-note">무거운 로컬 OCR 엔진(0MB) 없이 연결된 멀티모달 LLM이 이미지에서 수치·투약시각·병변을 직접 판독합니다.</div>
+      </div>
+
+      <!-- Upward Popover 4: Local Folder / Project Workspace -->
+      <div class="pop-menu" id="popFolder">
+        <div class="pop-head">
+          <span id="folderPathTitle">~/Documents/ADR_2026_사례</span>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="mini-btn" id="btnMountFolder">폴더 변경</button>
+            <button type="button" class="mini-btn" id="btnToggleFolderConn">연결 해제</button>
+          </div>
+        </div>
+        <div id="folderFilesList">
+          <div class="folder-file-row">
+            <span class="folder-file-name">원내_항암제_IRR_SOP_2025.pdf</span>
+            <button type="button" class="mini-btn" data-folder-ref="원내_항암제_IRR_SOP_2025.pdf" data-ref-kind="sop">@참조</button>
+          </div>
+          <div class="folder-file-row">
+            <span class="folder-file-name">과거보고서_내스타일_예시.md</span>
+            <button type="button" class="mini-btn" data-folder-ref="과거보고서_내스타일_예시.md" data-ref-kind="style">@참조</button>
+          </div>
+          <div class="folder-file-row">
+            <span class="folder-file-name">사례2_Pyrazinamide_초안.md</span>
+            <button type="button" class="mini-btn" id="btnOpenCase2FromFolder">A4 열기</button>
+          </div>
+          <div class="folder-file-row">
+            <span class="folder-file-name">MedDRA_v27.1_KR_EN.zip</span>
+            <span class="sub">자동 로드 ✓</span>
+          </div>
+        </div>
+        <div class="pop-note">연결된 폴더 안의 <code>.adr-note/</code>에 정책·문체·참고자료·대화 기억이 저장되어 다른 AI 앱에서도 공유됩니다.</div>
+      </div>
+
+      <!-- Rounded Composer Card -->
+      <div class="composer-card" id="composerCard">
+        <div class="att-strip" id="attStrip"></div>
+        <textarea class="composer-input" id="chatInput" rows="2" placeholder="편집·작성 요청을 입력하거나 EMR·지시를 입력하세요 (이미지 Ctrl+V 가능)"></textarea>
+        <div class="composer-bar">
+          <div class="comp-tools">
+            <button type="button" class="model-pill" id="btnModelPop" title="LLM 모델 선택">
+              <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              <span class="lbl" id="curModelLabel">자동 · GPT-4o</span>
+              <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <button type="button" class="comp-ico-btn" id="btnFilePop" title="파일 첨부 (PDF·DOCX·HWPX·TXT)">
+              <svg class="ico" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <button type="button" class="comp-ico-btn" id="btnImgPop" title="이미지 업로드 (EMR 캡처·임상 사진)">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </button>
+            <button type="button" class="track-pill on" id="btnTrackChanges" title="변경 내용 추적 (A4 루비 첨삭 오버레이)">
+              <span class="tdot"></span>
+              <span>변경 내용 추적</span>
+            </button>
+          </div>
+          <button type="button" class="send-circle" id="btnSendChat" title="전송 (Enter)">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Folder / Project Workspace Trigger -->
+      <div class="folder-footer">
+        <button type="button" class="folder-trigger connected" id="btnFolderPop">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span id="folderLabel">ADR_2026_사례</span>
+          <span class="folder-badge" id="folderCountBadge">4파일</span>
+          <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <span class="pane-sub mono" id="passIndicator">2-Pass</span>
+      </div>
+    </div>
   </aside>
 
   <!-- CENTER PANE: A4 Document Canvas -->
@@ -809,9 +1398,10 @@
     <div class="a4-subbar">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div class="seg" role="tablist">
-          <button type="button" id="modeReview" class="active">리뷰 모드 (루비 표시)</button>
-          <button type="button" id="modeEdit">편집 모드 (자유 입력)</button>
+          <button type="button" id="modeReview" class="active">리뷰 모드 (변경 추적)</button>
+          <button type="button" id="modeEdit">직접 쓰기 / 편집</button>
         </div>
+        <button type="button" class="ctl" id="btnBlankA4" style="padding:4px 9px;font-size:11.6px;" title="빈 A4 용지에 직접 작성하거나 챗봇 작성 테스트">+ 새 빈 A4</button>
         <span class="tag" id="wfAutoTag">자동 감지: 첨삭 · 교차검증</span>
       </div>
       <span class="save-state" id="saveState">로컬 자동 저장됨 · 방금 전</span>
@@ -826,7 +1416,7 @@
 
         <div class="a4-sec-label">
           <span>1. 상세내용 (시간대별 경과)</span>
-          <span class="pane-sub">원문 클릭 시 우측 근거 연동</span>
+          <span class="pane-sub">밑줄 클릭 시 우측 근거 연동</span>
         </div>
         <div class="a4-prose" id="a4Narrative"></div>
 
@@ -851,7 +1441,7 @@
     </div>
   </main>
 
-  <!-- RIGHT PANE: Full Analysis & Evaluation Cards -->
+  <!-- RIGHT PANE: Full Analysis & Evaluation Results (Always Visible) -->
   <aside class="pane-right" id="paneRight">
     <div class="pane-head">
       <div>
@@ -882,11 +1472,14 @@
       <button type="button" class="mini-btn" data-close>닫기</button>
     </div>
     <div class="modal-body">
-      <p style="margin-top:0;color:var(--ink-soft);">원하는 방식으로 세팅할 수 있습니다. 세팅 후에도 챗봇에 <em>"앞으로는 ~해줘"</em>라고 말하면 언제든 바뀝니다.</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <p style="margin:0;color:var(--ink-soft);">원하는 방식으로 세팅할 수 있습니다. 세팅 후에도 좌측 AI 도우미에 <em>"앞으로는 ~해줘"</em>라고 말하거나 참고자료를 등록하면 언제든 갱신됩니다.</p>
+        <button type="button" class="mini-btn" id="btnJumpToRefs">내 참고자료 세팅 열기 →</button>
+      </div>
       <div class="path-grid">
         <button type="button" class="path-card active" id="pickPathA">
           <h4>경로 A · 카드 퀴즈형 (1분)</h4>
-          <p>미니 사례 4장 클릭 + 선택적 주관식 1건으로 판정 정책과 말투를 빠르게 설정합니다.</p>
+          <p>미니 사례 카드 클릭 + 선택적 주관식 1건으로 판정 정책과 말투를 빠르게 설정합니다.</p>
         </button>
         <button type="button" class="path-card" id="pickPathB">
           <h4>경로 B · 내 EMR → 내 정답 역분석</h4>
@@ -968,10 +1561,128 @@
   </div>
 </div>
 
+<!-- MODAL 4: LLM Subscription · API Key · Endpoint Setup -->
+<div class="modal-backdrop" id="modalLlm">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>LLM · 기존 구독 계정 · API 연결 설정</h3>
+      <button type="button" class="mini-btn" data-close>닫기</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0;color:var(--ink-soft);">이음오피스(Apache 2.0) 방식의 <strong>기존 구독 계정 연동(Claude · ChatGPT/Codex · Antigravity)</strong>과 <strong>무료(Gemini · OpenRouter)</strong>, 상용/사내 API, 로컬 Ollama를 한 곳에서 고를 수 있습니다.</p>
+      <div class="seg" id="llmProviderTabs" style="margin-bottom:10px;flex-wrap:wrap;">
+        <button type="button" class="active" data-prov="sub_chatgpt">구독: ChatGPT/Codex</button>
+        <button type="button" data-prov="sub_claude">구독: Claude</button>
+        <button type="button" data-prov="sub_agy">구독: Antigravity</button>
+        <button type="button" data-prov="free_openrouter">무료: Gemini/OpenRouter</button>
+        <button type="button" data-prov="openai">상용 API</button>
+        <button type="button" data-prov="enterprise">사내 API</button>
+        <button type="button" data-prov="ollama">로컬 Ollama</button>
+      </div>
+      <div class="soft-card">
+        <label class="field-lbl" for="llmEndpointInp">인증 방식 / API Base URL</label>
+        <input class="field-inp mono" id="llmEndpointInp" value="OAuth / 공식 세션 연동 (추가 API 과금 없음)">
+        <label class="field-lbl" for="llmModelInp">모델 ID (Vision 멀티모달 포함)</label>
+        <input class="field-inp mono" id="llmModelInp" value="gpt-4o (ChatGPT Plus/Codex 구독)">
+        <label class="field-lbl" for="llmKeyInp">자격증명 (macOS Keychain / Windows DPAPI 저장)</label>
+        <input class="field-inp mono" id="llmKeyInp" type="password" value="oauth-session-connected">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <label style="font-size:12px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:5px;">
+            <input type="checkbox" checked style="accent-color:var(--accent);"> 이미지 업로드 시 멀티모달 Vision 직접 전달
+          </label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="ctl" id="btnTestLlm">연결 테스트</button>
+            <button type="button" class="ctl primary" id="btnSaveLlm">저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5: User Custom Reference Library Setup -->
+<div class="modal-backdrop" id="modalRefs">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>내 참고자료 · 가이드라인 세팅 (3단계 역할 분리)</h3>
+      <button type="button" class="mini-btn" data-close>닫기</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0;color:var(--ink-soft);">원내 SOP, 학회 가이드라인, 개인 공부 정리(참고용) 등 <strong>사용자가 원하는 자료를 직접 등록하고 역할</strong>을 지정할 수 있습니다. 개인 공부 자료는 판정 기준이 아닌 <strong>보조 체크포인트 참고</strong>로만 활용됩니다.</p>
+
+      <input type="file" id="realRefFileInput" multiple accept=".pdf,.docx,.hwpx,.md,.txt" hidden>
+
+      <div class="soft-card" style="margin-bottom:10px;">
+        <div class="card-head">
+          <span class="card-title">새 참고자료 추가</span>
+          <button type="button" class="mini-btn" id="btnUploadRefFile">내 PC 파일 올리기 (PDF·HWPX·MD)</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 165px;gap:8px;margin-bottom:6px;">
+          <input class="field-inp" id="newRefTitle" placeholder="제목 (예: 원내 항암제 과민반응 프로토콜 / NCCN 가이드라인)">
+          <select class="field-inp" id="newRefRole">
+            <option value="sop">원내 기준 (SOP)</option>
+            <option value="guideline">임상 가이드라인</option>
+            <option value="note">보조 참고자료 (기준 아님)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input class="field-inp" id="newRefDesc" placeholder="핵심 적용 규칙 또는 URL/메모 (예: 1차 IRR 안정 시 재투여 유지)">
+          <button type="button" class="ctl primary" id="btnAddRefItem" style="flex:0 0 auto;">등록</button>
+        </div>
+      </div>
+
+      <div class="soft-card">
+        <div class="card-head">
+          <span class="card-title">등록된 참고자료 목록</span>
+          <span class="card-meta" id="refsCountMeta"></span>
+        </div>
+        <div id="refsListBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 (() => {
+  const MODELS = [
+    { id: 'gpt-4o', short: '자동 · GPT-4o', full: '자동 · GPT-4o (ChatGPT/Codex 구독 · API)', badge: '추천' },
+    { id: 'claude', short: 'Claude 3.7', full: 'Claude 3.7 Sonnet (Claude 구독 · API)', badge: '문체 정교' },
+    { id: 'gemini', short: 'Gemini 2.5 / AGY', full: 'Gemini 2.5 Pro (Antigravity · 무료 키)', badge: '대용량' },
+    { id: 'openrouter', short: 'OpenRouter 무료', full: 'OpenRouter · 무료/커뮤니티 모델', badge: '무료' },
+    { id: 'enterprise', short: '사내 엔터프라이즈', full: '병원 사내 AI 게이트웨이 (Azure)', badge: '원내 보안' },
+    { id: 'ollama', short: 'Ollama 로컬', full: 'Ollama · Qwen2.5-VL (외부전송 0%)', badge: '오프라인' }
+  ];
+
+  const PROVIDER_DEFAULTS = {
+    sub_chatgpt: { url: 'OAuth / 공식 세션 연동 (추가 API 과금 없음)', model: 'gpt-4o (ChatGPT Plus/Codex 구독)', key: 'oauth-session-connected' },
+    sub_claude: { url: 'OAuth / Claude Code 세션 연동', model: 'claude-3-7-sonnet (Claude 구독)', key: 'oauth-session-connected' },
+    sub_agy: { url: 'Google Antigravity 연동', model: 'gemini-2.5-pro (Vision)', key: 'oauth-session-connected' },
+    free_openrouter: { url: 'https://openrouter.ai/api/v1', model: 'google/gemini-2.0-flash-exp:free', key: 'sk-or-v1-free-••••••••••••••••' },
+    openai: { url: 'https://api.openai.com/v1', model: 'gpt-4o', key: 'sk-proj-••••••••••••••••••••' },
+    enterprise: { url: 'https://ai-gateway.hospital.internal/v1', model: 'hospital-gpt-4o-hipaa', key: 'Bearer hospital-token-••••' },
+    ollama: { url: 'http://127.0.0.1:11434/v1', model: 'qwen2.5vl:7b', key: '(로컬 실행 — 키 불필요)' }
+  };
+
+  const ROLE_LABELS = {
+    sop: '원내 기준(SOP)',
+    guideline: '임상 가이드라인',
+    note: '보조 참고·기준 아님'
+  };
+
+  let userRefs = [
+    { id: 'r1', title: '원내_항암제_IRR_SOP_2025.pdf', role: 'sop', desc: '1차 주입 IRR은 전처치·속도조절 후 재투여 가능 시 영구 금기 지양', on: true },
+    { id: 'r2', title: '결핵진료지침_5판(2024)_간독성.pdf', role: 'guideline', desc: '무증상 ALT ≥5×ULN 또는 유증상 ≥3×ULN 시 중단 · 단계적 재투여 기준', on: true },
+    { id: 'r3', title: '조영제_유해반응_임상진료지침_3판.pdf', role: 'guideline', desc: '7개 성분별 교체 투여 · Metformin eGFR ≥30 유지 기준', on: true },
+    { id: 'r4', title: '개인_ADR_공부정리.md', role: 'note', desc: '개인 학습·메모 자료 (판정 기준이 아닌 체크포인트 참고용)', on: true }
+  ];
+
+  function makeSampleThumbSvg(title, accent) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" rx="10" fill="#f8fafc"/><rect x="8" y="10" width="64" height="12" rx="3" fill="${accent}" opacity="0.18"/><rect x="8" y="28" width="44" height="7" rx="2" fill="#94a3b8"/><rect x="8" y="40" width="60" height="7" rx="2" fill="#cbd5e1"/><rect x="8" y="52" width="52" height="7" rx="2" fill="${accent}" opacity="0.55"/><text x="10" y="72" font-size="9" font-family="sans-serif" fill="#334155">${title}</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
   const CASES = {
     c1: {
       title: 'ADR 평가 보고서 — 사례 1 (Daratumumab)',
@@ -980,7 +1691,7 @@
       grades: {
         clinical: { who: 'Probable', alg: '9점 (Probable)', ctcae: 'CTCAE G3', sae: 'Serious 검토', sClass: 'sev-serious', gClass: 'grade-probable', sens: 'Dechallenge 엄격 기준 또는 병용약 허가사항 기준 적용 시 Possible로 변동 가능' },
         strict:   { who: 'Possible', alg: '2점 (Possible)', ctcae: 'CTCAE G3', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-possible', sens: 'Bortezomib SC 동시 첫 투여(-3) 및 중단 미시행(0)으로 엄격 기준 Possible' },
-        lecture:  { who: 'Probable', alg: '10점 (Probable)', ctcae: 'CTCAE G2', sae: 'Non-serious', sClass: '', gClass: 'grade-probable', sens: '2강 강의 원안 재현 (Dechallenge +3, Rechallenge -2)' }
+        custom:   { who: 'Probable', alg: '9점 (원내 SOP 반영)', ctcae: 'CTCAE G3', sae: 'Serious 검토', sClass: 'sev-serious', gClass: 'grade-probable', sens: '등록된 원내_항암제_IRR_SOP 기준 반영: 1차 IRR 안정 후 재투여 무증상 → 영구 금기 제외' }
       },
       labeling: { report: 'KAERS 보고: 의심약 다잘렉스주 (15일 신속보고 검토)', emr: 'EMR 라벨링: 영구 금기 X → 1차 주입 특이 IRR (이후 3회 무증상, 표준 전처치 유지)' },
       doubt: '확인 필요 의문점: 00:15 BP 80/35 재발 시 Tryptase 채혈 여부 미기재 · 다잘렉스주 제조번호(Lot) 확인 권장(바이오의약품).',
@@ -1036,7 +1747,7 @@
       grades: {
         clinical: { who: 'Probable', alg: '12점 → Probable 보정', ctcae: 'CTCAE G3 (AST 8×)', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-probable', sens: '알고리즘 12점(Certain 구간)이나 PZA 미재투여로 WHO-UMC Probable 보정' },
         strict:   { who: 'Possible', alg: '7점 (Probable)', ctcae: 'CTCAE G3', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-possible', sens: 'INH·RFP 단계증량 내성(adaptation) 및 병용 간독성 허가사항 기재(-3)' },
-        lecture:  { who: 'Probable', alg: '12점 → Probable', ctcae: 'CTCAE G3', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-probable', sens: '2강 강의 원안 재현 (미재투여 보정)' }
+        custom:   { who: 'Probable', alg: '12점 (결핵지침 5판)', ctcae: 'CTCAE G3 (AST 8×)', sae: 'Serious', sClass: 'sev-serious', gClass: 'grade-probable', sens: '사용자 등록 결핵진료지침_5판(2024) 중단 기준 및 단계 재투여 권고 반영' }
       },
       labeling: { report: 'KAERS 보고: Serious (기타 의학적 중요) · 15일 신속보고 대상', emr: 'EMR 라벨링: Pyrazinamide 간독성 주의 (EMB·RFP·INH 단계 재개 시 내약)' },
       doubt: '확인 필요 의문점: 한약·건강기능식품 복용력(국내 DILI 42%) 확인 여부 및 ALP 수치(R-ratio 계산용) 미기재.',
@@ -1044,7 +1755,7 @@
         { label: 'HREZ 4제', cls: '', left: 8, width: 32 },
         { label: 'Lansoprazole', cls: 'con', left: 8, width: 52 },
         { label: 'EMB+LFX+R+H', cls: 'con', left: 54, width: 42 },
-        { label: 'AST 319 / ALT 185', cls: 'ev', left: 26, width: 28 }
+        { label: 'AST 319 / ALT 173', cls: 'ev', left: 26, width: 28 }
       ],
       narrativeParts: [
         '57/F (만성 B형간염으로 2019.11~ Tenofovir 25mg 복용 중). 4/15 폐결핵으로 HREZ 4제 및 Lansoprazole 15mg 시작(기저 AST/ALT 31/18). 4/24 ',
@@ -1088,7 +1799,7 @@
       grades: {
         clinical: { who: 'Unlikely', alg: '2점 → Unlikely', ctcae: 'CTCAE G1', sae: 'Non-serious', sClass: '', gClass: 'grade-unlikely', sens: '단회 IV 주사(Dechallenge 0) + 산후 급성 실혈(Hb 6.3·BP 69/42) + Ropivacaine 우세' },
         strict:   { who: 'Unlikely', alg: '0점 (Unlikely)', ctcae: 'CTCAE G1', sae: 'Non-serious', sClass: '', gClass: 'grade-unlikely', sens: '투여 후 4.5시간 뒤 BP 69/42 악화(Dechallenge -2) → Unlikely' },
-        lecture:  { who: 'Possible', alg: '5점 (Possible)', ctcae: 'CTCAE G1', sae: 'Non-serious', sClass: '', gClass: 'grade-possible', sens: '2강 강의 원안 재현 (단회 주사에 Dechallenge +3 부여)' }
+        custom:   { who: 'Unlikely', alg: '2점 (원내 커스텀)', ctcae: 'CTCAE G1', sae: 'Non-serious', sClass: '', gClass: 'grade-unlikely', sens: '산후 실혈 대체원인 우선 및 Pethidine 불필요 라벨링 차단' }
       },
       labeling: { report: 'KAERS 보고: 자발보고 접수 시 Unlikely/Possible 기록', emr: 'EMR 라벨링: Pethidine 알레르기/부작용 라벨 등록 비권고 (산후 출혈이 주원인)' },
       doubt: '반대 가설(Devil\'s Advocate) 경고: 02:30 재시작한 경막외마취 국소마취제 Ropivacaine(교감신경 차단 저혈압) 언급이 본문에서 누락되었습니다.',
@@ -1136,7 +1847,15 @@
 
   let curCaseId = 'c1';
   let curPolicy = 'clinical';
-  let editMode = false;
+  let curModelId = 'gpt-4o';
+  let trackChanges = true;
+  let blankMode = false;
+  let blankDoc = { title: '새 ADR 평가 보고서 (자유 작성)', nar: '', rev: '' };
+  let userCustomEdit = {}; // { [caseId]: { nar: string|null, rev: string|null } }
+  let folderConnected = true;
+  let folderPath = '~/Documents/ADR_2026_사례';
+  let folderCountText = '4파일';
+  let attachments = [];
   let resolvedMap = {};
   let undoStack = [];
   let customTextMap = {};
@@ -1148,54 +1867,204 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(t._tid);
-    t._tid = setTimeout(() => t.classList.remove('show'), 2100);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2200);
   }
   window.showToast = showToast;
 
+  // Popover Management
+  const POPS = ['popModel', 'popFile', 'popImg', 'popFolder'];
+  function closePops(exceptId) {
+    POPS.forEach(id => {
+      if (id !== exceptId) el(id).classList.remove('open');
+    });
+  }
+  function togglePop(id, e) {
+    if (e) e.stopPropagation();
+    const isOpen = el(id).classList.contains('open');
+    closePops(id);
+    el(id).classList.toggle('open', !isOpen);
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.composer-dock')) closePops();
+  });
+
+  // Model List inside Popover
+  function renderModelList() {
+    el('modelList').innerHTML = MODELS.map(m => `
+      <button type="button" class="pop-item ${m.id === curModelId ? 'active' : ''}" data-pick-model="${m.id}">
+        <span>${m.full}</span>
+        <span class="sub">${m.badge}</span>
+      </button>
+    `).join('');
+    el('modelList').querySelectorAll('[data-pick-model]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curModelId = btn.dataset.pickModel;
+        const m = MODELS.find(x => x.id === curModelId);
+        el('curModelLabel').textContent = m.short;
+        renderModelList();
+        closePops();
+        showToast(`모델 변경: ${m.full}`);
+      });
+    });
+  }
+
+  // Attachments (Files, Images, Folder @Refs)
+  function renderAttachments() {
+    const strip = el('attStrip');
+    if (!attachments.length) {
+      strip.classList.remove('has-items');
+      strip.innerHTML = '';
+      return;
+    }
+    strip.classList.add('has-items');
+    strip.innerHTML = attachments.map((a, idx) => `
+      <span class="att-chip">
+        ${a.thumb ? `<img class="att-thumb" src="${a.thumb}" alt="">` : (a.kind === 'ref'
+          ? '<svg class="ico" style="width:13px;height:13px;color:var(--accent);" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'
+          : '<svg class="ico" style="width:13px;height:13px;color:var(--ink-soft);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>')}
+        <span class="att-name" title="${a.name}">${a.kind === 'ref' ? '@' + a.name : a.name}</span>
+        <button type="button" class="att-rm" data-rm-att="${idx}" aria-label="첨부 제거">×</button>
+      </span>
+    `).join('');
+    strip.querySelectorAll('[data-rm-att]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        attachments.splice(Number(btn.dataset.rmAtt), 1);
+        renderAttachments();
+        renderRightContextCard();
+      });
+    });
+  }
+
+  function addAttachment(item) {
+    if (attachments.some(a => a.name === item.name && a.kind === item.kind)) {
+      showToast(`이미 첨부됨: ${item.name}`);
+      return;
+    }
+    attachments.push(item);
+    renderAttachments();
+    renderRightContextCard();
+    closePops();
+  }
+
+  function addLocalFiles(fileList, forceImage) {
+    Array.from(fileList || []).forEach(f => {
+      const isImg = forceImage || f.type.startsWith('image/');
+      const thumb = isImg ? URL.createObjectURL(f) : null;
+      const kb = Math.max(1, Math.round(f.size / 1024));
+      addAttachment({ kind: isImg ? 'image' : 'file', name: f.name, meta: `${kb}KB`, thumb });
+    });
+    if (fileList && fileList.length) {
+      showToast(`${fileList.length}개 항목이 프롬프트 문맥에 첨부되었습니다`);
+    }
+  }
+
+  // A4 & Right Pane Rendering
   function renderParts(parts) {
+    const showRuby = trackChanges;
     return parts.map(p => {
       if (typeof p === 'string') return p;
       const key = `${curCaseId}:${p.id}`;
       const isDone = !!resolvedMap[key];
       const txt = customTextMap[key] || p.text;
-      if (editMode) return txt;
+      if (!showRuby) return txt;
       return `<span class="ann ${p.cls} ${isDone ? 'resolved' : ''}" data-ann="${p.id}"><span class="rt">${p.rt}</span><span class="rb">${txt}</span></span>`;
     }).join('');
   }
 
+  function renderRightContextCard() {
+    const box = document.getElementById('ctxCardMount');
+    if (!box) return;
+    const chips = [];
+    if (folderConnected) {
+      chips.push(`<span class="ctx-badge">📁 ${folderPath.split('/').pop()} (${folderCountText})</span>`);
+    } else {
+      chips.push(`<span class="ctx-badge">폴더 미연결</span>`);
+    }
+    const activeRefs = userRefs.filter(r => r.on);
+    activeRefs.forEach(r => {
+      chips.push(`<span class="ctx-badge" title="${r.desc}">📚 ${r.title} <small style="opacity:0.75;">(${ROLE_LABELS[r.role]})</small></span>`);
+    });
+    attachments.forEach(a => {
+      chips.push(`<span class="ctx-badge">${a.kind === 'image' ? '🖼️' : a.kind === 'ref' ? '@' : '📎'} ${a.name}</span>`);
+    });
+    box.innerHTML = `
+      <div class="card-head">
+        <span class="card-title">참조 문맥 · 내 참고자료</span>
+        <button type="button" class="mini-btn" id="btnQuickOpenRefs">관리 (${activeRefs.length})</button>
+      </div>
+      <div class="ctx-badges">${chips.join('')}</div>
+    `;
+    const qBtn = document.getElementById('btnQuickOpenRefs');
+    if (qBtn) qBtn.addEventListener('click', () => { renderRefsModal(); openModal('modalRefs'); });
+  }
+
   function renderAll() {
     const c = CASES[curCaseId];
-    const g = c.grades[curPolicy];
-
-    el('a4Title').textContent = c.title;
-    el('a4Tags').innerHTML = `
-      <span class="tag">${c.suspect}</span>
-      <span class="tag mono">${c.meddraMain}</span>
-      <span class="tag ${g.gClass}">${g.who}</span>
-      ${g.sClass ? `<span class="tag ${g.sClass}">${g.sae}</span>` : `<span class="tag">${g.sae}</span>`}
-    `;
-
+    const g = c.grades[curPolicy] || c.grades.clinical;
     const narEl = el('a4Narrative');
     const revEl = el('a4Review');
-    narEl.innerHTML = `<p>${renderParts(c.narrativeParts)}</p>`;
-    revEl.innerHTML = `<p>${renderParts(c.reviewParts)}</p>`;
-    narEl.contentEditable = editMode ? 'true' : 'false';
-    revEl.contentEditable = editMode ? 'true' : 'false';
-    narEl.classList.toggle('editing', editMode);
-    revEl.classList.toggle('editing', editMode);
 
-    // Bind A4 annotation click -> focus right card
+    if (blankMode) {
+      el('a4Title').textContent = blankDoc.title;
+      el('a4Tags').innerHTML = `<span class="tag">직접 작성 · 자유 입력</span><span class="tag">${curPolicy === 'custom' ? '원내 커스텀 참고' : '임상 실무형'}</span>`;
+      narEl.textContent = blankDoc.nar || '';
+      revEl.textContent = blankDoc.rev || '';
+      narEl.setAttribute('data-placeholder', '여기에 직접 상세내용을 입력하거나 EMR 원문을 붙여넣으세요. 또는 좌측 AI 도우미에 "초안 작성해 줘"라고 지시하세요...');
+      revEl.setAttribute('data-placeholder', '여기에 검토의견을 직접 입력하거나 우측 [분석 및 평가] / 좌측 AI 도우미를 실행하세요...');
+      narEl.contentEditable = 'true';
+      revEl.contentEditable = 'true';
+      narEl.classList.add('editing');
+      revEl.classList.add('editing');
+      el('modeReview').classList.remove('active');
+      el('modeEdit').classList.add('active');
+      el('btnTrackChanges').classList.toggle('on', trackChanges);
+    } else {
+      el('a4Title').textContent = c.title;
+      el('a4Tags').innerHTML = `
+        <span class="tag">${c.suspect}</span>
+        <span class="tag mono">${c.meddraMain}</span>
+        <span class="tag ${g.gClass}">${g.who}</span>
+        ${g.sClass ? `<span class="tag ${g.sClass}">${g.sae}</span>` : `<span class="tag">${g.sae}</span>`}
+      `;
+
+      const edited = userCustomEdit[curCaseId] || {};
+      if (!trackChanges && edited.nar !== undefined) {
+        narEl.textContent = edited.nar;
+      } else if (!trackChanges && edited.nar === undefined) {
+        narEl.innerHTML = `<p>${renderParts(c.narrativeParts)}</p>`;
+      } else {
+        narEl.innerHTML = edited.nar ? `<p>${edited.nar}</p>` : `<p>${renderParts(c.narrativeParts)}</p>`;
+      }
+
+      if (!trackChanges && edited.rev !== undefined) {
+        revEl.textContent = edited.rev;
+      } else {
+        revEl.innerHTML = edited.rev ? `<p>${edited.rev}</p>` : `<p>${renderParts(c.reviewParts)}</p>`;
+      }
+
+      narEl.contentEditable = trackChanges ? 'false' : 'true';
+      revEl.contentEditable = trackChanges ? 'false' : 'true';
+      narEl.classList.toggle('editing', !trackChanges);
+      revEl.classList.toggle('editing', !trackChanges);
+
+      el('modeReview').classList.toggle('active', trackChanges);
+      el('modeEdit').classList.toggle('active', !trackChanges);
+      el('btnTrackChanges').classList.toggle('on', trackChanges);
+    }
+
     document.querySelectorAll('.ann[data-ann]').forEach(span => {
       span.addEventListener('click', () => focusIssue(span.dataset.ann, 'card'));
     });
 
-    // Right Pane Full Rendering
+    const policyLabel = curPolicy === 'clinical' ? '임상 실무형' : curPolicy === 'strict' ? '엄격 규제형' : '원내 커스텀';
     const right = el('rightScroll');
     right.innerHTML = `
+      <div class="soft-card" id="ctxCardMount"></div>
+
       <div class="soft-card">
         <div class="card-head">
           <span class="card-title"><i class="dot dot-amber"></i>인과성 · 중증도 판정 (M×N)</span>
-          <span class="card-meta">${curPolicy === 'clinical' ? '임상 실무형' : curPolicy === 'strict' ? '엄격 규제형' : '2강 원안'}</span>
+          <span class="card-meta">${policyLabel}</span>
         </div>
         <div class="kv-row"><span>WHO-UMC 등급</span><strong>${g.who}</strong></div>
         <div class="kv-row"><span>한국형 v2.0 체크</span><strong class="num">${g.alg}</strong></div>
@@ -1268,14 +2137,15 @@
         ${c.meddra.map(m => `
           <div class="meddra-row">
             <span class="meddra-cat">${m.cat}</span>
-            <span class="mono" style="flex:1;font-size:11.6px;">${m.val}</span>
+            <span class="mono" style="flex:1;font-size:11.5px;">${m.val}</span>
             <button type="button" class="mini-btn" data-copy-txt="${m.val}">복사</button>
           </div>
         `).join('')}
       </div>
     `;
 
-    // Bind right card clicks & actions
+    renderRightContextCard();
+
     right.querySelectorAll('.issue-item').forEach(card => {
       card.addEventListener('click', e => {
         if (e.target.closest('button, input')) return;
@@ -1353,79 +2223,59 @@
     }
   }
 
-  // Case & Policy & Mode controls
-  el('caseSelect').addEventListener('change', e => { curCaseId = e.target.value; renderAll(); });
-  el('policySelect').addEventListener('change', e => { curPolicy = e.target.value; renderAll(); showToast('정책 프리셋 변경 적용됨'); });
-
-  el('modeReview').addEventListener('click', () => {
-    editMode = false;
-    el('modeReview').classList.add('active');
-    el('modeEdit').classList.remove('active');
-    renderAll();
-  });
-  el('modeEdit').addEventListener('click', () => {
-    editMode = true;
-    el('modeEdit').classList.add('active');
-    el('modeReview').classList.remove('active');
-    renderAll();
-    showToast('편집 모드: 한글 IME 안전하게 자유 수정 가능');
-  });
-
-  el('btnAnalyze').addEventListener('click', () => {
-    editMode = false;
-    el('modeReview').classList.add('active');
-    el('modeEdit').classList.remove('active');
-    el('workspace').classList.remove('right-closed');
-    renderAll();
-    showToast('분석 및 평가 완료 (2-Pass + 로컬 정책 엔진)');
-  });
-
-  el('btnUndo').addEventListener('click', () => {
-    const last = undoStack.pop();
-    if (!last) { showToast('취소할 수정 내역이 없습니다'); return; }
-    if (last.prevText === undefined) delete customTextMap[last.key];
-    else customTextMap[last.key] = last.prevText;
-    if (last.prevDone) resolvedMap[last.key] = true;
-    else delete resolvedMap[last.key];
-    renderAll();
-    showToast('방금 수정이 취소되었습니다');
-  });
-
-  el('btnReset').addEventListener('click', () => {
-    Object.keys(resolvedMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete resolvedMap[k]; });
-    Object.keys(customTextMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete customTextMap[k]; });
-    renderAll();
-    showToast('원본 문구로 복원되었습니다');
-  });
-
-  el('btnCopyNar').addEventListener('click', () => {
-    navigator.clipboard?.writeText(el('a4Narrative').innerText).catch(() => {});
-    showToast('상세내용 복사됨 (루비 제외 순수 텍스트)');
-  });
-  el('btnCopyRev').addEventListener('click', () => {
-    navigator.clipboard?.writeText(el('a4Review').innerText).catch(() => {});
-    showToast('검토의견 복사됨');
-  });
-
-  // Theme picker
-  document.querySelectorAll('[data-theme-pick]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.body.dataset.theme = btn.dataset.themePick;
-      document.querySelectorAll('[data-theme-pick]').forEach(b => b.classList.toggle('active', b === btn));
-    });
-  });
-
-  // Left Chat & Chat-to-Config simulation
-  function addChat(role, html) {
-    const div = document.createElement('div');
-    div.className = 'msg ' + role;
-    div.innerHTML = `<div class="msg-role">${role === 'user' ? '약사' : 'ADR Note'}</div>${html}`;
-    el('chatFeed').appendChild(div);
-    el('chatFeed').scrollTop = el('chatFeed').scrollHeight;
+  // Left Chat Flow (Welcome -> Conversation -> New Chat Reset)
+  function ensureChatVisible() {
+    el('welcomeView').style.display = 'none';
+    el('chatFeed').classList.add('active');
   }
 
-  function handlePrompt(type, customText) {
-    if (type === 'tone') {
+  function addChat(role, html, attSnapshot) {
+    ensureChatVisible();
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    const attHtml = (attSnapshot && attSnapshot.length)
+      ? `<div class="msg-att-row">${attSnapshot.map(a => `<span class="msg-att">${a.kind === 'image' ? '🖼️' : a.kind === 'ref' ? '@' : '📎'} ${a.name}</span>`).join('')}</div>`
+      : '';
+    div.innerHTML = `<div class="msg-role">${role === 'user' ? '약사' : 'ADR Note'}</div>${attHtml}${html}`;
+    el('chatFeed').appendChild(div);
+    el('leftBody').scrollTop = el('leftBody').scrollHeight;
+  }
+
+  // Direct A4 editing persistence + visual feedback
+  function saveDirectA4Edits() {
+    if (blankMode) {
+      blankDoc.nar = el('a4Narrative').innerText;
+      blankDoc.rev = el('a4Review').innerText;
+    } else if (!trackChanges) {
+      userCustomEdit[curCaseId] = {
+        nar: el('a4Narrative').innerText,
+        rev: el('a4Review').innerText
+      };
+    }
+    el('saveState').textContent = '직접 수정 저장됨 · 방금 전';
+  }
+  el('a4Narrative').addEventListener('input', saveDirectA4Edits);
+  el('a4Review').addEventListener('input', saveDirectA4Edits);
+
+  function flashA4Sheet() {
+    const s = el('a4Sheet');
+    s.style.transition = 'box-shadow 0.25s';
+    s.style.boxShadow = '0 0 0 3px rgba(29,63,115,0.18), var(--shadow-a4)';
+    setTimeout(() => { s.style.boxShadow = ''; }, 750);
+  }
+
+  function handlePrompt(type, customText, attSnapshot) {
+    if (type === 'draft') {
+      addChat('user', '사례 1 EMR 원문 기준으로 A4에 초안을 작성하고 교차검증해 줘.');
+      blankMode = false;
+      curCaseId = 'c1';
+      el('caseSelect').value = 'c1';
+      delete userCustomEdit[curCaseId];
+      trackChanges = true;
+      renderAll();
+      flashA4Sheet();
+      addChat('bot', '가운데 A4 용지에 <strong>상세내용 + 검토의견 초안</strong>을 작성하고, 등록된 <code>원내_항암제_IRR_SOP_2025.pdf</code> 및 <code>과거보고서_내스타일_예시.md</code> 기준으로 2-Pass 교차검증을 완료했습니다.');
+    } else if (type === 'tone') {
       addChat('user', '앞으로는 "판단됨" 말고 "판단합니다"로 고정해서 써줘.');
       addChat('bot', `문체 어미 변경 요청을 감지했습니다.
         <div class="cfg-patch">
@@ -1435,15 +2285,39 @@
             <button type="button" class="mini-btn solid" onclick="applyToneDemo(true)">앞으로 영구 저장</button>
           </div>
         </div>`);
-    } else if (type === 'short') {
-      addChat('user', '검토의견을 핵심만 2줄로 압축해 줘.');
-      addChat('bot', '현재 사례의 검토의견은 이미 2문장 핵심형입니다. 필요하시면 병용약 배제 사유를 1줄로 더 줄여 반영할 수 있습니다.');
-    } else if (type === 'bort') {
-      addChat('user', 'Bortezomib 배제 근거를 자세히 알려줘.');
-      addChat('bot', 'Bortezomib SC(15:30)는 허가사항에 저혈압(8~15%)·발열(8~20%)이 있으나, 코막힘을 동반한 증속 중 급성 IRR은 Daratumumab 첫 주입(11~53%)의 전형적 패턴입니다. 엄격 기준 적용 시에는 상단 정책을 <strong>엄격 규제형</strong>으로 전환해 비교하실 수 있습니다.');
+    } else if (type === 'multimodal') {
+      if (!attachments.length) {
+        addAttachment({ kind: 'image', name: '0521_Lab_결과캡처.png', meta: '샘플 캡처', thumb: makeSampleThumbSvg('LAB', '#2e66b2') });
+        addAttachment({ kind: 'ref', name: '원내_항암제_IRR_SOP_2025.pdf', meta: 'SOP' });
+      }
+      const snap = [...attachments];
+      attachments = [];
+      renderAttachments();
+      renderRightContextCard();
+      addChat('user', '첨부한 랩 캡처 이미지와 내 참고자료 기준으로 A4를 재작성·검토해 줘.', snap);
+      addChat('bot', `선택된 Vision 모델(<strong>${el('curModelLabel').textContent}</strong>)이 이미지 내 혈압·AST/ALT 수치와 사용자 등록 SOP(1차 주입 IRR 전처치 유지 기준)를 직접 대조해 A4와 우측 근거표·디라벨링 권고에 반영했습니다.`);
+      flashA4Sheet();
     } else if (customText) {
-      addChat('user', customText);
-      addChat('bot', '요청을 확인했습니다. 실제 앱에서는 연결된 LLM + 로컬 MCP 엔진이 A4 문맥과 정책 설정을 기준으로 즉시 반영합니다.');
+      addChat('user', customText, attSnapshot);
+      const attMsg = (attSnapshot && attSnapshot.length)
+        ? ` 첨부하신 <strong>${attSnapshot.length}건</strong>(${attSnapshot.map(a => a.name).join(', ')})과 활성 참고자료를 함께 반영해`
+        : '';
+      if (blankMode || customText.includes('작성') || customText.includes('써줘') || customText.includes('EMR')) {
+        if (blankMode) {
+          blankDoc.nar = `[작성 요청 반영 — ${new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}]\n${customText}\n\n→ 입력하신 경과·투약·수치를 시간순으로 정리한 상세내용 초안이 A4에 작성되었습니다. 직접 클릭해 세부 문구를 다듬으실 수 있습니다.`;
+          blankDoc.rev = '등록된 원내 기준(SOP) · 임상 가이드라인 및 연결 폴더 문체 카드에 맞춰 평가 초안을 생성했습니다. (구체 EMR 텍스트를 붙여넣으면 수치·MedDRA까지 자동 매핑됩니다.)';
+        } else {
+          userCustomEdit[curCaseId] = {
+            nar: el('a4Narrative').innerText,
+            rev: `[AI 수정 반영] ${el('a4Review').innerText}`
+          };
+        }
+        renderAll();
+        flashA4Sheet();
+        addChat('bot', `가운데 A4 문서에${attMsg} 내용을 작성·반영했습니다. 필요 시 A4 본문을 직접 클릭해 수정하거나 <code>방금 취소</code>를 누르실 수 있습니다.`);
+      } else {
+        addChat('bot', `요청을 확인했습니다.${attMsg} 선택된 모델(${el('curModelLabel').textContent})과 로컬 MCP 8종 툴(사용자 참고자료 FTS5 포함)이 A4 문맥에 즉시 반영합니다.`);
+      }
     }
   }
 
@@ -1458,14 +2332,239 @@
     showToast(perm ? '영구 문체 설정 저장 및 A4 반영 완료' : '이번 보고서에만 반영됨');
   };
 
-  document.querySelectorAll('.qp').forEach(b => b.addEventListener('click', () => handlePrompt(b.dataset.prompt)));
-  el('chatForm').addEventListener('submit', e => {
-    e.preventDefault();
+  function sendCurrentChat() {
     const v = el('chatInput').value.trim();
-    if (!v) return;
+    if (!v && !attachments.length) return;
+    const snap = [...attachments];
+    attachments = [];
+    renderAttachments();
+    renderRightContextCard();
     el('chatInput').value = '';
+    el('chatInput').style.height = 'auto';
     if (v.includes('앞으로') || v.includes('고정')) handlePrompt('tone');
-    else handlePrompt('custom', v);
+    else handlePrompt('custom', v || '첨부한 자료를 분석해 줘.', snap);
+  }
+
+  // Event Wiring
+  el('btnSendChat').addEventListener('click', sendCurrentChat);
+  el('chatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendCurrentChat();
+    }
+  });
+  el('chatInput').addEventListener('input', () => {
+    const ta = el('chatInput');
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
+  });
+  el('chatInput').addEventListener('paste', e => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const it of items) {
+      if (it.type.startsWith('image/')) {
+        const f = it.getAsFile();
+        if (f) addLocalFiles([f], true);
+      }
+    }
+  });
+
+  // Drag & drop onto Composer or A4 Sheet
+  ['composerCard', 'a4Sheet'].forEach(id => {
+    const zone = el(id);
+    zone.addEventListener('dragover', e => { e.preventDefault(); el('composerCard').classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => el('composerCard').classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      el('composerCard').classList.remove('drag-over');
+      if (e.dataTransfer?.files?.length) addLocalFiles(e.dataTransfer.files, false);
+    });
+  });
+
+  // Welcome Quick Pills & Header Actions
+  document.querySelectorAll('.w-pill[data-prompt]').forEach(b => {
+    b.addEventListener('click', () => handlePrompt(b.dataset.prompt));
+  });
+  el('btnNewChat').addEventListener('click', () => {
+    el('chatFeed').innerHTML = '';
+    el('chatFeed').classList.remove('active');
+    el('welcomeView').style.display = 'flex';
+    showToast('새 대화를 시작했습니다');
+  });
+
+  function toggleLeftPane() {
+    const closed = el('workspace').classList.toggle('left-closed');
+    el('btnToggleLeft').classList.toggle('active', !closed);
+  }
+  el('btnToggleLeft').addEventListener('click', toggleLeftPane);
+  el('btnCollapseLeft').addEventListener('click', toggleLeftPane);
+
+  // Composer Popovers & Real Pickers
+  el('btnModelPop').addEventListener('click', e => togglePop('popModel', e));
+  el('btnFilePop').addEventListener('click', e => togglePop('popFile', e));
+  el('btnImgPop').addEventListener('click', e => togglePop('popImg', e));
+  el('btnFolderPop').addEventListener('click', e => togglePop('popFolder', e));
+
+  el('btnPickPcFile').addEventListener('click', () => el('realFileInput').click());
+  el('btnPickPcImg').addEventListener('click', () => el('realImgInput').click());
+  el('realFileInput').addEventListener('change', e => { addLocalFiles(e.target.files, false); e.target.value = ''; });
+  el('realImgInput').addEventListener('change', e => { addLocalFiles(e.target.files, true); e.target.value = ''; });
+
+  document.querySelectorAll('[data-sample-att]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const kind = btn.dataset.sampleAtt;
+      const name = btn.dataset.name;
+      const meta = btn.dataset.meta;
+      const thumb = kind === 'image' ? makeSampleThumbSvg(name.includes('Lab') ? 'LAB' : 'SKIN', name.includes('Lab') ? '#2e66b2' : '#c84b4b') : null;
+      addAttachment({ kind, name, meta, thumb });
+      showToast(`첨부됨: ${name}`);
+    });
+  });
+
+  document.querySelectorAll('[data-folder-ref]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      addAttachment({ kind: 'ref', name: btn.dataset.folderRef, meta: btn.dataset.refKind });
+      showToast(`폴더 파일 @참조 추가됨: ${btn.dataset.folderRef}`);
+    });
+  });
+  el('btnOpenCase2FromFolder').addEventListener('click', () => {
+    curCaseId = 'c2';
+    el('caseSelect').value = 'c2';
+    closePops();
+    renderAll();
+    showToast('폴더에서 사례 2 (Pyrazinamide) 초안을 열었습니다');
+  });
+
+  el('btnMountFolder').addEventListener('click', () => el('realDirInput').click());
+  el('realDirInput').addEventListener('change', e => {
+    const files = e.target.files;
+    if (!files || !files.length) return;
+    const rel = files[0].webkitRelativePath || '';
+    const dirName = rel.split('/')[0] || '선택한 폴더';
+    folderConnected = true;
+    folderPath = '~/' + dirName;
+    folderCountText = files.length + '파일';
+    el('folderLabel').textContent = dirName;
+    el('folderCountBadge').textContent = folderCountText;
+    el('folderPathTitle').textContent = folderPath;
+    el('btnToggleFolderConn').textContent = '연결 해제';
+    el('btnFolderPop').classList.add('connected');
+    renderRightContextCard();
+    closePops();
+    showToast(`로컬 폴더 연결됨: ${dirName} (${files.length}개 파일)`);
+    e.target.value = '';
+  });
+  el('btnToggleFolderConn').addEventListener('click', () => {
+    folderConnected = !folderConnected;
+    el('btnFolderPop').classList.toggle('connected', folderConnected);
+    el('folderLabel').textContent = folderConnected ? folderPath.split('/').pop() : '폴더 연결 (프로젝트 열기)';
+    el('folderCountBadge').style.display = folderConnected ? 'inline-block' : 'none';
+    el('btnToggleFolderConn').textContent = folderConnected ? '연결 해제' : '다시 연결';
+    renderRightContextCard();
+    showToast(folderConnected ? '로컬 폴더가 다시 연결되었습니다' : '폴더 연결이 해제되었습니다');
+  });
+
+  // Reasoning depth & 2-Pass inside Model Popover
+  document.querySelectorAll('[data-depth]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('[data-depth]').forEach(x => x.classList.toggle('active', x === b));
+      showToast(`추론 깊이: ${b.textContent}`);
+    });
+  });
+  el('chk2Pass').addEventListener('change', e => {
+    el('passIndicator').textContent = e.target.checked ? '2-Pass' : '1-Pass';
+  });
+
+  // Review / Edit / Blank A4 / Track Changes Sync
+  function setTrackChanges(on) {
+    if (!on && blankMode) { renderAll(); return; }
+    if (!trackChanges && on && !blankMode) saveDirectA4Edits();
+    trackChanges = on;
+    blankMode = false;
+    renderAll();
+    showToast(on ? '변경 내용 추적 ON (A4 루비 표시)' : '직접 쓰기/편집 모드 (한글 IME 자유 입력)');
+  }
+  el('btnTrackChanges').addEventListener('click', () => setTrackChanges(!trackChanges));
+  el('modeReview').addEventListener('click', () => setTrackChanges(true));
+  el('modeEdit').addEventListener('click', () => setTrackChanges(false));
+
+  el('btnBlankA4').addEventListener('click', () => {
+    blankMode = true;
+    trackChanges = false;
+    renderAll();
+    el('a4Narrative').focus();
+    showToast('빈 A4 용지: 직접 쓰거나 챗봇에 초안 작성을 지시하세요');
+  });
+
+  // Case, Policy, AutoSave, Theme, Ribbon
+  el('caseSelect').addEventListener('change', e => { blankMode = false; curCaseId = e.target.value; renderAll(); });
+  el('policySelect').addEventListener('change', e => { curPolicy = e.target.value; renderAll(); showToast('정책 설정 변경 적용됨'); });
+
+  el('autoSaveToggle').addEventListener('click', () => {
+    const isOff = el('autoSaveToggle').classList.toggle('off');
+    el('autoSaveToggle').setAttribute('aria-checked', String(!isOff));
+    el('saveState').textContent = isOff ? '자동 저장 꺼짐' : '로컬 자동 저장됨 · 방금 전';
+  });
+
+  el('btnModeDraft').addEventListener('click', () => {
+    el('btnModeDraft').classList.add('active'); el('btnModeProof').classList.remove('active');
+    el('wfAutoTag').textContent = '모드: EMR → 보고서 초안';
+    showToast('EMR 원문 → 초안 생성 모드 전환');
+  });
+  el('btnModeProof').addEventListener('click', () => {
+    el('btnModeProof').classList.add('active'); el('btnModeDraft').classList.remove('active');
+    el('wfAutoTag').textContent = '자동 감지: 첨삭 · 교차검증';
+    showToast('원문 보존 첨삭 · 교차검증 모드');
+  });
+
+  function doUndo() {
+    const last = undoStack.pop();
+    if (!last) { showToast('취소할 수정 내역이 없습니다'); return; }
+    if (last.prevText === undefined) delete customTextMap[last.key];
+    else customTextMap[last.key] = last.prevText;
+    if (last.prevDone) resolvedMap[last.key] = true;
+    else delete resolvedMap[last.key];
+    renderAll();
+    showToast('방금 수정이 취소되었습니다');
+  }
+  el('btnUndo').addEventListener('click', doUndo);
+  el('btnTopUndo').addEventListener('click', doUndo);
+
+  el('btnReset').addEventListener('click', () => {
+    blankMode = false;
+    delete userCustomEdit[curCaseId];
+    Object.keys(resolvedMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete resolvedMap[k]; });
+    Object.keys(customTextMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete customTextMap[k]; });
+    renderAll();
+    showToast('원본 문구로 복원되었습니다');
+  });
+
+  el('btnAnalyze').addEventListener('click', () => {
+    if (blankMode) {
+      saveDirectA4Edits();
+      renderRightContextCard();
+      showToast('직접 작성하신 A4 본문을 활성 참고자료·정책 기준으로 검증했습니다');
+      return;
+    }
+    setTrackChanges(true);
+    showToast('분석 및 평가 완료 (2-Pass + 로컬 정책 엔진 + 참고자료)');
+  });
+  el('tabEval').addEventListener('click', () => el('btnAnalyze').click());
+
+  el('btnCopyNar').addEventListener('click', () => {
+    navigator.clipboard?.writeText(el('a4Narrative').innerText).catch(() => {});
+    showToast('상세내용 복사됨 (루비 제외 순수 텍스트)');
+  });
+  el('btnCopyRev').addEventListener('click', () => {
+    navigator.clipboard?.writeText(el('a4Review').innerText).catch(() => {});
+    showToast('검토의견 복사됨');
+  });
+
+  document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.dataset.theme = btn.dataset.themePick;
+      document.querySelectorAll('[data-theme-pick]').forEach(b => b.classList.toggle('active', b === btn));
+    });
   });
 
   // Modals
@@ -1473,9 +2572,95 @@
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('.modal-backdrop').classList.remove('open')));
   document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); }));
 
-  el('btnQuizModal').addEventListener('click', () => openModal('modalQuiz'));
-  el('btnMcpModal').addEventListener('click', () => openModal('modalMcp'));
+  [el('tabSetup'), el('btnRibQuiz')].forEach(b => b.addEventListener('click', () => openModal('modalQuiz')));
+  [el('tabMcp')].forEach(b => b.addEventListener('click', () => openModal('modalMcp')));
+  [el('tabLlm'), el('btnOpenLlmModalFromPop')].forEach(b => b.addEventListener('click', () => { closePops(); openModal('modalLlm'); }));
+  [el('tabRefs'), el('btnRibRefs')].forEach(b => b.addEventListener('click', () => { renderRefsModal(); openModal('modalRefs'); }));
+  el('btnJumpToRefs').addEventListener('click', () => {
+    el('modalQuiz').classList.remove('open');
+    renderRefsModal();
+    openModal('modalRefs');
+  });
   el('btnMeddra').addEventListener('click', () => showToast('MedDRA v27.1 (.zip) 한/영 83,291개 Current LLT 로드됨'));
+
+  // Modal 5: Custom Reference Library
+  function renderRefsModal() {
+    const activeCnt = userRefs.filter(r => r.on).length;
+    el('refsCountMeta').textContent = `활성 ${activeCnt} / 전체 ${userRefs.length}건`;
+    el('refsListBody').innerHTML = userRefs.map((r, idx) => `
+      <div class="kaers-row" style="align-items:flex-start;opacity:${r.on ? '1' : '0.55'};">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-weight:700;cursor:pointer;">
+              <input type="checkbox" data-ref-toggle="${idx}" ${r.on ? 'checked' : ''} style="accent-color:var(--accent);">
+              <span>${r.title}</span>
+            </label>
+            <select data-ref-role="${idx}" style="font:inherit;font-size:11px;padding:1px 5px;border-radius:5px;border:1px solid var(--border-strong);background:var(--surface-sub);">
+              <option value="sop" ${r.role === 'sop' ? 'selected' : ''}>원내 기준(SOP)</option>
+              <option value="guideline" ${r.role === 'guideline' ? 'selected' : ''}>임상 가이드라인</option>
+              <option value="note" ${r.role === 'note' ? 'selected' : ''}>보조 참고(기준 아님)</option>
+            </select>
+          </div>
+          <div style="font-size:11.6px;color:var(--ink-soft);">${r.desc}</div>
+        </div>
+        <button type="button" class="mini-btn" data-ref-del="${idx}">삭제</button>
+      </div>
+    `).join('');
+
+    el('refsListBody').querySelectorAll('[data-ref-toggle]').forEach(chk => {
+      chk.addEventListener('change', () => {
+        userRefs[Number(chk.dataset.refToggle)].on = chk.checked;
+        renderRefsModal();
+        renderRightContextCard();
+      });
+    });
+    el('refsListBody').querySelectorAll('[data-ref-role]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        userRefs[Number(sel.dataset.refRole)].role = sel.value;
+        renderRightContextCard();
+        showToast(`역할 변경됨: ${ROLE_LABELS[sel.value]}`);
+      });
+    });
+    el('refsListBody').querySelectorAll('[data-ref-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userRefs.splice(Number(btn.dataset.refDel), 1);
+        renderRefsModal();
+        renderRightContextCard();
+      });
+    });
+  }
+
+  el('btnUploadRefFile').addEventListener('click', () => el('realRefFileInput').click());
+  el('realRefFileInput').addEventListener('change', e => {
+    Array.from(e.target.files || []).forEach(f => {
+      userRefs.unshift({
+        id: 'r' + Date.now() + Math.random(),
+        title: f.name,
+        role: 'sop',
+        desc: `로컬 업로드 (${Math.max(1, Math.round(f.size / 1024))}KB · .adr-note/references/ 인덱싱)`,
+        on: true
+      });
+    });
+    if (e.target.files?.length) {
+      renderRefsModal();
+      renderRightContextCard();
+      showToast(`${e.target.files.length}개 참고자료가 등록되었습니다`);
+    }
+    e.target.value = '';
+  });
+
+  el('btnAddRefItem').addEventListener('click', () => {
+    const title = el('newRefTitle').value.trim();
+    const role = el('newRefRole').value;
+    const desc = el('newRefDesc').value.trim() || '사용자 직접 입력 참고 규칙';
+    if (!title) { showToast('참고자료 제목을 입력해 주세요'); return; }
+    userRefs.unshift({ id: 'r' + Date.now(), title, role, desc, on: true });
+    el('newRefTitle').value = '';
+    el('newRefDesc').value = '';
+    renderRefsModal();
+    renderRightContextCard();
+    showToast(`참고자료 등록됨 (${ROLE_LABELS[role]})`);
+  });
 
   el('pickPathA').addEventListener('click', () => {
     el('pickPathA').classList.add('active'); el('pickPathB').classList.remove('active');
@@ -1486,7 +2671,7 @@
     el('quizBodyB').style.display = 'block'; el('quizBodyA').style.display = 'none';
   });
 
-  el('btnKaersModal').addEventListener('click', () => {
+  function openKaersModal() {
     const c = CASES[curCaseId];
     el('kaersList').innerHTML = c.kaers.map((k, idx) => `
       <div class="kaers-row" id="kr-${idx}">
@@ -1502,8 +2687,26 @@
       });
     });
     openModal('modalKaers');
+  }
+  [el('btnKaersModal'), el('btnRibKaers'), el('tabKaers')].forEach(b => b.addEventListener('click', openKaersModal));
+
+  // Modal 4: LLM Provider Switch
+  el('llmProviderTabs').querySelectorAll('[data-prov]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      el('llmProviderTabs').querySelectorAll('[data-prov]').forEach(x => x.classList.toggle('active', x === btn));
+      const d = PROVIDER_DEFAULTS[btn.dataset.prov];
+      el('llmEndpointInp').value = d.url;
+      el('llmModelInp').value = d.model;
+      el('llmKeyInp').value = d.key;
+    });
+  });
+  el('btnTestLlm').addEventListener('click', () => showToast(`연결 성공: ${el('llmModelInp').value} (Vision 정상)`));
+  el('btnSaveLlm').addEventListener('click', () => {
+    el('modalLlm').classList.remove('open');
+    showToast(`저장됨: ${el('llmModelInp').value} (OS 금고 암호화)`);
   });
 
+  renderModelList();
   renderAll();
 })();
 </script>
