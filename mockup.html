@@ -388,36 +388,65 @@
     width: 100%; max-width: 760px; min-height: 820px;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 4px; box-shadow: var(--paper-shadow);
-    padding: 28px 34px 36px; display: flex; flex-direction: column; gap: 16px;
+    padding: 26px 32px 34px; display: flex; flex-direction: column; gap: 13px;
   }
   .a4-doc-head {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    padding-bottom: 12px; border-bottom: 1.5px solid var(--ink);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding-bottom: 10px; border-bottom: 1.5px solid var(--ink);
   }
-  .a4-doc-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
-  .a4-doc-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
-  .a4-doc-date { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); text-align: right; }
+  .a4-doc-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; outline: none; }
+  .a4-doc-title[data-placeholder]:empty::before { content: attr(data-placeholder); color: var(--ink-muted); font-weight: 600; }
+  .a4-doc-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+  .a4-doc-date { font-size: 11px; font-weight: 600; color: var(--ink-soft); text-align: right; white-space: nowrap; }
 
-  /* PATIENT HEADER CARD INSIDE A4 */
+  /* BLANK SHEET MODE (TRULY CLEAN WHITE PAGE) */
+  .blank-helper-bar { display: none; justify-content: flex-end; gap: 6px; margin-bottom: -6px; }
+  .a4-sheet.blank-mode .blank-helper-bar { display: flex; }
+  .a4-sheet.blank-mode .a4-doc-head { border-bottom-color: var(--border); padding-bottom: 8px; }
+  .a4-sheet.blank-mode .a4-doc-sub { display: none; }
+  .a4-sheet.blank-mode.hide-meta .patient-bar { display: none; }
+  .a4-sheet.blank-mode.hide-opinion .a4-sec-opinion { display: none; }
+  .a4-sheet.blank-mode .a4-sec-head { display: none; }
+  .a4-sheet.blank-mode #a4DetailEditor {
+    border: none; padding: 6px 2px; min-height: 620px; box-shadow: none;
+  }
+
+  /* TIGHT FLEXIBLE METADATA TAG STRIP */
   .patient-bar {
     background: var(--surface-sub); border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 12px;
+    border-radius: 8px; padding: 7px 10px; position: relative;
   }
   .patient-bar-head {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;
   }
   .patient-bar-label { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
-  .pt-grid {
-    display: grid; grid-template-columns: 0.7fr 0.85fr 0.72fr 0.78fr 1.65fr; gap: 6px;
+  .meta-strip {
+    display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+    max-width: 100%; overflow: visible;
   }
-  .pt-field { display: flex; flex-direction: column; gap: 2px; }
-  .pt-field label { font-size: 10px; font-weight: 600; color: var(--ink-muted); }
-  .pt-field input {
-    height: 26px; padding: 0 7px; border-radius: 5px;
-    border: 1px solid var(--border); background: var(--surface);
-    font-size: 11.5px; font-weight: 600; outline: none;
+  .meta-pill {
+    display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+    padding: 2px 7px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 11.5px; line-height: 1.4;
   }
-  .pt-field input:focus { border-color: var(--accent); }
+  .meta-k { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); flex-shrink: 0; }
+  .meta-v {
+    font-weight: 700; color: var(--ink); outline: none; min-width: 18px;
+    border-radius: 3px; padding: 0 2px;
+  }
+  .meta-v:focus { background: var(--accent-soft); }
+  .meta-del { font-size: 11px; color: var(--ink-muted); line-height: 1; padding: 0 1px; }
+  .meta-del:hover { color: var(--red); }
+  .meta-add-wrap { position: relative; display: inline-flex; }
+  .meta-add-pop {
+    position: absolute; top: 28px; right: 0; width: 256px;
+    background: var(--panel); border: 1px solid var(--border-strong);
+    border-radius: 9px; box-shadow: 0 10px 26px rgba(15,23,42,.14);
+    padding: 8px; z-index: 65; display: none;
+  }
+  .meta-add-pop.open { display: block; }
+  .meta-preset-grid { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 
   /* A4 SECTIONS */
   .a4-sec { display: flex; flex-direction: column; gap: 6px; }
@@ -436,26 +465,53 @@
     background: var(--surface); font-size: 13.5px; line-height: 1.85;
     outline: none; white-space: pre-wrap; word-break: keep-all;
   }
+  .a4-editor.ruby-active { line-height: 2.55; }
   .a4-editor:focus { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 12%, transparent); }
   .a4-editor.opinion-box { min-height: 145px; }
   .a4-editor[data-placeholder]:empty::before {
     content: attr(data-placeholder); color: var(--ink-muted);
   }
 
-  /* SPELLCHECK & CORRECTION SPANS */
+  /* SPELLCHECK & ABOVE-TEXT RUBY SPANS (CLICK TO APPLY <-> REVERT) */
   .hl-issue {
-    cursor: pointer; border-radius: 3px; padding: 1px 2px;
-    transition: background .12s;
+    display: inline; cursor: pointer; border-radius: 4px; padding: 1px 3px;
+    transition: background .12s; user-select: none;
   }
   .hl-issue.spell { background: rgba(46, 102, 178, .12); border-bottom: 1.5px solid var(--blue); }
   .hl-issue.clinical { background: rgba(183, 121, 31, .14); border-bottom: 1.5px solid var(--amber); }
-  .hl-issue.applied {
-    background: rgba(43, 122, 75, .11); border-bottom: 1.5px dashed var(--green);
-  }
+  .hl-issue.applied { background: rgba(43, 122, 75, .12); border-bottom: 1.5px dashed var(--green); }
   .hl-issue.focused { box-shadow: 0 0 0 2px var(--accent); }
-  ruby { ruby-position: over; }
-  rt { font-size: 10px; font-weight: 700; color: var(--green); padding: 0 2px; }
-  .hl-issue del { color: var(--ink-muted); text-decoration: line-through; }
+  ruby { ruby-position: over; ruby-align: center; }
+  rt {
+    font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    line-height: 1.3; margin-bottom: 2px;
+  }
+  .hl-issue.spell rt {
+    color: var(--blue); background: var(--blue-bg);
+    border: 1px solid color-mix(in srgb, var(--blue) 28%, transparent);
+  }
+  .hl-issue.clinical rt {
+    color: var(--amber); background: var(--amber-bg);
+    border: 1px solid color-mix(in srgb, var(--amber) 32%, transparent);
+  }
+  .hl-issue.applied rt {
+    color: var(--green); background: var(--green-bg);
+    border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+  }
+
+  /* EVALUATION CHECKLIST BADGES (GREEN ✓ / RED ✕) */
+  .chk-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 17px; height: 17px; border-radius: 50%;
+    font-size: 10.5px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+  }
+  .chk-badge.ok { background: var(--green-bg); color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); }
+  .chk-badge.no { background: var(--red-bg); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); }
+  .chk-badge.na { background: var(--surface-sub); color: var(--ink-muted); border: 1px solid var(--border); }
+  .eval-cat-row.matched { background: color-mix(in srgb, var(--green-bg) 52%, var(--surface)); }
+  .crit-list { display: flex; flex-direction: column; gap: 6px; }
+  .crit-item { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.45; }
+  .crit-note { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
 
   .a4-footer {
     width: 100%; max-width: 760px;
@@ -909,27 +965,47 @@
     </div>
 
     <article class="a4-sheet" id="a4Sheet">
+      <div class="blank-helper-bar">
+        <button class="btn-xs" onclick="toggleBlankBlock('meta')">+ 환자·사례 정보</button>
+        <button class="btn-xs" onclick="toggleBlankBlock('opinion')">+ 검토의견 구분</button>
+      </div>
+
       <div class="a4-doc-head">
-        <div>
-          <div class="a4-doc-title" id="a4Title">이상사례 보고서 — 다잘렉스주(Daratumumab) 급성 주입관련반응</div>
+        <div style="flex:1; min-width:0;">
+          <div class="a4-doc-title" id="a4Title" contenteditable="true" data-placeholder="제목 없음 (바로 본문만 자유롭게 작성해도 됩니다)" oninput="getCase().title = this.innerText">이상사례 보고서 — 다잘렉스주(Daratumumab) 급성 주입관련반응</div>
           <div class="a4-doc-sub" id="a4Subtitle">약물유해반응(ADR) 임상 검토 · A4 직접 편집 및 단계별 첨삭·리뷰 지원</div>
         </div>
         <div class="a4-doc-date" id="a4Date">작성일 2026-05-22</div>
       </div>
 
-      <!-- STRUCTURED PATIENT BAR (EDITABLE + NATURAL LANGUAGE AUTO-PARSE) -->
-      <div class="patient-bar">
+      <!-- FLEXIBLE COMPACT METADATA TAG STRIP (SUPPORTS ARBITRARY CLINICAL FIELDS) -->
+      <div class="patient-bar" id="patientMetaBar">
         <div class="patient-bar-head">
-          <span class="patient-bar-label">환자 기본정보 (직접 입력 또는 본문에서 자동 추출)</span>
-          <button class="btn-xs" onclick="parsePatientInfoFromText()">✨ 본문에서 환자정보 정리</button>
+          <span class="patient-bar-label">환자 · 사례 기본정보 (필요 항목만 자유롭게 추가·편집)</span>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <div class="meta-add-wrap">
+              <button class="btn-xs" id="btnMetaAdd" onclick="toggleMetaAddPop()">+ 항목 추가</button>
+              <div class="meta-add-pop" id="popMetaAdd">
+                <div style="font-size:10.5px; font-weight:700; color:var(--ink-muted); margin-bottom:5px;">자주 쓰는 항목</div>
+                <div class="meta-preset-grid">
+                  <button class="btn-xs" onclick="addMetaField('최초보고일','2026-05-22')">최초보고일</button>
+                  <button class="btn-xs" onclick="addMetaField('증상발현일','2026-05-21')">증상발현일</button>
+                  <button class="btn-xs" onclick="addMetaField('과거력','특이사항 입력')">과거력</button>
+                  <button class="btn-xs" onclick="addMetaField('알레르기력','없음')">알레르기력</button>
+                  <button class="btn-xs" onclick="addMetaField('체중/신장','입력')">체중/신장</button>
+                  <button class="btn-xs" onclick="addMetaField('제조번호(Lot)','입력')">제조번호(Lot)</button>
+                </div>
+                <div style="display:flex; gap:4px;">
+                  <input class="field-inp" id="customMetaKey" placeholder="항목명" style="padding:4px 6px; font-size:11px; width:82px;" />
+                  <input class="field-inp" id="customMetaVal" placeholder="내용" style="padding:4px 6px; font-size:11px; flex:1;" />
+                  <button class="btn-xs primary" onclick="addCustomMetaField()">추가</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn-xs" onclick="parsePatientInfoFromText()">✨ 본문 정리</button>
+          </div>
         </div>
-        <div class="pt-grid">
-          <div class="pt-field"><label>성명(이니셜)</label><input id="ptName" value="박OO" /></div>
-          <div class="pt-field"><label>등록번호</label><input id="ptRegNo" value="2405-8831" /></div>
-          <div class="pt-field"><label>성별 / 연령</label><input id="ptSexAge" value="여 / 59세" /></div>
-          <div class="pt-field"><label>진료과</label><input id="ptDept" value="혈액내과" /></div>
-          <div class="pt-field"><label>기저질환</label><input id="ptDx" value="다발성골수종, 고혈압 5년" /></div>
-        </div>
+        <div class="meta-strip" id="metaStrip"></div>
       </div>
 
       <!-- FULL-HEIGHT DETAIL NARRATIVE -->
@@ -937,16 +1013,16 @@
         <div class="a4-sec-head">
           <div class="a4-sec-title">1. 상세내용 (임상 경과 · 투약 · 발현 · 처치)</div>
           <div class="a4-sec-tools">
-            <span style="font-size:11px; color:var(--ink-muted);">드래그 후 [채팅에 추가] 가능 · 모든 단계에서 직접 수정 가능</span>
+            <span style="font-size:11px; color:var(--ink-muted);">글 위 파란/주황 제안 클릭 시 즉시 치환·재클릭 시 원복 · 드래그 후 [채팅에 추가]</span>
           </div>
         </div>
         <div class="a4-editor" id="a4DetailEditor" contenteditable="true"
-             data-placeholder="환자 경과, 의심약물/병용약물 투여 시각, 증상 발현 및 처치 내용을 자유롭게 쓰거나 왼쪽 AI 도우미에게 작성을 맡기세요."
+             data-placeholder="빈 A4 용지입니다. 환자 경과·투약 시각·증상 등을 자유롭게 바로 쓰거나 왼쪽 AI 도우미에게 초안 작성을 맡기세요."
              oninput="onA4Input()"></div>
       </div>
 
       <!-- FULL-HEIGHT PHARMACIST OPINION -->
-      <div class="a4-sec">
+      <div class="a4-sec a4-sec-opinion">
         <div class="a4-sec-head">
           <div class="a4-sec-title">2. 약사 검토의견 (인과성 · 중증도 · 재투여 권고)</div>
         </div>
@@ -1001,7 +1077,7 @@
 
 <!-- 2. EVAL DETAIL CHECKLIST MODAL (WHO-UMC / KOREAN V2 / NARANJO / CTCAE) -->
 <div class="modal-backdrop" id="modalEvalDetail">
-  <div class="modal">
+  <div class="modal wide">
     <div class="modal-head">
       <h3 id="evalModalTitle">평가 알고리즘 상세 체크리스트</h3>
       <button class="icon-xs" onclick="closeModal('modalEvalDetail')">✕</button>
@@ -1145,6 +1221,18 @@ const CASES = [
     sexAge: '여 / 59세',
     dept: '혈액내과',
     dx: '다발성골수종, 고혈압 5년',
+    isBlank: false,
+    showMeta: true,
+    showOpinion: true,
+    meta: [
+      { k:'성명', v:'박OO' },
+      { k:'등록번호', v:'2405-8831' },
+      { k:'성별/연령', v:'여/59세' },
+      { k:'진료과', v:'혈액내과' },
+      { k:'기저질환', v:'다발성골수종, 고혈압 5년' },
+      { k:'증상발현일', v:'2026-05-21 18:25' },
+      { k:'최초보고일', v:'2026-05-22' }
+    ],
     suspectedDrug: 'Daratumumab',
     severityRank: 3,
     title: '이상사례 보고서 — 다잘렉스주(Daratumumab) 급성 주입관련반응',
@@ -1245,6 +1333,17 @@ const CASES = [
     sexAge: '남 / 64세',
     dept: '호흡기내과',
     dx: '폐결핵, B형간염 보균(-)',
+    isBlank: false,
+    showMeta: true,
+    showOpinion: true,
+    meta: [
+      { k:'성명', v:'김OO' },
+      { k:'등록번호', v:'2404-1190' },
+      { k:'성별/연령', v:'남/64세' },
+      { k:'진료과', v:'호흡기내과' },
+      { k:'기저질환', v:'폐결핵, HBV(-)' },
+      { k:'증상발현일', v:'2026-05-18' }
+    ],
     suspectedDrug: 'Pyrazinamide · HREZ',
     severityRank: 4,
     title: '이상사례 보고서 — 항결핵제(HREZ) 투여 중 약인성 간손상',
@@ -1305,6 +1404,17 @@ const CASES = [
     sexAge: '여 / 33세',
     dept: '산부인과',
     dx: '제왕절개 분만 후 무통치료',
+    isBlank: false,
+    showMeta: true,
+    showOpinion: true,
+    meta: [
+      { k:'성명', v:'이OO' },
+      { k:'등록번호', v:'2405-0412' },
+      { k:'성별/연령', v:'여/33세' },
+      { k:'진료과', v:'산부인과' },
+      { k:'과거력', v:'제왕절개 분만 후' },
+      { k:'증상발현일', v:'2026-05-11 10:40' }
+    ],
     suspectedDrug: 'Pethidine · Ropivacaine',
     severityRank: 2,
     title: '이상사례 보고서 — 분만 후 경막외 Ropivacaine · Pethidine 어지럼/저혈압',
@@ -1549,6 +1659,11 @@ window.addEventListener('DOMContentLoaded', () => {
     if (pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) {
       pop.classList.remove('open');
     }
+    const mPop = document.getElementById('popMetaAdd');
+    const mBtn = document.getElementById('btnMetaAdd');
+    if (mPop && mPop.classList.contains('open') && !mPop.contains(e.target) && mBtn && !mBtn.contains(e.target)) {
+      mPop.classList.remove('open');
+    }
   });
 });
 
@@ -1559,17 +1674,87 @@ function loadCaseIntoDom(id) {
   document.getElementById('curCaseLabel').textContent = c.shortLabel;
   document.getElementById('a4Title').textContent = c.title;
   document.getElementById('a4Date').textContent = '작성일 ' + c.dateSort;
-  document.getElementById('ptName').value = c.patientName;
-  document.getElementById('ptRegNo').value = c.regNo;
-  document.getElementById('ptSexAge').value = c.sexAge;
-  document.getElementById('ptDept').value = c.dept;
-  document.getElementById('ptDx').value = c.dx;
 
   docHistory = [];
   docRedoStack = [];
+  applySheetModeClasses();
+  renderMetaBar();
   renderA4Content();
   renderRightPanel();
   renderCasePopover();
+}
+
+function applySheetModeClasses() {
+  const c = getCase();
+  const sheet = document.getElementById('a4Sheet');
+  sheet.classList.toggle('blank-mode', !!c.isBlank && curStep < 3);
+  sheet.classList.toggle('hide-meta', !!c.isBlank && !c.showMeta && curStep < 3);
+  sheet.classList.toggle('hide-opinion', !!c.isBlank && !c.showOpinion && curStep < 3);
+}
+
+function toggleBlankBlock(which) {
+  const c = getCase();
+  if (which === 'meta') c.showMeta = !c.showMeta;
+  if (which === 'opinion') c.showOpinion = !c.showOpinion;
+  applySheetModeClasses();
+  if (which === 'meta' && c.showMeta) renderMetaBar();
+}
+
+function renderMetaBar() {
+  const c = getCase();
+  const strip = document.getElementById('metaStrip');
+  if (!strip) return;
+  const list = c.meta || [];
+  strip.innerHTML = list.length ? list.map((m, idx) => `
+    <span class="meta-pill">
+      <span class="meta-k">${escapeHtml(m.k)}</span>
+      <span class="meta-v" contenteditable="true" onblur="updateMetaVal(${idx}, this.innerText)">${escapeHtml(m.v)}</span>
+      <button class="meta-del" onclick="removeMetaItem(${idx})" title="항목 삭제">×</button>
+    </span>
+  `).join('') : `<span style="font-size:11px; color:var(--ink-muted);">등록된 항목 없음 — [+ 항목 추가] 또는 본문 작성 후 [✨ 본문 정리]를 누르세요.</span>`;
+}
+
+function toggleMetaAddPop() {
+  document.getElementById('popMetaAdd').classList.toggle('open');
+}
+
+function addMetaField(k, v) {
+  const c = getCase();
+  c.meta = c.meta || [];
+  const exist = c.meta.find(x => x.k === k);
+  if (exist) exist.v = v;
+  else c.meta.push({ k, v });
+  c.showMeta = true;
+  document.getElementById('popMetaAdd').classList.remove('open');
+  applySheetModeClasses();
+  renderMetaBar();
+  toast(`"${k}" 항목을 추가했습니다.`);
+}
+
+function addCustomMetaField() {
+  const k = document.getElementById('customMetaKey').value.trim();
+  const v = document.getElementById('customMetaVal').value.trim() || '입력';
+  if (!k) { toast('항목명을 입력해 주세요.'); return; }
+  document.getElementById('customMetaKey').value = '';
+  document.getElementById('customMetaVal').value = '';
+  addMetaField(k, v);
+}
+
+function updateMetaVal(idx, val) {
+  const c = getCase();
+  if (c.meta && c.meta[idx]) {
+    c.meta[idx].v = val.trim();
+    if (c.meta[idx].k === '성명') c.patientName = c.meta[idx].v;
+    if (c.meta[idx].k === '등록번호') c.regNo = c.meta[idx].v;
+  }
+}
+
+function removeMetaItem(idx) {
+  const c = getCase();
+  if (c.meta) {
+    c.meta.splice(idx, 1);
+    renderMetaBar();
+  }
 }
 
 function newBlankReport() {
@@ -1580,8 +1765,12 @@ function newBlankReport() {
     dateBadge: '11/29',
     shortLabel: '새 보고서 · 빈 문서',
     patientName: '', regNo: '', sexAge: '', dept: '', dx: '',
+    isBlank: true,
+    showMeta: false,
+    showOpinion: false,
+    meta: [],
     suspectedDrug: '미입력', severityRank: 1,
-    title: '이상사례 보고서 — 새 보고서',
+    title: '',
     rawEmr: '', detail: '', opinion: '',
     fixes: [],
     evalSummary: { who:'미평가 (쓰기 후 리뷰 실행)', kor:'미평가', naranjo:'미평가', ctcae:'미평가', conditions:[], kaersBox:'작성 후 자동 산출', emrBox:'작성 후 자동 산출', doubts:[] },
@@ -1590,7 +1779,8 @@ function newBlankReport() {
   });
   loadCaseIntoDom(newId);
   setStep(1);
-  toast('새 빈 보고서를 열었습니다. ① 쓰기 단계에서 바로 작성하거나 AI 도우미를 사용하세요.');
+  setTimeout(() => document.getElementById('a4DetailEditor').focus(), 60);
+  toast('완전한 빈 A4 페이지를 열었습니다. 자유롭게 바로 작성하세요.');
 }
 
 /* ==================== 3-STEP WORKFLOW (① 쓰기 -> ② 첨삭 -> ③ 리뷰) ==================== */
@@ -1611,12 +1801,13 @@ function setStep(step) {
   } else if (step === 2) {
     nextBtn.textContent = '③ 리뷰 실행 →';
     rubyBtn.style.display = 'inline-flex';
-    rubyBtn.textContent = showRubyInStep ? '순수 편집 보기' : '맞춤법 교정표시 보기';
+    rubyBtn.textContent = showRubyInStep ? '순수 편집 보기' : '글 위 제안 표시';
   } else {
     nextBtn.textContent = '재검토 실행 ↻';
     rubyBtn.style.display = 'inline-flex';
     rubyBtn.textContent = showRubyInStep ? '순수 편집 보기' : '교정 흔적 보기';
   }
+  applySheetModeClasses();
   renderA4Content();
   renderRightPanel();
 }
@@ -1624,7 +1815,7 @@ function setStep(step) {
 function advanceStep() {
   if (curStep === 1) {
     setStep(2);
-    toast('② 첨삭 단계로 이동했습니다. 제안 카드를 누르거나 A4를 직접 고쳐보세요.');
+    toast('② 첨삭 단계로 이동했습니다. 글 위 제안을 눌러 치환하거나 다시 눌러 되돌릴 수 있습니다.');
   } else if (curStep === 2) {
     setStep(3);
     toast('③ 리뷰 완료: 인과성(WHO·한국형·나란조), 타임라인, 문헌 근거를 갱신했습니다.');
@@ -1644,23 +1835,34 @@ function escapeHtml(str) {
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
+function getCleanEditorText(el) {
+  if (!el) return '';
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll('rt').forEach(rt => rt.remove());
+  return (clone.innerText || clone.textContent || '').replace(/\u00a0/g, ' ');
+}
+
 function renderA4Content() {
   const c = getCase();
   const detailEl = document.getElementById('a4DetailEditor');
   const opinionEl = document.getElementById('a4OpinionEditor');
 
   let html = escapeHtml(c.detail);
-  if (curStep >= 2 && showRubyInStep && c.fixes && c.fixes.length) {
+  const useRuby = curStep >= 2 && showRubyInStep && c.fixes && c.fixes.some(fx => !fx.dictAdded);
+  detailEl.classList.toggle('ruby-active', useRuby);
+
+  if (useRuby) {
     c.fixes.forEach(fx => {
       if (fx.dictAdded) return;
       const escOrig = escapeHtml(fx.orig);
+      const escSugg = escapeHtml(fx.sugg);
       if (fx.applied && fx.appliedTo) {
         const escNew = escapeHtml(fx.appliedTo);
-        const rep = `<span class="hl-issue applied" onclick="focusFix('${fx.id}')"><del>${escOrig}</del> <ruby>${escNew}<rt>수정됨</rt></ruby></span>`;
+        const rep = `<span class="hl-issue applied" contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="다시 클릭하면 원문 '${escOrig}'(으)로 되돌립니다"><ruby>${escNew}<rt>✓ 원문: ${escOrig}</rt></ruby></span>`;
         html = html.replace(escNew, rep);
       } else if (html.includes(escOrig)) {
         const cls = fx.type === 'spell' ? 'spell' : 'clinical';
-        const rep = `<span class="hl-issue ${cls}" onclick="focusFix('${fx.id}')">${escOrig}</span>`;
+        const rep = `<span class="hl-issue ${cls}" contenteditable="false" onmousedown="event.preventDefault()" onclick="toggleFixInline('${fx.id}', event)" title="클릭하면 '${escSugg}'(으)로 바로 치환합니다"><ruby>${escOrig}<rt>${escSugg}</rt></ruby></span>`;
         html = html.replace(escOrig, rep);
       }
     });
@@ -1669,10 +1871,18 @@ function renderA4Content() {
   opinionEl.innerHTML = escapeHtml(c.opinion);
 }
 
+function toggleFixInline(id, ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  const c = getCase();
+  const fx = c.fixes.find(x => x.id === id);
+  if (!fx) return;
+  if (fx.applied) undoFix(id);
+  else applyFix(id);
+}
+
 function onA4Input() {
   const c = getCase();
-  // Keep plain text synced without clobbering cursor during live typing
-  const detailText = document.getElementById('a4DetailEditor').innerText;
+  const detailText = getCleanEditorText(document.getElementById('a4DetailEditor'));
   const opinionText = document.getElementById('a4OpinionEditor').innerText;
   if (c.detail !== detailText) {
     pushUndoSnapshot();
@@ -1724,20 +1934,31 @@ function restoreDoc() {
 
 /* ==================== PATIENT INFO AUTO-EXTRACTOR ==================== */
 function parsePatientInfoFromText() {
-  const txt = document.getElementById('a4DetailEditor').innerText + ' ' + document.getElementById('chatInput').value;
+  const txt = getCleanEditorText(document.getElementById('a4DetailEditor')) + ' ' + document.getElementById('chatInput').value;
   if (!txt.trim()) { toast('본문 또는 채팅 입력창에 환자 내용을 먼저 써 주세요.'); return; }
+  const c = getCase();
+  c.meta = c.meta || [];
+  const upsert = (k, v) => {
+    const f = c.meta.find(x => x.k === k);
+    if (f) f.v = v; else c.meta.push({ k, v });
+  };
+  const nameM = txt.match(/([가-힣]{1}[OO○\*]{2}|환자\s*[:：]\s*([가-힣]+))/);
   const regM = txt.match(/(\d{4}-\d{4})/);
   const ageM = txt.match(/(\d{2,3})\s*세/);
   const sexM = txt.match(/(남성|여성|남|여)/);
-  const nameM = txt.match(/([가-힣]{1}[OO○\*]{2}|환자\s*[:：]\s*([가-힣]+))/);
-  if (regM) document.getElementById('ptRegNo').value = regM[1];
+  const dateM = txt.match(/(\d{4}년\s*\d{1,2}월\s*\d{1,2}일)/);
+  if (nameM) { c.patientName = nameM[2] || nameM[1]; upsert('성명', c.patientName); }
+  if (regM) { c.regNo = regM[1]; upsert('등록번호', c.regNo); }
   if (ageM || sexM) {
     const s = sexM ? (sexM[1].startsWith('여') ? '여' : '남') : '여';
     const a = ageM ? ageM[1] + '세' : '';
-    document.getElementById('ptSexAge').value = `${s} / ${a}`.trim();
+    upsert('성별/연령', `${s}/${a}`.replace(/\/$/, ''));
   }
-  if (nameM) document.getElementById('ptName').value = nameM[2] || nameM[1];
-  toast('본문에서 환자 기본정보(성명·등록번호·성별/연령)를 추출해 정리했습니다.');
+  if (dateM) upsert('증상발현일', dateM[1]);
+  c.showMeta = true;
+  applySheetModeClasses();
+  renderMetaBar();
+  toast('본문에서 환자·사례 정보를 추출해 태그로 정리했습니다.');
 }
 
 /* ==================== RIGHT PANEL RENDERER (STEP-AWARE) ==================== */
@@ -2212,25 +2433,263 @@ function openModal(id) {
 }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-/* EVAL DETAIL CHECKLIST MODAL */
+/* EVAL DETAIL CHECKLIST MODAL (OFFICIAL DEFINITIONS + GREEN ✓ / RED ✕) */
+const WHO_OFFICIAL_CATS = [
+  { key:'Certain', title:'확실함 (Certain)', items:[
+    '의약품 등의 투여, 사용과의 인과관계 타당',
+    '다른 의약품이나 수반질환으로 설명할 수 없음',
+    '의약품 투여중단 시 임상적으로 합당한 반응',
+    '의약품 재투여 시 양성반응으로 약물학적 또는 현상학적으로 결정적 사례'
+  ]},
+  { key:'Probable', title:'상당히 확실함 (Probable/likely)', items:[
+    '의약품 등의 투여, 사용과의 인과관계 타당',
+    '다른 의약품이나 수반질환의 가능성 적음',
+    '의약품 투여중단 시 임상적으로 합당한 반응',
+    '의약품의 재투여 정보 없음 (또는 전처치 후 무증상)'
+  ]},
+  { key:'Possible', title:'가능함 (Possible)', items:[
+    '의약품 등의 투여, 사용과의 인과관계 타당',
+    '다른 의약품이나 수반질환에 의한 것으로 설명할 수 있음',
+    '의약품 투여중단에 대한 정보가 부족하거나 불분명함'
+  ]},
+  { key:'Unlikely', title:'가능성 적음 (Unlikely)', items:[
+    '의약품 등의 투여, 사용과의 인과관계가 있을 것 같지 않은 일시적 사례',
+    '다른 의약품이나 수반질환에 의한 것으로 타당한 설명이 가능함'
+  ]},
+  { key:'Conditional', title:'평가곤란 (Conditional/unclassified)', items:[
+    '비정상적 사례 또는 실험치',
+    '적정한 평가를 위해 더 많은 자료가 필요하거나 추가 자료를 검토 중인 경우'
+  ]},
+  { key:'Unassessable', title:'평가불가 (Unassessable/unclassifiable)', items:[
+    '정보가 불충분하거나 상충되어 판단할 수 없고, 자료를 보완하거나 확인할 수 없는 경우'
+  ]}
+];
+
+function getEvalDetailData(c) {
+  if (c.id === 'c1') {
+    return {
+      whoMatched: 'Probable',
+      whoChecks: {
+        Certain: [
+          ['ok', '16:20 주입 시작 → 18:25 발열·오한 발현으로 시간적 선후성 성립'],
+          ['no', '동일 시간대 Velcade 저혈압 가능성(8~12%) 및 기저 고혈압약 병용 존재'],
+          ['ok', '주입 종료·수액 부하 및 대증처치 후 호전 (다만 00:15 지연 저혈압 동반)'],
+          ['no', '2~4차(5/28·6/4·6/11) 전처치 유지 하 무증상으로 재투여 양성 아님']
+        ],
+        Probable: [
+          ['ok', 'Daratumumab 1차 정맥 주입 중 2시간 5분 뒤 급성 발열·오한 발현'],
+          ['ok', '1차 특이 IRR(37%) 양상과 부합해 병용약·기저질환 단독 가능성은 낮음'],
+          ['ok', '투여 종료 및 수액·트라마돌 처치 후 회복'],
+          ['ok', '동일 조건 무전처치 재투여 양성 정보 없음 (2~4차 표준 전처치 완료)']
+        ],
+        Possible: [
+          ['ok', '시간적·약물학적 인과관계 타당'],
+          ['no', '주 의심약물은 다잘렉스주이나 엄격 기준 시 Velcade 설명 여지 잔존'],
+          ['no', '투여 중단 후 경과 및 회복 정보는 충분히 확인됨']
+        ],
+        Unlikely: [
+          ['no', '약물과의 인과관계가 낮다고 보기 어려움 (1차 IRR 라벨 빈도 37%)'],
+          ['no', '질병·타 약물만으로 완전 설명되지 않음']
+        ],
+        Conditional: [['no', '비정상적 단독 실험치 사례가 아님'], ['no', '핵심 투약·발현·회복 시점 확보됨']],
+        Unassessable: [['no', '필수 경과 정보가 확보되어 평가 가능']]
+      },
+      korSummary: '총 9점 → 상당히 확실함 (Probable, 6~11점 구간)',
+      korItems: [
+        ['1. 의약품 투여/사용 후 이상사례 발현까지 시간적 선후관계가 타당한가?', 'ok', '+3점', '16:20 Daratumumab 시작 후 18:25 발현 (+3)'],
+        ['2. 의약품과 관련된 문헌·허가사항에 알려진 유해반응인가?', 'ok', '+2점', 'FDA/식약처 라벨 1차 주입 시 37% IRR 명시 (+2)'],
+        ['3. 의약품 투여 중단 또는 용량 감소 시 증상이 호전되었는가?', 'ok', '+2점', '종료 및 수액·대증처치 후 회복 (+2)'],
+        ['4. 동일 의약품 재투여 시 이상사례가 재발하였는가?', 'no', '0점', '2~4차 전처치 하 무증상 (+0)'],
+        ['5. 기저질환이나 병용약물 등 다른 원인으로 설명될 수 있는가?', 'ok', '+2점', '패혈증 배제되나 Velcade 저혈압 가능성 일부 있어 0점(+2/+0 중 실무 +2)'],
+        ['6. 특이적 진단검사 또는 혈중 약물농도로 인과성이 입증되었는가?', 'na', '0점', '미시행 (Tryptase 채혈 여부 추가 확인 권장)'],
+        ['7. 과거 동일·유사 계열 약물에서 유사 이상사례가 있었는가?', 'na', '0점', '과거 노출력 없음 (초회 투여)'],
+        ['8. 용량 또는 주입속도 변화에 따라 증상 정도가 변하였는가?', 'na', '0점', '1차 증속 중 발현 후 종료로 회복']
+      ],
+      naranjoSummary: '총 6점 → 상당히 확실함 (Probable, 5~8점 구간)',
+      naranjoItems: [
+        ['1. 이 이상사례에 대해 기존에 결론지어진 보고가 있는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '다잘렉스 1차 주입 IRR 37% 확립'],
+        ['2. 의심약물 투여 후 이상사례가 발생하였는가? (예 +2 / 아니오 -1 / 모름 0)', 'ok', '+2점', '16:20 주입 개시 → 18:25 오한·발열'],
+        ['3. 약물 중단 또는 특이 길항제 투여 후 호전되었는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '종료 및 수액 부하·트라마돌 투여 후 회복'],
+        ['4. 동일 약물 재투여 시 이상사례가 다시 나타났는가? (예 +2 / 아니오 -1 / 모름 0)', 'na', '0점', '전처치 유지 하 재투여 완료(무증상 → 0점 처리)'],
+        ['5. 이 약물 외에 이상사례를 일으킬 다른 원인이 있는가? (예 -1 / 아니오 +2 / 모름 0)', 'na', '0점', '보르테조밉 저혈압 가능성 잔존으로 중립 0점'],
+        ['6. 위약 투여 시 이상사례가 재발하였는가? (예 -1 / 아니오 +1 / 모름 0)', 'na', '0점', '미시행 (Not done)'],
+        ['7. 혈액이나 체액에서 독성 농도의 약물이 검출되었는가? (예 +1 / 아니오 0 / 모름 0)', 'na', '0점', '미시행 (Not done)'],
+        ['8. 용량 증가 시 심해지거나 감소 시 덜해졌는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '50cc/hr 증속 과정에서 발현, 후속 조절 시 안정'],
+        ['9. 과거에 동일 또는 유사 약물에 대해 비슷한 반응을 보였는가? (예 +1 / 아니오 0 / 모름 0)', 'no', '0점', '초회 투여로 과거력 없음'],
+        ['10. 객관적 증거에 의해 이상사례가 확인되었는가? (예 +1 / 아니오 0 / 모름 0)', 'ok', '+1점', '체온 37.9℃, 혈압 80/35 mmHg 활력징후 기록 확인']
+      ],
+      ctcaeMatched: 'Grade 3',
+      ctcaeGrades: [
+        ['Grade 1 (경증)', 'no', '무증상 또는 경미한 증상, 중재 불필요', '해당 없음 — 대증 약물 및 수액 부하 필요'],
+        ['Grade 2 (중등증)', 'no', '최소·국소적 비침습 중재 필요 또는 일시 주입 중단·속도감소로 신속 반응', '00:15 BP 80/35 지연 저혈압 동반으로 G2 초과 검토'],
+        ['Grade 3 (중증)', 'ok', '생명에 치명적은 아니나 의학적으로 중요, 수액·전신처치·투약중단 또는 입원/연장 필요', '현재 판정 — T 37.9℃ 오한 + BP 80/35 수액 부하 및 혈압약 조절 필요'],
+        ['Grade 4 (생명 위협)', 'no', '생명을 위협하는 결과, 긴급 중재(승압제·기도삽관 등) 필요', '승압제/집중치료 기록 확인 시 상향, 현재 수액으로 회복'],
+        ['Grade 5 (사망)', 'no', '이상사례와 관련된 사망', '해당 없음']
+      ],
+      saeItems: [
+        ['① 사망 또는 생명에 대한 위협', 'no', '활력징후 회복, 생명 위협 단계 아님'],
+        ['② 입원 또는 입원기간의 연장', 'ok', 'BP 80/35 수액 부하로 입원 경과/관찰 연장 여부 확인 시 SAE 해당 가능'],
+        ['③ 지속적 또는 중대한 장애나 기능저하', 'no', '후유증 없이 완전 회복'],
+        ['④ 선천적 기형 또는 이상', 'no', '해당 없음'],
+        ['⑤ 그 밖의 의학적으로 중요한 상태', 'ok', 'BP 80/35 저혈압 → 15일 신속보고 검토 권장']
+      ]
+    };
+  }
+  const isBlank = !!c.isBlank && !c.detail;
+  return {
+    whoMatched: isBlank ? '' : (c.id === 'c2' || c.id === 'c3' ? 'Probable' : ''),
+    whoChecks: {
+      Certain: [['na','시간적 선후성 검토'],['no','대체 원인 완전 배제 여부 확인'],['na','중단 반응 확인'],['no','재투여 양성 정보 없음']],
+      Probable: [
+        [isBlank?'na':'ok', isBlank?'작성 후 판정':'투여 후 전형적 발현 시점 성립'],
+        [isBlank?'na':'ok', isBlank?'작성 후 판정':'다른 원인보다 의심약 가능성 우위'],
+        [isBlank?'na':'ok', isBlank?'작성 후 판정':'중단/대처 후 회복 확인'],
+        [isBlank?'na':'ok', isBlank?'작성 후 판정':'재투여 정보 없음']
+      ],
+      Possible: [[isBlank?'na':'ok','시간적 관계 성립'],['no','주 의심약 설명력 우위'],['no','중단 후 회복 확인됨']],
+      Unlikely: [['no','인과성 배제 어려움'],['no','타 원인만으로 설명 불가']],
+      Conditional: [['no','추가 자료 검토 필요 여부'],['no','']],
+      Unassessable: [['no','필수 정보 확보 여부']]
+    },
+    korSummary: `${c.evalSummary.kor} (한국형 v2.0 기준: 확실함 ≥12 · 상당히 확실함 6~11 · 가능함 2~5)`,
+    korItems: (c.evalChecklists.kor || []).map(r => [r[0], 'ok', r[1], r[2]]),
+    naranjoSummary: `${c.evalSummary.naranjo} (Naranjo 기준: Definite ≥9 · Probable 5~8 · Possible 1~4)`,
+    naranjoItems: (c.evalChecklists.naranjo || []).map(r => [r[0], 'ok', r[1], r[2]]),
+    ctcaeMatched: c.id === 'c3' ? 'Grade 2' : (isBlank ? '' : 'Grade 3'),
+    ctcaeGrades: [
+      ['Grade 1 (경증)', 'no', '무증상 또는 경미, 중재 불필요', '해당 없음'],
+      ['Grade 2 (중등증)', c.id==='c3'?'ok':'no', '최소·국소적 비침습 중재 필요', c.id==='c3'?'현재 판정 — 수액 300mL 후 신속 회복':''],
+      ['Grade 3 (중증)', c.id==='c2'?'ok':'no', '의학적으로 중요, 투약 중단·입원/연장 필요', c.id==='c2'?'현재 판정 — ALT > 10×ULN 및 전 약물 중단':''],
+      ['Grade 4 (생명 위협)', 'no', '긴급 생명유지 중재 필요', '해당 없음'],
+      ['Grade 5 (사망)', 'no', '이상사례 관련 사망', '해당 없음']
+    ],
+    saeItems: [
+      ['① 사망 또는 생명 위협', 'no', '해당 없음'],
+      ['② 입원 또는 입원기간 연장', c.id==='c2'?'ok':'no', c.id==='c2'?'간수치 급등 추적 및 요법 변경 검토':'해당 없음'],
+      ['③ 지속적·중대한 장애', 'no', '해당 없음'],
+      ['④ 선천적 기형/이상', 'no', '해당 없음'],
+      ['⑤ 의학적으로 중요한 상태', c.id==='c2'?'ok':'no', c.id==='c2'?'DILI로 전 약물 중단 요함':'비중대 정기보고 검토']
+    ]
+  };
+}
+
+function badgeHtml(state) {
+  if (state === 'ok') return `<span class="chk-badge ok" title="충족">✓</span>`;
+  if (state === 'no') return `<span class="chk-badge no" title="미충족">✕</span>`;
+  return `<span class="chk-badge na" title="미시행/해당없음">—</span>`;
+}
+
 function openEvalModal(tab) {
   openModal('modalEvalDetail');
   renderEvalModal(tab);
 }
+
 function renderEvalModal(tab) {
   document.querySelectorAll('#evalModalTabs .m-tab').forEach(t => t.classList.toggle('active', t.dataset.etab === tab));
   const c = getCase();
-  const rows = c.evalChecklists[tab] || [];
-  const titles = { who:'WHO-UMC 인과성 평가 체크리스트', kor:'한국형 알고리즘 v2.0 항목별 채점표', naranjo:'나란조(Naranjo) 알고리즘 10문항 상세', ctcae:'CTCAE v5.0 & 법정 중대성(SAE) 판정 기준' };
+  const d = getEvalDetailData(c);
+  const titles = {
+    who:'WHO-UMC causality categories — 항목별 충족 여부 (✓ / ✕)',
+    kor:'한국형 알고리즘 v2.0 — 8문항 상세 채점표',
+    naranjo:'나란조 (Naranjo) 알고리즘 — 10문항 상세 채점표',
+    ctcae:'CTCAE v5.0 등급 정의 & 법정 중대한 이상사례(SAE) 5기준'
+  };
   document.getElementById('evalModalTitle').textContent = titles[tab];
-  document.getElementById('evalModalBody').innerHTML = `
-    <table class="wide-tbl">
-      <thead><tr><th style="width:36%;">평가 항목</th><th style="width:18%;">판정 / 점수</th><th>임상 근거 및 판단 이유</th></tr></thead>
-      <tbody>
-        ${rows.map(r => `<tr><td><b>${escapeHtml(r[0])}</b></td><td><b>${escapeHtml(r[1])}</b></td><td>${escapeHtml(r[2])}</td></tr>`).join('') || `<tr><td colspan="3">작성 후 리뷰를 실행하면 상세 체크리스트가 채워집니다.</td></tr>`}
-      </tbody>
-    </table>
-  `;
+  const body = document.getElementById('evalModalBody');
+
+  if (tab === 'who') {
+    body.innerHTML = `
+      <div style="font-size:12px; color:var(--ink-soft); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span>공식 WHO-UMC 평가 기준의 세부 조건마다 현재 사례의 충족 여부를 <b style="color:var(--green);">✓(충족)</b> · <b style="color:var(--red);">✕(미충족)</b>로 표시합니다.</span>
+        <span class="lit-role-tag">현재 판정: ${escapeHtml(c.evalSummary.who)}</span>
+      </div>
+      <table class="wide-tbl">
+        <thead><tr><th style="width:28%;">인과성 용어</th><th>공식 평가 기준 및 본 사례 판정 근거</th></tr></thead>
+        <tbody>
+          ${WHO_OFFICIAL_CATS.map(cat => {
+            const matched = cat.key === d.whoMatched;
+            const checks = d.whoChecks[cat.key] || [];
+            return `
+              <tr class="eval-cat-row ${matched ? 'matched' : ''}">
+                <td>
+                  <b>${escapeHtml(cat.title)}</b>
+                  ${matched ? `<br/><span class="lit-role-tag" style="margin-top:4px; display:inline-block;">현재 판정 ✓</span>` : ''}
+                </td>
+                <td>
+                  <div class="crit-list">
+                    ${cat.items.map((txt, idx) => {
+                      const ch = checks[idx] || ['na', ''];
+                      return `
+                        <div class="crit-item">
+                          ${badgeHtml(ch[0])}
+                          <div>
+                            <span>${escapeHtml(txt)}</span>
+                            ${ch[1] ? `<span class="crit-note">${escapeHtml(ch[1])}</span>` : ''}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+  } else if (tab === 'kor' || tab === 'naranjo') {
+    const isKor = tab === 'kor';
+    const items = isKor ? d.korItems : d.naranjoItems;
+    const summary = isKor ? d.korSummary : d.naranjoSummary;
+    body.innerHTML = `
+      <div class="card" style="background:var(--accent-soft); padding:9px 12px;">
+        <strong>${escapeHtml(summary)}</strong>
+      </div>
+      <table class="wide-tbl">
+        <thead><tr><th style="width:7%; text-align:center;">판정</th><th style="width:45%;">공식 평가 항목</th><th style="width:12%;">점수</th><th>본 사례 임상 근거</th></tr></thead>
+        <tbody>
+          ${items.length ? items.map(r => `
+            <tr>
+              <td style="text-align:center;">${badgeHtml(r[1])}</td>
+              <td><b>${escapeHtml(r[0])}</b></td>
+              <td><b>${escapeHtml(r[2])}</b></td>
+              <td>${escapeHtml(r[3])}</td>
+            </tr>
+          `).join('') : `<tr><td colspan="4">본문을 작성한 뒤 리뷰를 실행하면 항목별 ✓/✕ 판정이 채워집니다.</td></tr>`}
+        </tbody>
+      </table>
+    `;
+  } else {
+    body.innerHTML = `
+      <div style="font-size:12px; font-weight:800; color:var(--accent);">1) CTCAE v5.0 중증도 등급 비교</div>
+      <table class="wide-tbl">
+        <thead><tr><th style="width:7%; text-align:center;">해당</th><th style="width:20%;">등급</th><th style="width:36%;">공식 정의</th><th>본 사례 근거</th></tr></thead>
+        <tbody>
+          ${d.ctcaeGrades.map(g => `
+            <tr class="eval-cat-row ${g[1]==='ok' ? 'matched' : ''}">
+              <td style="text-align:center;">${badgeHtml(g[1])}</td>
+              <td><b>${escapeHtml(g[0])}</b></td>
+              <td>${escapeHtml(g[2])}</td>
+              <td>${escapeHtml(g[3])}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+      <div style="font-size:12px; font-weight:800; color:var(--accent); margin-top:4px;">2) 약사법·식약처 법정 중대한 이상사례(SAE) 5대 기준</div>
+      <table class="wide-tbl">
+        <thead><tr><th style="width:7%; text-align:center;">해당</th><th style="width:35%;">법정 중대성 기준</th><th>본 사례 검토 결과</th></tr></thead>
+        <tbody>
+          ${d.saeItems.map(s => `
+            <tr>
+              <td style="text-align:center;">${badgeHtml(s[1])}</td>
+              <td><b>${escapeHtml(s[0])}</b></td>
+              <td>${escapeHtml(s[2])}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
 }
 
 /* REF + DICTIONARY + LLM WIKI MODAL */
@@ -2530,11 +2989,10 @@ function openEvidenceModal() {
 /* KAERS 8-TAB MODAL */
 function renderKaersModal() {
   const c = getCase();
-  const ptName = document.getElementById('ptName').value;
-  const ptReg = document.getElementById('ptRegNo').value;
+  const metaSummary = (c.meta || []).map(m => `${m.k}: ${m.v}`).join(' · ') || '환자정보 미입력';
   document.getElementById('kaersModalBody').innerHTML = `
     <div class="two-col">
-      <div class="card"><div class="mini-box-lbl">탭 1~2 · 보고자 & 환자 정보</div><b>${escapeHtml(ptName)}</b> (${escapeHtml(ptReg)}) · ${escapeHtml(document.getElementById('ptSexAge').value)} · ${escapeHtml(document.getElementById('ptDept').value)}</div>
+      <div class="card"><div class="mini-box-lbl">탭 1~2 · 보고자 & 환자 정보</div>${escapeHtml(metaSummary)}</div>
       <div class="card"><div class="mini-box-lbl">탭 3~4 · 의심약물 & 이상사례(MedDRA)</div><b>${escapeHtml(c.suspectedDrug)}</b> · ${c.meddra.map(m => `${m.ko}(${m.code})`).join(', ')}</div>
     </div>
     <div class="card">
@@ -2584,7 +3042,9 @@ function changePolicy(val) {
 }
 
 function copySection(kind) {
-  const txt = kind === 'detail' ? document.getElementById('a4DetailEditor').innerText : document.getElementById('a4OpinionEditor').innerText;
+  const txt = kind === 'detail'
+    ? getCleanEditorText(document.getElementById('a4DetailEditor'))
+    : document.getElementById('a4OpinionEditor').innerText;
   copyText(txt, kind === 'detail' ? '상세내용을 클립보드에 복사했습니다.' : '검토의견을 클립보드에 복사했습니다.');
 }
 
