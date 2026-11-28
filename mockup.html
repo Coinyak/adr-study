@@ -864,18 +864,21 @@
   .ann.resolved .rt { display: none; }
   .ann.resolved .rb { color: inherit; border-bottom: none; background: rgba(43,122,75,0.11); font-weight: 500; }
 
-  .a4-footer {
-    padding: 8px 20px;
-    background: var(--panel);
-    border-top: 1px solid var(--border);
-    display: flex;
+  .sec-copy-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font: inherit;
+    font-size: 11.2px;
+    font-weight: 600;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    flex: 0 0 auto;
+    gap: 4px;
+    cursor: pointer;
   }
-  .a4-footer .group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sec-copy-btn:hover { background: var(--surface-sub); border-color: var(--border); color: var(--ink); }
 
   /* RIGHT PANE: Full Analysis & Evaluation Cards */
   .pane-right {
@@ -1140,8 +1143,14 @@
     <button type="button" class="icon-ghost" title="로컬 저장" onclick="showToast('로컬 SQLite에 저장되었습니다')">
       <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
     </button>
-    <button type="button" class="icon-ghost" id="btnTopUndo" title="되돌리기">
+    <button type="button" class="icon-ghost" id="btnTopUndo" title="실행 취소 (방금 수정 되돌리기)">
       <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+    </button>
+    <button type="button" class="icon-ghost" id="btnTopRedo" title="다시 실행">
+      <svg class="ico" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+    </button>
+    <button type="button" class="icon-ghost" id="btnReset" title="원본 문구 전체 복원">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
     </button>
     <span class="autosave-pill" id="autoSaveToggle" role="switch" aria-checked="true">
       <span class="autosave-switch"></span>
@@ -1404,7 +1413,13 @@
         <button type="button" class="ctl" id="btnBlankA4" style="padding:4px 9px;font-size:11.6px;" title="빈 A4 용지에 직접 작성하거나 챗봇 작성 테스트">+ 새 빈 A4</button>
         <span class="tag" id="wfAutoTag">자동 감지: 첨삭 · 교차검증</span>
       </div>
-      <span class="save-state" id="saveState">로컬 자동 저장됨 · 방금 전</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="save-state"><span id="saveState">로컬 자동 저장됨</span> · <span id="a4CharCount" class="num">0자</span></span>
+        <button type="button" class="icon-ghost" id="btnCopyAll" title="상세내용·검토의견 전체 복사" style="border:1px solid var(--border);background:var(--surface);padding:3px 8px;">
+          <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>전체 복사</span>
+        </button>
+      </div>
     </div>
 
     <div class="a4-scroll">
@@ -1416,28 +1431,28 @@
 
         <div class="a4-sec-label">
           <span>1. 상세내용 (시간대별 경과)</span>
-          <span class="pane-sub">밑줄 클릭 시 우측 근거 연동</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pane-sub">밑줄 클릭 시 우측 근거 연동</span>
+            <button type="button" class="sec-copy-btn" id="btnCopyNar" title="상세내용만 복사">
+              <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>복사</span>
+            </button>
+          </div>
         </div>
         <div class="a4-prose" id="a4Narrative"></div>
 
         <div class="a4-sec-label">
           <span>2. 검토의견 (평가의견)</span>
-          <span class="pane-sub" id="voiceHint">적용 문체: 내 스타일 (음슴체 핵심)</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pane-sub" id="voiceHint">적용 문체: 내 스타일 (음슴체 핵심)</span>
+            <button type="button" class="sec-copy-btn" id="btnCopyRev" title="검토의견만 복사">
+              <svg class="ico" style="width:12px;height:12px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>복사</span>
+            </button>
+          </div>
         </div>
         <div class="a4-prose" id="a4Review"></div>
       </article>
-    </div>
-
-    <div class="a4-footer">
-      <div class="group">
-        <button type="button" class="ctl" id="btnUndo">방금 취소</button>
-        <button type="button" class="ctl" id="btnReset">원본 복원</button>
-      </div>
-      <div class="group">
-        <button type="button" class="ctl" id="btnCopyNar">상세내용 복사</button>
-        <button type="button" class="ctl" id="btnCopyRev">검토의견 복사</button>
-        <button type="button" class="ctl primary" id="btnKaersModal">KAERS 8탭 도우미</button>
-      </div>
     </div>
   </main>
 
@@ -1858,6 +1873,7 @@
   let attachments = [];
   let resolvedMap = {};
   let undoStack = [];
+  let redoStack = [];
   let customTextMap = {};
 
   const el = id => document.getElementById(id);
@@ -1931,6 +1947,7 @@
         attachments.splice(Number(btn.dataset.rmAtt), 1);
         renderAttachments();
         renderRightContextCard();
+    updateCharCount();
       });
     });
   }
@@ -1943,6 +1960,7 @@
     attachments.push(item);
     renderAttachments();
     renderRightContextCard();
+    updateCharCount();
     closePops();
   }
 
@@ -2145,6 +2163,7 @@
     `;
 
     renderRightContextCard();
+    updateCharCount();
 
     right.querySelectorAll('.issue-item').forEach(card => {
       card.addEventListener('click', e => {
@@ -2241,6 +2260,11 @@
     el('leftBody').scrollTop = el('leftBody').scrollHeight;
   }
 
+  function updateCharCount() {
+    const pureLen = el('a4Narrative').innerText.replace(/\n/g, '').length + el('a4Review').innerText.replace(/\n/g, '').length;
+    el('a4CharCount').textContent = `${pureLen}자`;
+  }
+
   // Direct A4 editing persistence + visual feedback
   function saveDirectA4Edits() {
     if (blankMode) {
@@ -2252,7 +2276,8 @@
         rev: el('a4Review').innerText
       };
     }
-    el('saveState').textContent = '직접 수정 저장됨 · 방금 전';
+    el('saveState').textContent = '직접 수정 저장됨';
+    updateCharCount();
   }
   el('a4Narrative').addEventListener('input', saveDirectA4Edits);
   el('a4Review').addEventListener('input', saveDirectA4Edits);
@@ -2294,6 +2319,7 @@
       attachments = [];
       renderAttachments();
       renderRightContextCard();
+    updateCharCount();
       addChat('user', '첨부한 랩 캡처 이미지와 내 참고자료 기준으로 A4를 재작성·검토해 줘.', snap);
       addChat('bot', `선택된 Vision 모델(<strong>${el('curModelLabel').textContent}</strong>)이 이미지 내 혈압·AST/ALT 수치와 사용자 등록 SOP(1차 주입 IRR 전처치 유지 기준)를 직접 대조해 A4와 우측 근거표·디라벨링 권고에 반영했습니다.`);
       flashA4Sheet();
@@ -2339,6 +2365,7 @@
     attachments = [];
     renderAttachments();
     renderRightContextCard();
+    updateCharCount();
     el('chatInput').value = '';
     el('chatInput').style.height = 'auto';
     if (v.includes('앞으로') || v.includes('고정')) handlePrompt('tone');
@@ -2450,6 +2477,7 @@
     el('btnToggleFolderConn').textContent = '연결 해제';
     el('btnFolderPop').classList.add('connected');
     renderRightContextCard();
+    updateCharCount();
     closePops();
     showToast(`로컬 폴더 연결됨: ${dirName} (${files.length}개 파일)`);
     e.target.value = '';
@@ -2461,6 +2489,7 @@
     el('folderCountBadge').style.display = folderConnected ? 'inline-block' : 'none';
     el('btnToggleFolderConn').textContent = folderConnected ? '연결 해제' : '다시 연결';
     renderRightContextCard();
+    updateCharCount();
     showToast(folderConnected ? '로컬 폴더가 다시 연결되었습니다' : '폴더 연결이 해제되었습니다');
   });
 
@@ -2519,20 +2548,34 @@
 
   function doUndo() {
     const last = undoStack.pop();
-    if (!last) { showToast('취소할 수정 내역이 없습니다'); return; }
+    if (!last) { showToast('실행 취소할 수정 내역이 없습니다'); return; }
+    redoStack.push({ key: last.key, prevText: customTextMap[last.key], prevDone: resolvedMap[last.key] });
     if (last.prevText === undefined) delete customTextMap[last.key];
     else customTextMap[last.key] = last.prevText;
     if (last.prevDone) resolvedMap[last.key] = true;
     else delete resolvedMap[last.key];
     renderAll();
-    showToast('방금 수정이 취소되었습니다');
+    showToast('방금 수정을 실행 취소했습니다');
   }
-  el('btnUndo').addEventListener('click', doUndo);
+  function doRedo() {
+    const next = redoStack.pop();
+    if (!next) { showToast('다시 실행할 내역이 없습니다'); return; }
+    undoStack.push({ key: next.key, prevText: customTextMap[next.key], prevDone: resolvedMap[next.key] });
+    if (next.prevText === undefined) delete customTextMap[next.key];
+    else customTextMap[next.key] = next.prevText;
+    if (next.prevDone) resolvedMap[next.key] = true;
+    else delete resolvedMap[next.key];
+    renderAll();
+    showToast('다시 실행했습니다');
+  }
   el('btnTopUndo').addEventListener('click', doUndo);
+  el('btnTopRedo').addEventListener('click', doRedo);
 
   el('btnReset').addEventListener('click', () => {
     blankMode = false;
     delete userCustomEdit[curCaseId];
+    undoStack = [];
+    redoStack = [];
     Object.keys(resolvedMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete resolvedMap[k]; });
     Object.keys(customTextMap).forEach(k => { if (k.startsWith(curCaseId + ':')) delete customTextMap[k]; });
     renderAll();
@@ -2543,6 +2586,7 @@
     if (blankMode) {
       saveDirectA4Edits();
       renderRightContextCard();
+    updateCharCount();
       showToast('직접 작성하신 A4 본문을 활성 참고자료·정책 기준으로 검증했습니다');
       return;
     }
@@ -2558,6 +2602,18 @@
   el('btnCopyRev').addEventListener('click', () => {
     navigator.clipboard?.writeText(el('a4Review').innerText).catch(() => {});
     showToast('검토의견 복사됨');
+  });
+  el('btnCopyAll').addEventListener('click', () => {
+    const full = `[상세내용]\n${el('a4Narrative').innerText}\n\n[검토의견]\n${el('a4Review').innerText}`;
+    navigator.clipboard?.writeText(full).catch(() => {});
+    showToast('상세내용 · 검토의견 전체 복사됨');
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closePops();
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    }
   });
 
   document.querySelectorAll('[data-theme-pick]').forEach(btn => {
@@ -2612,12 +2668,14 @@
         userRefs[Number(chk.dataset.refToggle)].on = chk.checked;
         renderRefsModal();
         renderRightContextCard();
+    updateCharCount();
       });
     });
     el('refsListBody').querySelectorAll('[data-ref-role]').forEach(sel => {
       sel.addEventListener('change', () => {
         userRefs[Number(sel.dataset.refRole)].role = sel.value;
         renderRightContextCard();
+    updateCharCount();
         showToast(`역할 변경됨: ${ROLE_LABELS[sel.value]}`);
       });
     });
@@ -2626,6 +2684,7 @@
         userRefs.splice(Number(btn.dataset.refDel), 1);
         renderRefsModal();
         renderRightContextCard();
+    updateCharCount();
       });
     });
   }
@@ -2644,6 +2703,7 @@
     if (e.target.files?.length) {
       renderRefsModal();
       renderRightContextCard();
+    updateCharCount();
       showToast(`${e.target.files.length}개 참고자료가 등록되었습니다`);
     }
     e.target.value = '';
@@ -2659,6 +2719,7 @@
     el('newRefDesc').value = '';
     renderRefsModal();
     renderRightContextCard();
+    updateCharCount();
     showToast(`참고자료 등록됨 (${ROLE_LABELS[role]})`);
   });
 
@@ -2688,7 +2749,7 @@
     });
     openModal('modalKaers');
   }
-  [el('btnKaersModal'), el('btnRibKaers'), el('tabKaers')].forEach(b => b.addEventListener('click', openKaersModal));
+  [el('btnRibKaers'), el('tabKaers')].forEach(b => b.addEventListener('click', openKaersModal));
 
   // Modal 4: LLM Provider Switch
   el('llmProviderTabs').querySelectorAll('[data-prov]').forEach(btn => {
