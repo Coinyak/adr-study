@@ -952,12 +952,162 @@
     line-height: 1.45;
   }
 
-  .tl-row { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 8px; margin: 5px 0; font-size: 11px; }
-  .tl-label { color: var(--ink-soft); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tl-track { height: 14px; background: var(--surface-sub); border-radius: 999px; position: relative; overflow: hidden; }
-  .tl-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: var(--accent); opacity: 0.85; }
-  .tl-bar.con { background: #94a3b8; opacity: 0.7; }
-  .tl-bar.ev { background: var(--red); opacity: 0.88; }
+  /* Precision Date & Timestamp Clinical Timeline */
+  .tl-wrap { position: relative; padding-top: 17px; margin-top: 2px; }
+  .tl-axis {
+    position: relative;
+    height: 17px;
+    border-bottom: 1px solid var(--border-strong);
+    margin-bottom: 8px;
+    font-size: 9.8px;
+    color: var(--ink-muted);
+  }
+  .tl-tick {
+    position: absolute;
+    bottom: 2px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-tick.first { transform: translateX(0); }
+  .tl-tick.last { transform: translateX(-100%); }
+  .tl-tracks { position: relative; }
+  .tl-onset-line {
+    position: absolute;
+    top: -4px;
+    bottom: 0;
+    width: 0;
+    border-left: 1.5px dashed var(--red);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .tl-onset-tag {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1px solid #f2c2c2;
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 0 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    z-index: 5;
+  }
+  .tl-item { margin-bottom: 8px; position: relative; z-index: 2; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+    font-size: 11px;
+  }
+  .tl-item-name {
+    font-weight: 650;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tl-role {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--surface-sub);
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    flex: 0 0 auto;
+  }
+  .tl-role.r-sus { background: var(--accent-soft); color: var(--accent); border-color: #c8d6eb; }
+  .tl-role.r-ev { background: var(--red-bg); color: var(--red); border-color: #f2c2c2; }
+  .tl-role.r-alt { background: var(--amber-bg); color: #8c5a0d; border-color: #ecd7a3; }
+  .tl-item-time { font-size: 10.2px; color: var(--ink-soft); white-space: nowrap; flex: 0 0 auto; }
+  .tl-track {
+    height: 14px;
+    background: var(--surface-sub);
+    border-radius: 6px;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .tl-gridline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dotted var(--border-strong);
+    pointer-events: none;
+  }
+  .tl-bar {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    border-radius: 4px;
+    background: var(--accent);
+    opacity: 0.9;
+    min-width: 4px;
+  }
+  .tl-bar.con { background: #94a3b8; opacity: 0.72; }
+  .tl-bar.after { background: #cbd5e1; border: 1px dashed #94a3b8; opacity: 0.8; }
+  .tl-bar.ev { background: var(--red); opacity: 0.85; }
+  .tl-bar.alt { background: #d69e2e; opacity: 0.82; }
+  .tl-shot {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    border-radius: 1.5px;
+    background: var(--accent);
+    border: 1.5px solid var(--surface);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 6;
+    transition: transform 0.12s;
+  }
+  .tl-shot.con { background: #64748b; }
+  .tl-shot:hover, .tl-shot.active {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.25);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-pin {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--red);
+    cursor: pointer;
+    z-index: 7;
+    transition: transform 0.12s, background 0.12s;
+  }
+  .tl-pin.alt { border-color: var(--amber); }
+  .tl-pin:hover, .tl-pin.active {
+    transform: translate(-50%, -50%) scale(1.25);
+    background: var(--accent);
+    border-color: #fff;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-detail {
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    font-size: 11.2px;
+    color: var(--ink-soft);
+    line-height: 1.42;
+  }
+  .tl-detail strong { color: var(--ink); margin-right: 5px; }
+  .tl-foot { margin-top: 6px; font-size: 10.7px; color: var(--ink-muted); line-height: 1.4; }
 
   .issue-item {
     border: 1px solid var(--border);
@@ -1657,6 +1807,17 @@
   </div>
 </div>
 
+<!-- MODAL 6: Expanded Clinical Timeline & Chronological Table -->
+<div class="modal-backdrop" id="modalTimeline">
+  <div class="modal" style="max-width:860px;">
+    <div class="modal-head">
+      <h3 id="tlModalTitle">투약 · 증상 · 검사치 정밀 타임라인</h3>
+      <button type="button" class="mini-btn" data-close>닫기</button>
+    </div>
+    <div class="modal-body" id="tlModalBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1710,12 +1871,62 @@
       },
       labeling: { report: 'KAERS 보고: 의심약 다잘렉스주 (15일 신속보고 검토)', emr: 'EMR 라벨링: 영구 금기 X → 1차 주입 특이 IRR (이후 3회 무증상, 표준 전처치 유지)' },
       doubt: '확인 필요 의문점: 00:15 BP 80/35 재발 시 Tryptase 채혈 여부 미기재 · 다잘렉스주 제조번호(Lot) 확인 권장(바이오의약품).',
-      timeline: [
-        { label: 'Daratumumab', cls: '', left: 12, width: 58 },
-        { label: 'Bortezomib SC', cls: 'con', left: 5, width: 6 },
-        { label: '경구 병용 4종', cls: 'con', left: 42, width: 52 },
-        { label: '오한·저혈압·IRR', cls: 'ev', left: 28, width: 46 }
-      ],
+      timeline: {
+        rangeStart: '2026-05-21T15:00',
+        rangeEnd: '2026-05-22T02:00',
+        onsetAt: '2026-05-21T18:25',
+        onsetLabel: '발현 5/21 18:25',
+        ticks: [
+          { at: '2026-05-21T15:00', lbl: '5/21 15:00' },
+          { at: '2026-05-21T18:00', lbl: '18:00' },
+          { at: '2026-05-21T21:00', lbl: '21:00' },
+          { at: '2026-05-22T00:00', lbl: '5/22 00:00' },
+          { at: '2026-05-22T02:00', lbl: '02:00' }
+        ],
+        tracks: [
+          {
+            name: 'Daratumumab IV', role: '의심', roleCls: 'r-sus', cls: '',
+            timeText: '5/21 16:20 ~ 23:30',
+            bars: [{ start: '2026-05-21T16:20', end: '2026-05-21T23:30' }]
+          },
+          {
+            name: 'Bortezomib · Dexa', role: '단회', roleCls: '', cls: 'con',
+            timeText: '5/21 15:30 · 15:45 ◆',
+            shots: [
+              { at: '2026-05-21T15:30', lbl: '5/21 15:30', note: 'Bortezomib 1.94mg SC 단회 투여 (급성 IRR 비전형)' },
+              { at: '2026-05-21T15:45', lbl: '5/21 15:45', note: 'Dexamethasone 20mg IV 표준 전처치' }
+            ]
+          },
+          {
+            name: '경구 병용 4종', role: '발현 후', roleCls: '', cls: 'after',
+            timeText: '5/21 20:00 ~ 21:00',
+            bars: [{ start: '2026-05-21T20:00', end: '2026-05-21T21:00' }],
+            pins: [{ at: '2026-05-21T20:00', lbl: '5/21 20:00', note: '18:25 첫 발현 이후 복용 시작 → 선후관계상 배제' }]
+          },
+          {
+            name: '오한·저혈압·IRR', role: '이상반응', roleCls: 'r-ev', cls: 'ev',
+            timeText: '5/21 18:25 ~ 5/22 01:30',
+            bars: [{ start: '2026-05-21T18:25', end: '2026-05-22T01:30' }],
+            pins: [
+              { at: '2026-05-21T18:25', lbl: '5/21 18:25', note: 'T 37.9℃ · 오한 발현 → Tramadol 50mg IV 후 호전' },
+              { at: '2026-05-21T21:15', lbl: '5/21 21:15', note: 'BP 92/47 mmHg · SpO2 91% 저혈압 발생' },
+              { at: '2026-05-22T00:15', lbl: '5/22 00:15', note: 'BP 80/35 · SpO2 93% · 코막힘 재발 (CTCAE G3 근거)' },
+              { at: '2026-05-22T01:30', lbl: '5/22 01:30', note: 'NS 1L · Hydrocortisone 100mg · O2 1L 후 회복' }
+            ]
+          }
+        ],
+        footer: '기저: 고혈압 5년 · 재투여(5/28 · 6/4 · 6/11) 모두 무증상',
+        log: [
+          { at: '5/21 15:30', kind: '병용 단회', what: 'Bortezomib 1.94mg SC 투여' },
+          { at: '5/21 15:45', kind: '전처치', what: 'Dexamethasone 20mg IV 투여' },
+          { at: '5/21 16:20', kind: '의심약 시작', what: '다잘렉스주(daratumumab) 881.6mg IV (50cc/hr→증속)' },
+          { at: '5/21 18:25', kind: '첫 발현', what: 'T 37.9℃, 오한 발생 → Tramadol 50mg IV 후 호전' },
+          { at: '5/21 20:00', kind: '발현 후 병용', what: '경구 병용 4종 복용 (18:25 이후라 배제)' },
+          { at: '5/21 21:15', kind: '경과 악화', what: 'BP 92/47, SpO2 91% 발생' },
+          { at: '5/22 00:15', kind: '재발 (G3)', what: 'BP 80/35, SpO2 93%, 코막힘 재발 → NS 1L·Hydrocortisone·O2 후 회복' },
+          { at: '5/28 · 6/4 · 6/11', kind: '추적 재투여', what: '동일 약제 재투여 시 특이 증상 없음' }
+        ]
+      },
       narrativeParts: [
         '59/F (기저질환: 고혈압 5년, 다발골수종 첫 항암). 5/21 15:30 Bortezomib 1.94mg SC, 15:45 Dexamethasone 20mg IV 후 16:20 다잘렉스주(daratumumab) 881.6mg IV(50cc/hr→증속) 시작함. 18:25 T 37.9℃, 오한 발현하여 Tramadol 50mg IV 투여 후 호전됨. ',
         { id: 'i1', cls: 'c-amber', rt: 'CTCAE G3 재발 근거', text: '21:15 BP 92/47, SpO2 91% 발생 후 5/22 00:15 BP 80/35, SpO2 93%, 코막힘 재발' },
@@ -1766,12 +1977,54 @@
       },
       labeling: { report: 'KAERS 보고: Serious (기타 의학적 중요) · 15일 신속보고 대상', emr: 'EMR 라벨링: Pyrazinamide 간독성 주의 (EMB·RFP·INH 단계 재개 시 내약)' },
       doubt: '확인 필요 의문점: 한약·건강기능식품 복용력(국내 DILI 42%) 확인 여부 및 ALP 수치(R-ratio 계산용) 미기재.',
-      timeline: [
-        { label: 'HREZ 4제', cls: '', left: 8, width: 32 },
-        { label: 'Lansoprazole', cls: 'con', left: 8, width: 52 },
-        { label: 'EMB+LFX+R+H', cls: 'con', left: 54, width: 42 },
-        { label: 'AST 319 / ALT 173', cls: 'ev', left: 26, width: 28 }
-      ],
+      timeline: {
+        rangeStart: '2026-04-15T00:00',
+        rangeEnd: '2026-05-20T23:59',
+        onsetAt: '2026-04-24T09:00',
+        onsetLabel: '발현 4/24',
+        ticks: [
+          { at: '2026-04-15T00:00', lbl: '4/15' },
+          { at: '2026-04-24T09:00', lbl: '4/24' },
+          { at: '2026-04-28T09:00', lbl: '4/28' },
+          { at: '2026-05-06T09:00', lbl: '5/06' },
+          { at: '2026-05-20T23:59', lbl: '5/20' }
+        ],
+        tracks: [
+          {
+            name: 'HREZ 4제 (PZA 포함)', role: '의심', roleCls: 'r-sus', cls: '',
+            timeText: '4/15 ~ 4/28 중단',
+            bars: [{ start: '2026-04-15T09:00', end: '2026-04-28T18:00' }]
+          },
+          {
+            name: 'Lansoprazole 15mg', role: '유지 배제', roleCls: '', cls: 'con',
+            timeText: '4/15 ~ 5/20 지속',
+            bars: [{ start: '2026-04-15T09:00', end: '2026-05-20T18:00' }]
+          },
+          {
+            name: 'EMB+LFX→RFP→INH', role: 'PZA 제외 재개', roleCls: '', cls: 'con',
+            timeText: '5/06 ~ 5/20 단계증량',
+            bars: [{ start: '2026-05-06T09:00', end: '2026-05-20T18:00' }]
+          },
+          {
+            name: '간수치 (AST/ALT)', role: '이상반응', roleCls: 'r-ev', cls: 'ev',
+            timeText: '4/24 급상승 → 5/06 정상화',
+            bars: [{ start: '2026-04-24T09:00', end: '2026-05-06T09:00' }],
+            pins: [
+              { at: '2026-04-15T09:00', lbl: '4/15', note: '기저 AST/ALT 31/18 IU/L (HREZ 4제 시작)' },
+              { at: '2026-04-24T09:00', lbl: '4/24', note: 'AST 319 (8×ULN, G3) / ALT 173 (4.3×ULN, G2) 상승' },
+              { at: '2026-04-28T18:00', lbl: '4/28', note: 'HREZ 4제 전면 중단 (UDCA·LOLA 투여)' },
+              { at: '2026-05-06T09:00', lbl: '5/06', note: 'Lansoprazole 유지 중 AST/ALT 31/39 정상화' }
+            ]
+          }
+        ],
+        footer: '기저: 만성 B형간염(Tenofovir 2019.11~ 유지) · PZA 제외 재투여 정상 유지',
+        log: [
+          { at: '4/15', kind: '투약 시작', what: 'HREZ 4제 + Lansoprazole 15mg 시작 (기저 AST/ALT 31/18)' },
+          { at: '4/24', kind: '간독성 발현', what: 'AST 319(8×ULN), ALT 173(4.3×ULN) 상승 (투약 9일차)' },
+          { at: '4/28', kind: '중단 (Dechallenge)', what: 'HREZ 4제 중단 (Lansoprazole은 유지)' },
+          { at: '5/06', kind: '회복 · 재개', what: 'AST/ALT 31/39 정상화 확인 후 EMB+LFX → RFP → INH 단계 재개(PZA 제외)' }
+        ]
+      },
       narrativeParts: [
         '57/F (만성 B형간염으로 2019.11~ Tenofovir 25mg 복용 중). 4/15 폐결핵으로 HREZ 4제 및 Lansoprazole 15mg 시작(기저 AST/ALT 31/18). 4/24 ',
         { id: 'i1', cls: 'c-red', rt: 'AST 8×(G3) · ALT 4.3×(G2)', text: 'AST/ALT 모두 5배 초과 상승(319/173)' },
@@ -1818,11 +2071,59 @@
       },
       labeling: { report: 'KAERS 보고: 자발보고 접수 시 Unlikely/Possible 기록', emr: 'EMR 라벨링: Pethidine 알레르기/부작용 라벨 등록 비권고 (산후 출혈이 주원인)' },
       doubt: '반대 가설(Devil\'s Advocate) 경고: 02:30 재시작한 경막외마취 국소마취제 Ropivacaine(교감신경 차단 저혈압) 언급이 본문에서 누락되었습니다.',
-      timeline: [
-        { label: '경막외(F+R)', cls: 'con', left: 10, width: 42 },
-        { label: 'Pethidine 단회', cls: '', left: 32, width: 5 },
-        { label: '질출혈·Hb 6.3', cls: 'ev', left: 24, width: 68 }
-      ],
+      timeline: {
+        rangeStart: '2026-06-21T00:00',
+        rangeEnd: '2026-06-22T09:00',
+        onsetAt: '2026-06-21T03:10',
+        onsetLabel: '발현 6/21 03:10',
+        ticks: [
+          { at: '2026-06-21T00:00', lbl: '6/21 00:00' },
+          { at: '2026-06-21T06:00', lbl: '06:00' },
+          { at: '2026-06-21T12:00', lbl: '12:00' },
+          { at: '2026-06-22T00:00', lbl: '6/22 00:00' },
+          { at: '2026-06-22T09:00', lbl: '09:00' }
+        ],
+        tracks: [
+          {
+            name: 'Pethidine 50mg IV', role: '의심 단회', roleCls: 'r-sus', cls: '',
+            timeText: '6/21 03:00 단회 ◆',
+            shots: [{ at: '2026-06-21T03:00', lbl: '6/21 03:00', note: '단회 IV 투여 (중단 평가 불가 · 반감기 3~4h)' }]
+          },
+          {
+            name: '경막외 (Fentanyl+Ropi)', role: '교감차단', roleCls: '', cls: 'con',
+            timeText: '6/21 02:30 ~ 12:00',
+            bars: [{ start: '2026-06-21T02:30', end: '2026-06-21T12:00' }],
+            pins: [{ at: '2026-06-21T02:30', lbl: '6/21 02:30', note: '무통주사(Fentanyl+Ropivacaine) 재시작 — 저혈압 핵심 원인' }]
+          },
+          {
+            name: '산후 질출혈 · Hb↓ · BP↓', role: '대체원인', roleCls: 'r-alt', cls: 'alt',
+            timeText: '6/21 00:09 ~ 6/22 08:00',
+            bars: [{ start: '2026-06-21T00:09', end: '2026-06-22T08:00' }],
+            pins: [
+              { at: '2026-06-21T02:30', lbl: '6/21 02:30', note: '중등도 질출혈·혈종 제거, BP 94/69 (입원 Hb 11.5)', alt: true },
+              { at: '2026-06-21T04:00', lbl: '6/21 04:00', note: 'BP 89/60 mmHg 하락 지속', alt: true },
+              { at: '2026-06-21T07:30', lbl: '6/21 07:30', note: 'BP 69/42 mmHg 저혈압 쇼크 악화 · 08:00 Hb 7.9', alt: true },
+              { at: '2026-06-22T06:00', lbl: '6/22 06:00', note: 'Hb 6.3 g/dL → 2회 수혈 시행 (지배적 대체원인)', alt: true }
+            ]
+          },
+          {
+            name: '어지러움', role: '이상반응', roleCls: 'r-ev', cls: 'ev',
+            timeText: '6/21 03:10 ~ 04:00',
+            bars: [{ start: '2026-06-21T03:10', end: '2026-06-21T04:00' }],
+            pins: [{ at: '2026-06-21T03:10', lbl: '6/21 03:10', note: '투여 10분 후 어지러움 호소 → NS 1L 수액 후 호전' }]
+          }
+        ],
+        footer: '입원 기저: Hb 11.5, BP 109/61 · 분만 후 급성 실혈(Hb 6.3)이 주원인',
+        log: [
+          { at: '6/21 00:09', kind: '분만', what: '질식 분만 (입원 시 Hb 11.5, BP 109/61)' },
+          { at: '6/21 02:30', kind: '출혈·무통', what: '중등도 질출혈·외음부 혈종 제거, BP 94/69 · 경막외(F+R) 재시작' },
+          { at: '6/21 03:00', kind: '의심 단회', what: 'Pethidine 50mg IV 1회 투여' },
+          { at: '6/21 03:10', kind: '증상 발현', what: '어지러움 호소 → NS 1L 수액 후 호전' },
+          { at: '6/21 04:00', kind: '혈압 저하', what: 'BP 89/60 mmHg' },
+          { at: '6/21 07:30~08:00', kind: '악화', what: 'BP 69/42 mmHg, Hb 7.9 g/dL 하락' },
+          { at: '6/22', kind: '빈혈·수혈', what: 'Hb 6.3 g/dL 확인 → 2회 농축적혈구 수혈 시행' }
+        ]
+      },
       narrativeParts: [
         '30/F (임신 37+6주 PROM, 입원 시 Hb 11.5, BP 109/61). 6/21 00:09 분만 후 02:30 중등도 질출혈·외음부 혈종 제거, BP 94/69-HR 94 측정되며 ',
         { id: 'i1', cls: 'c-amber', rt: 'Ropivacaine 저혈압 누락 주의', text: '무통주사(Fentanyl) 재시작' },
@@ -1947,7 +2248,6 @@
         attachments.splice(Number(btn.dataset.rmAtt), 1);
         renderAttachments();
         renderRightContextCard();
-    updateCharCount();
       });
     });
   }
@@ -1960,7 +2260,6 @@
     attachments.push(item);
     renderAttachments();
     renderRightContextCard();
-    updateCharCount();
     closePops();
   }
 
@@ -2014,6 +2313,120 @@
     `;
     const qBtn = document.getElementById('btnQuickOpenRefs');
     if (qBtn) qBtn.addEventListener('click', () => { renderRefsModal(); openModal('modalRefs'); });
+  }
+
+  function renderTimelineHtml(tl, detailId) {
+    const startMs = new Date(tl.rangeStart).getTime();
+    const endMs = new Date(tl.rangeEnd).getTime();
+    const span = Math.max(1, endMs - startMs);
+    const pct = iso => Math.max(0, Math.min(100, ((new Date(iso).getTime() - startMs) / span) * 100));
+
+    const tickPos = tl.ticks.map(t => pct(t.at));
+    const onsetPct = pct(tl.onsetAt);
+    const onsetTagLeft = Math.max(14, Math.min(86, onsetPct));
+
+    const firstPin = (tl.tracks.flatMap(tr => tr.pins || tr.shots || []))[0];
+    const defaultDetail = firstPin
+      ? `<strong class="mono">${firstPin.lbl}</strong><span>${firstPin.note}</span>`
+      : `<span>시점 마커(◆ / ●)를 클릭해 상세 수치·시각을 확인하세요</span>`;
+
+    return `
+      <div class="tl-wrap">
+        <div class="tl-onset-tag mono" style="left:${onsetTagLeft.toFixed(1)}%;">${tl.onsetLabel}</div>
+        <div class="tl-axis">
+          ${tl.ticks.map((t, i) => {
+            const cls = i === 0 ? 'first' : (i === tl.ticks.length - 1 ? 'last' : '');
+            return `<span class="tl-tick ${cls}" style="left:${tickPos[i].toFixed(2)}%;">${t.lbl}</span>`;
+          }).join('')}
+        </div>
+        <div class="tl-tracks">
+          <div class="tl-onset-line" style="left:${onsetPct.toFixed(2)}%;"></div>
+          ${tl.tracks.map(tr => {
+            const barsHtml = (tr.bars || []).map(b => {
+              const l = pct(b.start);
+              const r = pct(b.end);
+              const w = Math.max(1.8, r - l);
+              return `<div class="tl-bar ${tr.cls}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%;"></div>`;
+            }).join('');
+            const shotsHtml = (tr.shots || []).map(s => `
+              <button type="button" class="tl-shot ${tr.cls}" style="left:${pct(s.at).toFixed(2)}%;" data-tl-lbl="${s.lbl}" data-tl-note="${s.note.replace(/"/g, '&quot;')}" title="${s.lbl} · ${s.note}"></button>
+            `).join('');
+            const pinsHtml = (tr.pins || []).map((p, idx) => `
+              <button type="button" class="tl-pin ${p.alt ? 'alt' : ''} ${idx === 0 && tr.cls === 'ev' ? 'active' : ''}" style="left:${pct(p.at).toFixed(2)}%;" data-tl-lbl="${p.lbl}" data-tl-note="${p.note.replace(/"/g, '&quot;')}" title="${p.lbl} · ${p.note}"></button>
+            `).join('');
+            const gridsHtml = tickPos.slice(1, -1).map(gp => `<div class="tl-gridline" style="left:${gp.toFixed(2)}%;"></div>`).join('');
+            return `
+              <div class="tl-item">
+                <div class="tl-item-meta">
+                  <span class="tl-item-name">
+                    <span>${tr.name}</span>
+                    <span class="tl-role ${tr.roleCls || ''}">${tr.role}</span>
+                  </span>
+                  <span class="tl-item-time mono num">${tr.timeText}</span>
+                </div>
+                <div class="tl-track">
+                  ${gridsHtml}
+                  ${barsHtml}
+                  ${shotsHtml}
+                  ${pinsHtml}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="tl-detail" id="${detailId}">${defaultDetail}</div>
+        <div class="tl-foot">${tl.footer}</div>
+      </div>
+    `;
+  }
+
+  function bindTimelinePins(container, detailId) {
+    const box = document.getElementById(detailId);
+    if (!box) return;
+    const markers = container.querySelectorAll('.tl-pin, .tl-shot');
+    markers.forEach(mk => {
+      const update = () => {
+        markers.forEach(m => m.classList.remove('active'));
+        mk.classList.add('active');
+        box.innerHTML = `<strong class="mono">${mk.dataset.tlLbl}</strong><span>${mk.dataset.tlNote}</span>`;
+      };
+      mk.addEventListener('click', update);
+      mk.addEventListener('mouseenter', update);
+    });
+  }
+
+  function openTimelineModal() {
+    const c = CASES[curCaseId];
+    el('tlModalTitle').textContent = `${c.title} — 투약·증상 정밀 타임라인`;
+    el('tlModalBody').innerHTML = `
+      <div class="soft-card" style="margin-bottom:12px;">
+        <div class="card-head">
+          <span class="card-title">날짜·시각 비례 타임라인</span>
+          <span class="card-meta">◆ 단회 주사 · ● 주요 시점 · 점선 첫 발현</span>
+        </div>
+        ${renderTimelineHtml(c.timeline, 'tlDetailModal')}
+      </div>
+      <div class="soft-card">
+        <div class="card-head">
+          <span class="card-title">시간대별 경과 상세표 (EMR 순서)</span>
+          <span class="card-meta mono">${c.timeline.log.length}건</span>
+        </div>
+        <table class="mini-tbl">
+          <thead><tr><th style="width:128px;">날짜 · 시각</th><th style="width:94px;">구분</th><th>임상 경과 및 검사치</th></tr></thead>
+          <tbody>
+            ${c.timeline.log.map(row => `
+              <tr>
+                <td class="mono num"><strong>${row.at}</strong></td>
+                <td><span class="tl-role">${row.kind}</span></td>
+                <td>${row.what}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    bindTimelinePins(el('tlModalBody'), 'tlDetailModal');
+    openModal('modalTimeline');
   }
 
   function renderAll() {
@@ -2095,17 +2508,15 @@
         <div class="issue-help" style="margin-top:8px;color:var(--ink-soft);"><strong>의문점:</strong> ${c.doubt}</div>
       </div>
 
-      <div class="soft-card">
+      <div class="soft-card" id="timelineCard">
         <div class="card-head">
-          <span class="card-title">미니 시각 타임라인</span>
-          <span class="card-meta">투약 vs 발현</span>
-        </div>
-        ${c.timeline.map(t => `
-          <div class="tl-row">
-            <span class="tl-label">${t.label}</span>
-            <div class="tl-track"><div class="tl-bar ${t.cls}" style="left:${t.left}%;width:${t.width}%;"></div></div>
+          <span class="card-title">정밀 날짜·시각 타임라인</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="card-meta">◆ 단회 · ● 시점</span>
+            <button type="button" class="mini-btn" id="btnExpandTimeline">크게 보기</button>
           </div>
-        `).join('')}
+        </div>
+        ${renderTimelineHtml(c.timeline, 'tlDetailSide')}
       </div>
 
       <div class="soft-card">
@@ -2163,7 +2574,6 @@
     `;
 
     renderRightContextCard();
-    updateCharCount();
 
     right.querySelectorAll('.issue-item').forEach(card => {
       card.addEventListener('click', e => {
@@ -2227,6 +2637,12 @@
         showToast(`복사됨: ${btn.dataset.copyTxt}`);
       });
     });
+
+    updateCharCount();
+    const tlCard = el('timelineCard');
+    if (tlCard) bindTimelinePins(tlCard, 'tlDetailSide');
+    const expBtn = el('btnExpandTimeline');
+    if (expBtn) expBtn.addEventListener('click', openTimelineModal);
   }
 
   function focusIssue(id, targetSide) {
@@ -2319,7 +2735,6 @@
       attachments = [];
       renderAttachments();
       renderRightContextCard();
-    updateCharCount();
       addChat('user', '첨부한 랩 캡처 이미지와 내 참고자료 기준으로 A4를 재작성·검토해 줘.', snap);
       addChat('bot', `선택된 Vision 모델(<strong>${el('curModelLabel').textContent}</strong>)이 이미지 내 혈압·AST/ALT 수치와 사용자 등록 SOP(1차 주입 IRR 전처치 유지 기준)를 직접 대조해 A4와 우측 근거표·디라벨링 권고에 반영했습니다.`);
       flashA4Sheet();
@@ -2365,7 +2780,6 @@
     attachments = [];
     renderAttachments();
     renderRightContextCard();
-    updateCharCount();
     el('chatInput').value = '';
     el('chatInput').style.height = 'auto';
     if (v.includes('앞으로') || v.includes('고정')) handlePrompt('tone');
@@ -2477,7 +2891,6 @@
     el('btnToggleFolderConn').textContent = '연결 해제';
     el('btnFolderPop').classList.add('connected');
     renderRightContextCard();
-    updateCharCount();
     closePops();
     showToast(`로컬 폴더 연결됨: ${dirName} (${files.length}개 파일)`);
     e.target.value = '';
@@ -2489,7 +2902,6 @@
     el('folderCountBadge').style.display = folderConnected ? 'inline-block' : 'none';
     el('btnToggleFolderConn').textContent = folderConnected ? '연결 해제' : '다시 연결';
     renderRightContextCard();
-    updateCharCount();
     showToast(folderConnected ? '로컬 폴더가 다시 연결되었습니다' : '폴더 연결이 해제되었습니다');
   });
 
@@ -2586,7 +2998,6 @@
     if (blankMode) {
       saveDirectA4Edits();
       renderRightContextCard();
-    updateCharCount();
       showToast('직접 작성하신 A4 본문을 활성 참고자료·정책 기준으로 검증했습니다');
       return;
     }
@@ -2668,14 +3079,12 @@
         userRefs[Number(chk.dataset.refToggle)].on = chk.checked;
         renderRefsModal();
         renderRightContextCard();
-    updateCharCount();
       });
     });
     el('refsListBody').querySelectorAll('[data-ref-role]').forEach(sel => {
       sel.addEventListener('change', () => {
         userRefs[Number(sel.dataset.refRole)].role = sel.value;
         renderRightContextCard();
-    updateCharCount();
         showToast(`역할 변경됨: ${ROLE_LABELS[sel.value]}`);
       });
     });
@@ -2684,7 +3093,6 @@
         userRefs.splice(Number(btn.dataset.refDel), 1);
         renderRefsModal();
         renderRightContextCard();
-    updateCharCount();
       });
     });
   }
@@ -2703,7 +3111,6 @@
     if (e.target.files?.length) {
       renderRefsModal();
       renderRightContextCard();
-    updateCharCount();
       showToast(`${e.target.files.length}개 참고자료가 등록되었습니다`);
     }
     e.target.value = '';
@@ -2719,7 +3126,6 @@
     el('newRefDesc').value = '';
     renderRefsModal();
     renderRightContextCard();
-    updateCharCount();
     showToast(`참고자료 등록됨 (${ROLE_LABELS[role]})`);
   });
 
