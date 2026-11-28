@@ -1016,16 +1016,17 @@
   </div>
 </div>
 
-<!-- 3. REFERENCES & MEDICAL DICTIONARY MODAL (WITH LLM WIKI) -->
+<!-- 3. REFERENCES & MEDICAL DICTIONARY MODAL (WITH LLM WIKI & BUILT-IN KO STANDARDS) -->
 <div class="modal-backdrop" id="modalRef">
-  <div class="modal">
+  <div class="modal wide">
     <div class="modal-head">
-      <h3>참고자료 (LLM Wiki) · 내 의학사전 관리</h3>
+      <h3>참고자료 (LLM Wiki) · 한국 의학용어 · 약어 사전</h3>
       <button class="icon-xs" onclick="closeModal('modalRef')">✕</button>
     </div>
     <div class="modal-tabs">
       <button class="m-tab active" data-rtab="wiki" onclick="renderRefModal('wiki')">내 참고자료 · LLM Wiki</button>
-      <button class="m-tab" data-rtab="dict" onclick="renderRefModal('dict')">내 의학사전 (예외 단어)</button>
+      <button class="m-tab" data-rtab="builtin" onclick="renderRefModal('builtin')">기본 의학용어 · 약어 (탑재)</button>
+      <button class="m-tab" data-rtab="dict" onclick="renderRefModal('dict')">내 추가 예외 단어</button>
     </div>
     <div class="modal-body" id="refModalBody"></div>
   </div>
@@ -1373,6 +1374,81 @@ let autosaveOn = true;
 let docHistory = [];
 let docRedoStack = [];
 let customDict = ['추적보고', '재투여', '전처치', '탈감작'];
+let builtinDictQuery = '';
+let builtinDictCat = 'all';
+
+const BUILTIN_TERM_PACKS = [
+  { id:'kostom', name:'KOSTOM · SNOMED CT 한국판', org:'보건복지부 · 한국보건의료정보원 (HINS)', url:'https://www.hins.or.kr', countLabel:'고시 표준', desc:'진단·증상·시술·검사 표준 용어 및 국제표준 SNOMED CT 한국어 연계', enabled:true },
+  { id:'kcd9', name:'KCD-9 상병마스터', org:'통계청 KOICD · 건강보험심사평가원', url:'https://www.koicd.kr', countLabel:'질병분류', desc:'공식 한글·영문 기저질환명 및 상병코드 표준 매핑', enabled:true },
+  { id:'mfds', name:'식약처 · KIDS 의약품안전용어', org:'식약처 의약품안전나라 · 한국의약품안전관리원', url:'https://nedrug.mfds.go.kr', countLabel:'약물안전', desc:'성분명·제형·투여경로·MedDRA 연계 이상사례 표준 용어', enabled:true },
+  { id:'emr_abbr', name:'표준 임상 · EMR 약어 사전', org:'의협 제6판(KMLE) · 약학정보원 · 병원약학', url:'https://www.kmle.co.kr', countLabel:'의무기록', desc:'투여경로·활력징후·혈액검사·ADR 약어 자동 인식 및 맞춤법 오탐 방지', enabled:true },
+  { id:'kops_dnu', name:'KOPS · ISMP 오류 유발 금지약어', org:'환자안전보고학습시스템 · 인증원', url:'https://www.kops.or.kr', countLabel:'안전 가드', desc:'U·IU·QD·QOD·MSO4·후행/선행 영 소수점 등 투약오류 위험 약어 경고', enabled:true }
+];
+
+const BUILTIN_MEDICAL_TERMS = [
+  // 투여·용법
+  { term:'IV', full:'Intravenous', ko:'정맥내 투여', cat:'투여·용법', source:'KOSTOM · EMR 표준' },
+  { term:'SC', full:'Subcutaneous', ko:'피하 주사', cat:'투여·용법', source:'KOSTOM · EMR 표준' },
+  { term:'IM', full:'Intramuscular', ko:'근육 주사', cat:'투여·용법', source:'KOSTOM · EMR 표준' },
+  { term:'PO', full:'Per os (Oral)', ko:'경구 투여', cat:'투여·용법', source:'KOSTOM · EMR 표준' },
+  { term:'PRN', full:'Pro re nata', ko:'필요 시 투여', cat:'투여·용법', source:'EMR 표준 약어' },
+  { term:'BID', full:'Bis in die', ko:'1일 2회 투여', cat:'투여·용법', source:'EMR 표준 약어' },
+  { term:'TID', full:'Ter in die', ko:'1일 3회 투여', cat:'투여·용법', source:'EMR 표준 약어' },
+  { term:'QID', full:'Quater in die', ko:'1일 4회 투여', cat:'투여·용법', source:'EMR 표준 약어' },
+  { term:'HS', full:'Hora somni', ko:'취침 전 투여', cat:'투여·용법', source:'EMR 표준 약어' },
+  { term:'STAT', full:'Statim', ko:'즉시 투여 (응급)', cat:'투여·용법', source:'EMR 표준 약어' },
+  { term:'PCA', full:'Patient-Controlled Analgesia', ko:'통증자가조절기', cat:'투여·용법', source:'EMR 표준 약어' },
+  { term:'N/S', full:'Normal Saline (0.9% NaCl)', ko:'생리식염수 수액', cat:'투여·용법', source:'병원약학 · KPIC' },
+  { term:'H/S', full:'Hartmann Solution', ko:'하트만 수액', cat:'투여·용법', source:'병원약학 · KPIC' },
+  // 검사·활력징후
+  { term:'BP', full:'Blood Pressure', ko:'혈압 (수축기/이완기)', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'HR', full:'Heart Rate', ko:'심박수 (회/분)', cat:'검사·활력징후', source:'EMR 표준 약어' },
+  { term:'RR', full:'Respiratory Rate', ko:'호흡수 (회/분)', cat:'검사·활력징후', source:'EMR 표준 약어' },
+  { term:'BT', full:'Body Temperature', ko:'체온 (℃)', cat:'검사·활력징후', source:'EMR 표준 약어' },
+  { term:'SpO2', full:'Peripheral Oxygen Saturation', ko:'말초 산소포화도 (%)', cat:'검사·활력징후', source:'EMR 표준 약어' },
+  { term:'AST', full:'Aspartate Aminotransferase', ko:'아스파르테이트 아미노전이효소', cat:'검사·활력징후', source:'KOSTOM · LOINC' },
+  { term:'ALT', full:'Alanine Aminotransferase', ko:'알라닌 아미노전이효소', cat:'검사·활력징후', source:'KOSTOM · LOINC' },
+  { term:'ALP', full:'Alkaline Phosphatase', ko:'알칼리 인산분해효소', cat:'검사·활력징후', source:'KOSTOM · LOINC' },
+  { term:'T.Bil', full:'Total Bilirubin', ko:'총 빌리루빈', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'SCr', full:'Serum Creatinine', ko:'혈청 크레아티닌', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'eGFR', full:'Estimated Glomerular Filtration Rate', ko:'추정 사구체여과율', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'BUN', full:'Blood Urea Nitrogen', ko:'혈액요소질소', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'WBC', full:'White Blood Cell', ko:'백혈구 수', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'ANC', full:'Absolute Neutrophil Count', ko:'절대호중구수 (호중구감소증 판정)', cat:'검사·활력징후', source:'KOSTOM · CTCAE' },
+  { term:'PLT', full:'Platelet', ko:'혈소판 수', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'CRP', full:'C-Reactive Protein', ko:'C-반응성 단백 (염증 지표)', cat:'검사·활력징후', source:'KOSTOM · EMR 표준' },
+  { term:'ULN', full:'Upper Limit of Normal', ko:'정상 상한치 (CTCAE 배수 기준)', cat:'검사·활력징후', source:'식약처 · CTCAE' },
+  { term:'Tryptase', full:'Serum Tryptase', ko:'트립타제 (아나필락시스/비만세포 활성 지표)', cat:'검사·활력징후', source:'KIDS · 임상면역' },
+  // 임상·ADR
+  { term:'ADR', full:'Adverse Drug Reaction', ko:'약물유해반응', cat:'임상·ADR', source:'식약처 · KIDS' },
+  { term:'SAE', full:'Serious Adverse Event', ko:'중대한 이상사례 (신속보고 대상 검토)', cat:'임상·ADR', source:'식약처 의약품안전용어' },
+  { term:'IRR', full:'Infusion-Related Reaction', ko:'주입관련반응 (MedDRA 10051792)', cat:'임상·ADR', source:'식약처 · MedDRA' },
+  { term:'DILI', full:'Drug-Induced Liver Injury', ko:'약인성 간손상 (MedDRA 10072268)', cat:'임상·ADR', source:'KCD-9 · KIDS' },
+  { term:'SCAR', full:'Severe Cutaneous Adverse Reactions', ko:'중증피부이상반응 (SJS/TEN/DRESS 등)', cat:'임상·ADR', source:'KIDS · 식약처' },
+  { term:'DRESS', full:'Drug Reaction with Eosinophilia and Systemic Symptoms', ko:'호산구증가·전신증상 동반 약물반응', cat:'임상·ADR', source:'KOSTOM · KCD-9' },
+  { term:'AKI', full:'Acute Kidney Injury', ko:'급성 신손상', cat:'임상·ADR', source:'KOSTOM · KCD-9' },
+  { term:'MM', full:'Multiple Myeloma', ko:'다발성골수종 (C90.0)', cat:'임상·ADR', source:'KCD-9 상병마스터' },
+  { term:'HTN', full:'Hypertension', ko:'고혈압 (I10)', cat:'임상·ADR', source:'KCD-9 상병마스터' },
+  { term:'DM', full:'Diabetes Mellitus', ko:'당뇨병 (E10–E14)', cat:'임상·ADR', source:'KCD-9 상병마스터' },
+  { term:'HREZ', full:'Isoniazid + Rifampin + Ethambutol + Pyrazinamide', ko:'항결핵 1차 표준 4제 요법', cat:'임상·ADR', source:'결핵진료지침 · KPIC' },
+  { term:'CTCAE', full:'Common Terminology Criteria for Adverse Events', ko:'이상반응 표준 중증도 분류 (G1~G5)', cat:'임상·ADR', source:'식약처 · 임상시험' },
+  { term:'KAERS', full:'Korea Adverse Event Reporting System', ko:'한국의약품안전관리원 의약품이상사례보고시스템', cat:'임상·ADR', source:'KIDS 공식' },
+  { term:'Dechallenge', full:'Drug Dechallenge', ko:'의심약물 중단 후 증상 호전 여부', cat:'임상·ADR', source:'WHO-UMC · Naranjo' },
+  { term:'Rechallenge', full:'Drug Rechallenge', ko:'동일 의심약물 재투여 시 증상 재발 여부', cat:'임상·ADR', source:'WHO-UMC · Naranjo' },
+  { term:'WHO-UMC', full:'WHO-Uppsala Monitoring Centre Causality', ko:'세계보건기구-웁살라모니터링센터 인과성 평가 기준', cat:'임상·ADR', source:'KIDS · 식약처' },
+  { term:'Naranjo', full:'Naranjo Adverse Drug Reaction Probability Scale', ko:'나란조 약물유해반응 인과성 평가 알고리즘 (10문항)', cat:'임상·ADR', source:'임상약학 표준' },
+  { term:'EMR', full:'Electronic Medical Record', ko:'전자의무기록 (경과·투약·검사 기록)', cat:'임상·ADR', source:'KOSTOM · EMR 표준' },
+  { term:'mmHg', full:'Millimeters of Mercury', ko:'혈압 측정 단위 (수은주 밀리미터)', cat:'검사·활력징후', source:'KOSTOM · 표준 단위' },
+  // KOPS·ISMP 오류 유발 금지약어 (경고)
+  { term:'U', full:'Unit 오인 약어', ko:'0, 4, cc로 잘못 읽어 10배 이상 과량 투여 위험 → 반드시 "Unit"으로 풀어쓰기', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'Unit' },
+  { term:'IU', full:'International Unit 오인 약어', ko:'IV(정맥주사) 또는 숫자 10으로 오인 위험 → "International Unit" 기재 권장', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'International Unit' },
+  { term:'QD', full:'Quaque die 오인 약어', ko:'QOD(격일)와 혼동해 투약 주기 오류 유발 → "1일 1회(매일)" 또는 "Once daily" 기재', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'1일 1회(매일)' },
+  { term:'QOD', full:'Quaque altera die 오인 약어', ko:'QD(매일)와 혼동해 과량 투여 위험 → "격일(2일 1회)" 기재', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'격일(2일 1회)' },
+  { term:'MSO4', full:'Morphine sulfate 약어 금지', ko:'MgSO4(황산마그네슘)와 오인해 치명적 투약 사고 유발 → 약물명 전체 기재', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'Morphine sulfate' },
+  { term:'MgSO4', full:'Magnesium sulfate 약어 금지', ko:'MSO4(모르핀)와 오인 위험 → "Magnesium sulfate" 전체 기재 권장', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'Magnesium sulfate' },
+  { term:'5.0 mg', full:'후행 영(Trailing zero) 표기', ko:'소수점을 못 보면 50 mg(10배)으로 오인 위험 → "5 mg"처럼 불필요한 .0 제거', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'5 mg' },
+  { term:'.5 mg', full:'선행 영 누락(Naked decimal)', ko:'앞의 점을 놓치면 5 mg(10배)으로 오인 위험 → 반드시 "0.5 mg" 기재', cat:'금지약어(경고)', source:'KOPS · ISMP', warn:true, safe:'0.5 mg' }
+];
 let userRefs = [
   { id:'r1', name:'원내_항암제_IRR_SOP_2025.pdf', role:'원내 기준(SOP)', summary:'Daratumumab 1차 IRR 전처치·속도조절 후 후속 무증상 시 영구 금기 지양' },
   { id:'r2', name:'결핵진료지침_5판(2024)_간독성.pdf', role:'임상 가이드라인', summary:'유증상 AST/ALT ≥3배 또는 무증상 ≥5배 시 항결핵제 중단 및 재도입 프로토콜' },
@@ -1385,6 +1461,80 @@ let pathBCases = [
 let selectedTextQuote = '';
 
 function getCase() { return CASES.find(c => c.id === curCaseId) || CASES[0]; }
+
+function isPackEnabled(id) {
+  const p = BUILTIN_TERM_PACKS.find(x => x.id === id);
+  return p ? p.enabled : true;
+}
+
+function sourceToPackId(cat, source) {
+  if (cat === '금지약어(경고)') return 'kops_dnu';
+  if (source.includes('KCD')) return 'kcd9';
+  if (source.includes('식약처') || source.includes('KIDS') || source.includes('MedDRA')) return 'mfds';
+  if (source.includes('KOSTOM') || source.includes('LOINC')) return 'kostom';
+  return 'emr_abbr';
+}
+
+function detectStandardTerms(text) {
+  if (!text) return [];
+  const matched = [];
+  const seen = new Set();
+  BUILTIN_MEDICAL_TERMS.forEach(item => {
+    if (item.warn) return;
+    if (!isPackEnabled(sourceToPackId(item.cat, item.source))) return;
+    const esc = item.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = /^[A-Za-z0-9./%]+$/.test(item.term)
+      ? new RegExp(`(^|[^A-Za-z0-9])${esc}(?=$|[^A-Za-z0-9])`, 'g')
+      : new RegExp(esc, 'g');
+    if (re.test(text) && !seen.has(item.term)) {
+      seen.add(item.term);
+      matched.push(item);
+    }
+  });
+  return matched;
+}
+
+function detectForbiddenAbbrs(text) {
+  if (!text || !isPackEnabled('kops_dnu')) return [];
+  const warns = [];
+  const addWarn = (orig, safe, reason) => {
+    if (!warns.some(w => w.orig === orig)) warns.push({ orig, safe, reason });
+  };
+  const rules = [
+    { re: /(^|[^A-Za-z0-9])(\d+)\s+U(?![/A-Za-z0-9])/g, fn: m => addWarn(m[0].trim(), `${m[2]} Unit`, 'KOPS·ISMP 금지약어 "U" → "0"이나 "4"로 오인 위험') },
+    { re: /\bIU\b/g, fn: () => addWarn('IU', 'International Unit', 'KOPS·ISMP 주의약어 "IU" → "IV" 또는 "10"으로 오인 위험') },
+    { re: /\bQD\b/g, fn: () => addWarn('QD', '1일 1회(매일)', 'KOPS·ISMP 금지약어 "QD" → QOD(격일)와 혼동 위험') },
+    { re: /\bQOD\b/g, fn: () => addWarn('QOD', '격일(2일 1회)', 'KOPS·ISMP 금지약어 "QOD" → QD(매일)와 혼동 위험') },
+    { re: /\bMSO4\b/g, fn: () => addWarn('MSO4', 'Morphine sulfate', 'KOPS·ISMP 혼동약어 "MSO4" → MgSO4와 오인 위험') },
+    { re: /\bMgSO4\b/g, fn: () => addWarn('MgSO4', 'Magnesium sulfate', 'KOPS·ISMP 혼동약어 "MgSO4" → MSO4와 오인 위험') },
+    { re: /\b(\d+)\.0\s*(mg|g|mL|mcg|µg)\b/gi, fn: m => addWarn(m[0], `${m[1]} ${m[2]}`, '소수점 뒤 불필요한 영(.0) → 소수점 미인지 시 10배 과량 오인') },
+    { re: /(^|[^\d.])\.(\d+\s*(?:mg|g|mL|mcg|µg))\b/gi, fn: m => addWarn('.' + m[2], '0.' + m[2], '선행 영 누락(.5 등) → 소수점 미인지 시 10배 과량 오인') }
+  ];
+  rules.forEach(r => {
+    let m;
+    while ((m = r.re.exec(text)) !== null) r.fn(m);
+  });
+  return warns;
+}
+
+function applySafeAbbr(orig, safe) {
+  const c = getCase();
+  pushUndoSnapshot();
+  if (c.detail.includes(orig)) c.detail = c.detail.split(orig).join(safe);
+  if (c.opinion.includes(orig)) c.opinion = c.opinion.split(orig).join(safe);
+  renderA4Content();
+  renderRightPanel();
+  toast(`KOPS 권고에 따라 "${orig}" → "${safe}"(으)로 안전 치환했습니다.`);
+}
+
+function toggleTermPack(id) {
+  const p = BUILTIN_TERM_PACKS.find(x => x.id === id);
+  if (!p) return;
+  p.enabled = !p.enabled;
+  renderRefModal('builtin');
+  if (curStep === 2) renderRightPanel();
+  toast(`"${p.name}" 사전을 ${p.enabled ? '활성화' : '비활성화'}했습니다.`);
+}
 
 /* ==================== INITIALIZATION ==================== */
 window.addEventListener('DOMContentLoaded', () => {
@@ -1529,6 +1679,7 @@ function onA4Input() {
     c.detail = detailText;
   }
   c.opinion = opinionText;
+  if (curStep === 2) renderRightPanel();
 }
 
 function pushUndoSnapshot() {
@@ -1619,6 +1770,24 @@ function renderRightPanel() {
   }
 
   if (curStep === 2) {
+    const fullText = `${c.detail} ${c.opinion}`;
+    const kopsWarns = detectForbiddenAbbrs(fullText);
+    const stdTerms = detectStandardTerms(fullText);
+
+    const kopsCardsHtml = kopsWarns.map(w => `
+      <div class="fix-card" style="border-color:color-mix(in srgb, var(--red) 40%, transparent); background:var(--red-bg);">
+        <div class="fix-head">
+          <div class="fix-title"><span class="dot-ind red"></span><span>오류 유발 금지약어 경고 (KOPS·ISMP)</span></div>
+          <span style="font-size:10.5px; font-weight:800; color:var(--red);">안전 확인</span>
+        </div>
+        <div class="fix-orig" style="color:var(--ink);">감지된 표기: <b>"${escapeHtml(w.orig)}"</b></div>
+        <div style="font-size:11px; color:var(--ink-soft); line-height:1.45;">${escapeHtml(w.reason)}</div>
+        <div class="fix-btns">
+          <button class="btn-xs primary" style="background:var(--red); border-color:var(--red);" onclick="applySafeAbbr('${escapeHtml(w.orig)}', '${escapeHtml(w.safe)}')">안전 표기 "${escapeHtml(w.safe)}"(으)로 치환</button>
+        </div>
+      </div>
+    `).join('');
+
     const fixCardsHtml = c.fixes.length ? c.fixes.map(fx => {
       const done = fx.applied || fx.dictAdded;
       return `
@@ -1644,17 +1813,33 @@ function renderRightPanel() {
       `;
     }).join('') : `<div class="card"><div style="font-size:12px; color:var(--ink-soft);">감지된 맞춤법/표현 교정 항목이 없습니다. A4 본문을 직접 다듬은 뒤 리뷰를 실행하세요.</div></div>`;
 
+    const stdChipsHtml = stdTerms.length ? stdTerms.map(t => `
+      <span class="att-chip" style="padding:3px 7px; font-size:11px;">
+        <span class="term-tip" style="border-bottom:none;" data-tip="${escapeHtml(t.full)} — ${escapeHtml(t.ko)} (${escapeHtml(t.source)})">${escapeHtml(t.term)}</span>
+      </span>
+    `).join('') : `<span style="font-size:11px; color:var(--ink-muted);">본문에 포함된 표준 약어가 아직 없습니다.</span>`;
+
     pane.innerHTML = `
       <div class="card">
         <div class="card-head">
           <div class="card-title"><span class="dot-ind blue"></span>② 맞춤법 · 의학 표현 첨삭</div>
-          <button class="btn-xs" onclick="openRefModal('dict')">내 의학사전 (${customDict.length})</button>
+          <button class="btn-xs" onclick="openRefModal('dict')">내 예외 단어 (${customDict.length})</button>
         </div>
         <p style="font-size:11.5px; color:var(--ink-soft);">클릭해 A4에 반영하거나, 되돌리기·의학사전 예외 등록을 바로 할 수 있습니다. A4 직접 수정도 동시에 가능합니다.</p>
       </div>
+      ${kopsCardsHtml}
       ${fixCardsHtml}
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="dot-ind green"></span>기본 탑재 의학용어 · 약어 인식 (${stdTerms.length})</div>
+          <button class="btn-xs" onclick="openRefModal('builtin')">표준 사전 보기</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;">${stdChipsHtml}</div>
+        <div style="font-size:10.5px; color:var(--ink-muted);">KOSTOM · KCD-9 · 식약처 · 표준 EMR 약어는 오탈자로 오인하지 않으며, 마우스를 올리면 원어·뜻을 확인합니다.</div>
+      </div>
       <button class="btn-primary-sm" style="width:100%; justify-content:center;" onclick="setStep(3)">③ 인과성 · 문헌 리뷰 실행 →</button>
     `;
+    bindTooltips();
     return;
   }
 
@@ -2086,9 +2271,56 @@ function renderRefModal(tab) {
         `).join('')}
       </div>
     `;
+  } else if (tab === 'builtin') {
+    const q = (builtinDictQuery || '').trim().toLowerCase();
+    const cats = ['all', '투여·용법', '검사·활력징후', '임상·ADR', '금지약어(경고)'];
+    const filtered = BUILTIN_MEDICAL_TERMS.filter(item => {
+      if (builtinDictCat !== 'all' && item.cat !== builtinDictCat) return false;
+      if (!q) return true;
+      return [item.term, item.full, item.ko, item.source, item.cat].join(' ').toLowerCase().includes(q);
+    });
+    body.innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px;">
+        ${BUILTIN_TERM_PACKS.map(p => `
+          <div class="card" style="padding:9px 10px;">
+            <div class="card-head" style="margin-bottom:4px;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; cursor:pointer;">
+                <input type="checkbox" ${p.enabled ? 'checked' : ''} onchange="toggleTermPack('${p.id}')" />
+                <span>${escapeHtml(p.name)}</span>
+              </label>
+              <a href="${p.url}" target="_blank" rel="noopener" style="font-size:10.5px; font-weight:700;">출처 ↗</a>
+            </div>
+            <div style="font-size:10.5px; color:var(--accent); font-weight:600; margin-bottom:2px;">${escapeHtml(p.org)}</div>
+            <div style="font-size:11px; color:var(--ink-soft); line-height:1.4;">${escapeHtml(p.desc)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input class="field-inp" id="builtinTermSearch" style="flex:1; min-width:200px;" placeholder="약어, 영문 원어, 한글 뜻 검색 (예: DILI, QD, ANC, SCr)…" value="${escapeHtml(builtinDictQuery)}" oninput="builtinDictQuery=this.value; renderBuiltinRows();" />
+        <div class="case-sort-pills" style="margin-bottom:0;">
+          ${cats.map(cat => `<button class="sort-pill ${builtinDictCat === cat ? 'active' : ''}" onclick="builtinDictCat='${cat}'; renderRefModal('builtin');">${cat === 'all' ? '전체' : cat}</button>`).join('')}
+        </div>
+      </div>
+      <div style="max-height:300px; overflow-y:auto; border:1px solid var(--border); border-radius:8px;">
+        <table class="wide-tbl">
+          <thead>
+            <tr>
+              <th style="width:16%;">약어 · 용어</th>
+              <th style="width:26%;">영문 원어 / 표준명</th>
+              <th>한글 의미 · 안전 주의사항</th>
+              <th style="width:18%;">공식 출처</th>
+              <th style="width:9%;">복사</th>
+            </tr>
+          </thead>
+          <tbody id="builtinTermTbody">
+            ${renderBuiltinTermRowsHtml(filtered)}
+          </tbody>
+        </table>
+      </div>
+    `;
   } else {
     body.innerHTML = `
-      <p style="font-size:12px; color:var(--ink-soft);">맞춤법 검사 시 예외로 처리할 원내 의학·약학 관용어를 직접 보고 관리할 수 있습니다. 삭제하면 다음 첨삭부터 다시 검사 대상이 됩니다.</p>
+      <p style="font-size:12px; color:var(--ink-soft);">기본 탑재된 한국 표준 의학용어(KOSTOM·KCD-9·식약처)와 표준 임상약어는 이미 오탈자에서 자동 제외됩니다. 여기에서는 병원별 추가 관용어를 등록·관리할 수 있습니다.</p>
       <div style="display:flex; gap:6px;">
         <input class="field-inp" id="newDictWord" placeholder="예외 단어 입력 (예: 추적보고, 탈감작)" />
         <button class="btn-primary-sm" onclick="addManualDictWord()">+ 단어 추가</button>
@@ -2103,6 +2335,33 @@ function renderRefModal(tab) {
       </div>
     `;
   }
+}
+
+function renderBuiltinTermRowsHtml(list) {
+  if (!list.length) return `<tr><td colspan="5" style="text-align:center; color:var(--ink-muted);">검색 조건에 맞는 용어가 없습니다.</td></tr>`;
+  return list.map(t => `
+    <tr style="${t.warn ? 'background:var(--red-bg);' : ''}">
+      <td>
+        <b>${escapeHtml(t.term)}</b>
+        ${t.warn ? `<br/><span style="font-size:10px; font-weight:800; color:var(--red);">금지 · ${escapeHtml(t.safe)} 권장</span>` : ''}
+      </td>
+      <td>${escapeHtml(t.full)}</td>
+      <td>${escapeHtml(t.ko)}</td>
+      <td style="font-size:11px; color:var(--ink-soft);">${escapeHtml(t.source)}</td>
+      <td><button class="btn-xs" onclick="copyText('${escapeHtml(t.warn ? t.safe : t.term)}', '표준 표기를 복사했습니다.')">복사</button></td>
+    </tr>
+  `).join('');
+}
+
+function renderBuiltinRows() {
+  const q = (builtinDictQuery || '').trim().toLowerCase();
+  const filtered = BUILTIN_MEDICAL_TERMS.filter(item => {
+    if (builtinDictCat !== 'all' && item.cat !== builtinDictCat) return false;
+    if (!q) return true;
+    return [item.term, item.full, item.ko, item.source, item.cat].join(' ').toLowerCase().includes(q);
+  });
+  const tbody = document.getElementById('builtinTermTbody');
+  if (tbody) tbody.innerHTML = renderBuiltinTermRowsHtml(filtered);
 }
 
 function addUserRef() {
